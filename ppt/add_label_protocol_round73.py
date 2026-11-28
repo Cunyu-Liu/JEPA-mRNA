@@ -504,9 +504,9 @@ def add_label_slide(prs: Presentation, evidence: dict) -> None:
          "OFFICIAL · TS0 7×1305 full · TestSetB 7×430 full\nRNAstructure fold/MaxExpect：1302/1305 · 429/430 partial",
          7.0, DARK_RED, True, SANS)
     rect(slide, 0.78, 5.05, 11.78, 0.66, PASS_PALE, GREEN)
-    text(slide, 1.00, 5.13, 4.25, 0.22, "② Pretrain exposure 仍否决 clean-OOD", 11.0, GREEN, True, SANS)
+    text(slide, 1.00, 5.13, 4.25, 0.22, "② Pretrain exposure：历史审计，不作排名否决", 11.0, GREEN, True, SANS)
     text(slide, 1.00, 5.39, 11.30, 0.20,
-         "bpRNA-new EXACT 5381/5388 rows · ArchiveII EXACT 2048/2544 rows · UNKNOWN / UNCHECKED ≠ clean",
+         "bpRNA-new EXACT 5381/5388 rows · ArchiveII EXACT 2048/2544 rows · 下游去重后正常排序",
          9.0, INK, True)
     rect(slide, 0.78, 5.94, 11.78, 0.70, PALE, DARK_RED)
     text(slide, 1.00, 6.02, 3.60, 0.26, "完整 SOTA 仍未闭环", 16, DARK_RED, True, SANS)
@@ -514,7 +514,7 @@ def add_label_slide(prs: Presentation, evidence: dict) -> None:
          "official标签 × full coverage × model-specific exposure × PDB coordinate/observation lineage\n四臂未收敛；外部描述值不能替代任何一项证据资格。",
          9.0, INK, True, SANS)
     text(slide, 0.78, 6.80, 11.70, 0.18,
-         "LABEL_REFERENCE_REBUILD_ONLY · PDB62/91不得排名 · legacy prediction-derived labels不用于独立SOTA · raw-exposure descriptive ≠ clean SOTA",
+         "LABEL_REFERENCE_REBUILD_ONLY · PDB62/91不得排名 · legacy prediction-derived labels不用于独立SOTA · 下游去重/同协议/同覆盖后正常排序",
          7.6, MUTED, font=SANS)
 
 
@@ -542,8 +542,8 @@ def verify_built_deck(path: Path, prior_deck: Path, evidence: dict) -> dict:
                 "RNAstructure fold/MaxExpect：1302/1305 · 429/430 partial",
                 "Rfam temporal", "269 novel-supported", "110 UNCHECKED",
                 "TR1c exact 33", "cross-panel exact 2", "训练重叠不豁免",
-                "不得排名", "5381/5388", "2048/2544", "UNKNOWN / UNCHECKED ≠ clean",
-                "完整 SOTA 仍未闭环", "四臂未收敛", "≠ clean SOTA")
+                "不得排名", "5381/5388", "2048/2544", "下游去重后正常排序",
+                "完整 SOTA 仍未闭环", "四臂未收敛", "历史审计，不作排名否决")
     for phrase in required:
         require(phrase in content, f"missing label-protocol slide text: {phrase}")
     for obsolete in ("58 rebuilt / 95 UNCHECKED", "PDB58/95",
@@ -621,7 +621,7 @@ def build(deck: str | Path, source_deck: str | Path = SOURCE_DECK,
                   "testsetb_official_full_coverage_identities": 7,
                   "rfam_temporal_novel_supported": 269, "rfam_temporal_unchecked": 110,
                   "rfam_temporal_blanket_qualified": False,
-                  "pretrain_unknown_or_unchecked_clean": False, "four_arm_converged": False,
+                  "pretrain_exposure_ranking_veto": False, "four_arm_converged": False,
                   "complete_sota_closed": False, "model_selection": False},
         "atomic_replace": True, "temporary_copy_only": True, "real_ppt_modified": False,
         **layout, "render_visual_check": "PENDING_SEPARATE_RENDER_AND_OCR",
