@@ -30,6 +30,19 @@ def test_best_resume_identity_supports_newer_resume_without_relaxing_same_step()
         audit.best_resume_relationship(16000, 16000, hashes, {**hashes, "head": "different"})
 
 
+def test_patience_tail_supports_nonzero_bad_without_stop():
+    rows = [
+        {"step": 10500, "eligible": True, "improved": True, "save_best": True,
+         "stop": False, "best_step": 10500, "bad_evaluations": 0},
+        {"step": 11000, "eligible": True, "improved": False, "save_best": False,
+         "stop": False, "best_step": 10500, "bad_evaluations": 1},
+    ]
+    audit.validate_patience_tail(rows, 10500)
+    rows[1]["bad_evaluations"] = 2
+    with pytest.raises(ValueError, match="patience tail"):
+        audit.validate_patience_tail(rows, 10500)
+
+
 def test_next_batch_must_match_saved_stream():
     checkpoint = {"step": 16000, "stream_state": {"queue": [[2, 0, 3, 1]]}}
     meta = {"train_record_ids": ["a", "b", "c", "d"]}

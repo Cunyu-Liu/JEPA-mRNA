@@ -70,6 +70,17 @@ def actual_model_hashes(state: dict) -> dict[str, str]:
     }
 
 
+def validate_patience_tail(validation: list[dict], best_step: int) -> None:
+    tail = [row for row in validation if row["step"] > best_step]
+    for bad, row in enumerate(tail, 1):
+        if (row["eligible"] is not True or row["improved"] is not False
+                or row["save_best"] is not False or row["stop"] is not False
+                or row["best_step"] != best_step or row["bad_evaluations"] != bad):
+            raise ValueError(f"invalid patience tail at step {row['step']}")
+    if tail and tail[-1]["bad_evaluations"] >= 5:
+        raise ValueError("patience tail reached stop without terminal audit")
+
+
 def best_resume_relationship(resume_step: int, best_step: int,
                              resume_hashes: dict, best_hashes: dict) -> str:
     if resume_step < best_step:
@@ -112,8 +123,11 @@ def main() -> None:
     if any(row["stop"] for row in validation if row["step"] > args.resume_step):
         raise ValueError("unexpected stop in the continuing recovery chain")
     latest_validation = validation[-1]
-    if latest_validation["n_unfrozen"] != 20 or latest_validation["bad_evaluations"] != 0:
-        raise ValueError("latest validation is not a 20-block zero-bad-improvement state")
+    if (latest_validation["n_unfrozen"] != 20 or latest_validation["eligible"] is not True
+            or latest_validation["stop"] is not False
+            or not 0 <= latest_validation["bad_evaluations"] < 5):
+        raise ValueError("latest validation is not a continuing 20-block eligible state")
+    validate_patience_tail(validation, latest_validation["best_step"])
 
     resume_path = arm_dir / "resume.pt"
     resume = torch.load(resume_path, map_location="cpu", weights_only=False)
@@ -132,9 +146,9 @@ def main() -> None:
 
     best_path = arm_dir / "best.pt"
     best = torch.load(best_path, map_location="cpu", weights_only=False)
-    if (best["step"] != latest_validation["step"] or best["n_unfrozen"] != 20
+    if (best["step"] != latest_validation["best_step"] or best["n_unfrozen"] != 20
             or best["checkpoint_phase"] != "best_eligible"):
-        raise ValueError("best checkpoint is not the latest eligible 20-block checkpoint")
+        raise ValueError("best checkpoint is not the registered eligible 20-block best")
     best_hashes = actual_model_hashes(best)
     if best_hashes != best["model_tensor_sha256"]:
         raise ValueError("best model tensor hash mismatch")
@@ -143,8 +157,8 @@ def main() -> None:
     nested_hashes = actual_model_hashes(best["model"])
     if nested_hashes != best_hashes:
         raise ValueError("best export/top-level model tensor identities differ")
-    if best["validation_loss"] != latest_validation["validation_loss"]:
-        raise ValueError("best validation loss differs from latest validation")
+    if best["validation_loss"] != latest_validation["best_validation_loss"]:
+        raise ValueError("best validation loss differs from registered best validation")
     if best["convergence"]["best_step"] != best["step"] or best["convergence"]["bad_evaluations"] != 0:
         raise ValueError("best convergence identity mismatch")
     report = {
@@ -178,9 +192,10 @@ def main() -> None:
             "resume_validation_loss": next(row["validation_loss"] for row in validation
                                                if row["step"] == args.resume_step),
             "latest_validation_loss": latest_validation["validation_loss"],
-            "absolute_improvement": (next(row["validation_loss"] for row in validation
-                                           if row["step"] == args.resume_step)
-                                      - latest_validation["validation_loss"]),
+            "best_validation_loss": latest_validation["best_validation_loss"],
+            "absolute_best_improvement": (next(row["validation_loss"] for row in validation
+                                                if row["step"] == args.resume_step)
+                                           - latest_validation["best_validation_loss"]),
             "interpretation": "TRAINING_TRAJECTORY_ONLY_NOT_A_STRUCTURAL_CONCLUSION",
         },
         "scientific_conclusion": None,
