@@ -462,7 +462,7 @@ def add_slide(prs: Presentation, bundle: dict, cross_source: dict) -> None:
          f"MODEL-DEV ONLY · {panel['n_sequences']:,} sequences / {panel['n_pairs']:,} pairs · seed0 · 固定 MEA · 独立原始 pair 重算",
          9.8, MUTED, font=SANS)
     text(slide, 0.78, 1.38, 11.9, 0.17,
-         "EXACT 7,978 · HOMOLOGY 539 · UNKNOWN 626 · UNKNOWN≠clean · 官方 manifest UNCHECKED",
+         "EXACT 7,978 · HOMOLOGY 539 · UNKNOWN 626 · 历史暴露审计 · 不作排名否决",
          8.8, accent, True, SANS)
     rows = [[ARM_LABELS[arm]] + [fmt(metrics[arm][metric]) for metric in CORE_METRICS] for arm in ARMS]
     table(slide, 0.78, 1.60, (3.18, 2.15, 2.15, 2.15, 2.15), 0.31,
@@ -556,8 +556,8 @@ def verify_built_deck(path: Path, prior_deck: Path, evaluation: dict, cross_sour
                       optional_ci(metric["family_cluster_sensitivity_ci95"])):
             require(value in joined, f"missing UNKNOWN {kind} sensitivity")
     for phrase in ("34 · FOLDNAR PHASE 1 / STRUCTURED MARGIN FOUR-ARM VERDICT",
-                   "EXACT 7,978", "HOMOLOGY 539", "UNKNOWN 626", "UNKNOWN≠clean",
-                   "官方 manifest UNCHECKED", "MODEL-DEV ONLY", "QUALIFIED NLL", "相同冻结 MEA", "isolated", "span≥128",
+                   "EXACT 7,978", "HOMOLOGY 539", "UNKNOWN 626", "历史暴露审计",
+                   "不作排名否决", "MODEL-DEV ONLY", "QUALIFIED NLL", "相同冻结 MEA", "isolated", "span≥128",
                    cross_source["display_boundary"], "not clean", "GEC INELIGIBLE",
                    cross_source["summary_identity"]["sha256"][:12], evaluation["status"],
                    f"科学门控 {sum(evaluation['margin_gates']['gates'].values())} / 16",

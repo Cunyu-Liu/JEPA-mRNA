@@ -273,7 +273,7 @@ def test_synthetic_pass_and_fail_layouts_never_touch_real_deck(tmp_path):
         assert f"科学门控 {16 if scientific_pass else 0} / 16" in joined
         assert "MODEL-DEV ONLY" in joined and "QUALIFIED NLL" in joined
         assert "EXACT 7,978" in joined and "HOMOLOGY 539" in joined and "UNKNOWN 626" in joined
-        assert "UNKNOWN≠clean" in joined and "官方 manifest UNCHECKED" in joined
+        assert "历史暴露审计" in joined and "不作排名否决" in joined
         assert "UNKNOWN pair Δ" in joined and "UNKNOWN stem Δ" in joined and "family CI pair/stem:" in joined
         exposure_report = built["report"]["exposure_sensitivity"]
         assert exposure_report["embedded_matches"] and exposure_report["sha256"] == M.sha256(

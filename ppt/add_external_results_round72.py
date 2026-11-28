@@ -198,7 +198,7 @@ def validate_margin(deck: str | Path, verification_path: str | Path,
     margin_text = slide_text(prs.slides[14])
     require("34 · FOLDNAR PHASE 1 / STRUCTURED MARGIN FOUR-ARM VERDICT" in margin_text
             and "MODEL-DEV ONLY" in margin_text and report["scientific_status"] in margin_text
-            and "UNKNOWN≠clean" in margin_text and "官方 manifest UNCHECKED" in margin_text
+            and "历史暴露审计" in margin_text and "不作排名否决" in margin_text
             and "UNKNOWN pair Δ" in margin_text and "UNKNOWN stem Δ" in margin_text,
             "deck page 34 lacks the verified structured-margin or exposure result")
     for state, count in counts.items():
@@ -492,14 +492,14 @@ def add_external_slide(prs: Presentation, bundle: dict) -> None:
                      fmt10(metrics["macro_f1"]), signed(sm["macro_f1"] - metrics["macro_f1"])])
     slide = new_slide(prs, 35, "FOLDNAR EXTERNAL RESULTS / OFFICIAL-REFERENCE RAW-EXPOSURE",
                       "structRFM官方结果：新参考面板统一重算",
-                      f"OFFICIAL_REFERENCE_5388 · {bundle['coverage']['full_coverage_scored']} full-coverage systems · raw-exposure descriptive · Δ = structRFM − 对照")
+                      f"OFFICIAL_REFERENCE_5388 · {bundle['coverage']['full_coverage_scored']} full-coverage systems · 下游去重后正常排序 · Δ = structRFM − 对照")
     table(slide, 0.78, 1.65, (4.18, 1.80, 2.00, 1.80, 2.00), 0.46,
           ("同一官方参考标签面板", "micro-F1", "Δ micro", "macro-F1", "Δ macro"), rows,
           font_size=10.2, emphasis_row=1)
     rect(slide, 0.78, 4.18, 11.78, 0.90, PALE, BURGUNDY)
     text(slide, 1.00, 4.29, 11.32, 0.28, "RAW-EXPOSURE DESCRIPTIVE ≠ CLEAN SOTA", 16, DARK_RED, True)
     text(slide, 1.00, 4.62, 11.30, 0.26,
-         "28个全覆盖系统仅作raw-exposure描述与绝对差距审计；不去污、不用于模型选择、不宣称clean SOTA。",
+         "28个全覆盖系统用于同官方参考绝对差距审计；下游去重后正常排序，无监督预训练暴露不作否决。",
          10.3, INK, True, SANS)
     rect(slide, 0.78, 5.30, 5.72, 0.84, PASS_PALE, GREEN)
     text(slide, 1.00, 5.40, 5.28, 0.24, "BPfold项目replay ≠ 官方release", 12, GREEN, True, SANS)
@@ -515,7 +515,7 @@ def add_external_slide(prs: Presentation, bundle: dict) -> None:
          f"panel commit {PANEL_COMMIT[:8]} · system_metrics SHA {sha256(bundle['system_metrics_path'])[:12]} · registry/system rows + prediction SHA verified",
          7.7, MUTED)
     text(slide, 0.78, 6.72, 11.70, 0.18,
-         "旧DERIVED_FROM_BPFOLD_PREDICTIONS项目raw排名已弃用；本页不构成去污外部测试、训练暴露清除或clean SOTA证据。",
+         "旧DERIVED_FROM_BPFOLD_PREDICTIONS项目raw排名已弃用；本页使用官方参考与下游去重口径，不因无监督预训练暴露否决正常排序。",
          7.7, MUTED, font=SANS)
 
 
@@ -596,7 +596,7 @@ def verify_built_deck(path: Path, prior_deck: Path, margin_backup: Path,
     for phrase in ("35 · FOLDNAR EXTERNAL RESULTS", "structRFM官方结果", fmt10(sm["micro_f1"]),
                    fmt10(sm["macro_f1"]), "BPfold project replay", "官方release", "CONTRAfold", "xens2",
                    "RAW-EXPOSURE DESCRIPTIVE ≠ CLEAN SOTA", "28 full-coverage systems",
-                   "不去污", "不宣称clean SOTA", "DERIVED_FROM_BPFOLD_PREDICTIONS"):
+                   "下游去重后正常排序", "无监督预训练暴露不作否决", "DERIVED_FROM_BPFOLD_PREDICTIONS"):
         require(phrase in external_text, f"missing external slide text: {phrase}")
     for metrics in [row["metrics"] for row in external["comparators"]] + [external["xens2"]["metrics"]]:
         require(fmt10(metrics["micro_f1"]) in external_text and fmt10(metrics["macro_f1"]) in external_text,
@@ -695,7 +695,7 @@ def build(deck: str | Path = DECK, margin_verification: str | Path = MARGIN_VERI
         "verified_exposure_registry_identities": margin["exposure_registry_identities"],
         "external_artifacts": [identity(path) for path in external["paths"]],
         "longseq_artifacts": [identity(path) for path in longseq["paths"]],
-        "scope": {"raw_not_clean_not_sota": True, "external_raw_n": 5388,
+        "scope": {"unsupervised_pretrain_exposure_ranking_veto": False, "external_raw_n": 5388,
                   "official_reference_descriptive_only": True,
                   "official_reference_full_coverage_systems": 28,
                   "old_derived_label_ranking_used": False,
