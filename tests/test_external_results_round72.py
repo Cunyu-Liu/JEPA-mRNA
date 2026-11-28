@@ -94,7 +94,7 @@ def test_synthetic_margin_exposure_to_pages35_36_end_to_end_and_real_deck_untouc
     assert independent["exposure_sensitivity_sha256"] == exposure["sha256"]
     assert independent["exposure_embedded_matches"] is True
     assert built["report"]["scope"] == {
-        "raw_not_clean_not_sota": True, "external_raw_n": 5388,
+        "unsupervised_pretrain_exposure_ranking_veto": False, "external_raw_n": 5388,
         "official_reference_descriptive_only": True,
         "official_reference_full_coverage_systems": 28,
         "old_derived_label_ranking_used": False,
@@ -120,7 +120,7 @@ def test_synthetic_margin_exposure_to_pages35_36_end_to_end_and_real_deck_untouc
         assert M.signed(official["micro_f1"] - metrics["micro_f1"]) in text35
         assert M.signed(official["macro_f1"] - metrics["macro_f1"]) in text35
     assert "RAW-EXPOSURE DESCRIPTIVE ≠ CLEAN SOTA" in text35
-    assert "28 full-coverage systems" in text35 and "不宣称clean SOTA" in text35
+    assert "28 full-coverage systems" in text35 and "无监督预训练暴露不作否决" in text35
     assert "BPfold项目replay ≠ 官方release" in text35
     assert built["readiness"]["official_reference_panel"]["full_coverage_systems"] == 28
     assert built["readiness"]["official_reference_panel"]["sha256"].startswith("4924e351")
