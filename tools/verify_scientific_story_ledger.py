@@ -97,6 +97,7 @@ SOURCES = {
     "takeover_status": INCIDENT_EVIDENCE_ROOT / "recovery_takeover_status.json",
     "matched_convergence_audit": INCIDENT_EVIDENCE_ROOT / "matched_converged_19000_audit.json",
     "ensemble_convergence_audit": INCIDENT_EVIDENCE_ROOT / "ensemble_converged_19000_audit.json",
+    "destroy_convergence_audit": INCIDENT_EVIDENCE_ROOT / "destroy_converged_15000_audit.json",
     "current_margin_scheduler": LOCAL_SCHEDULER_ROOT / "recovery_scheduler_state.json",
     "adopted_scheduler_state": INCIDENT_EVIDENCE_ROOT / "adopted_scheduler_state.json",
     "linearpartition_run": LINEARPARTITION_RUN / "run_report.json",
@@ -127,7 +128,7 @@ SOURCE_COMMITS = {
     "TS0 official coverage recovery": (TS0_COVERAGE_REPO, "a8b1089a67a84665c49f0c228064693a53548590"),
     "TestSetB official coverage recovery": (TESTSETB_COVERAGE_REPO, "7342f26303d3acc8d61f395c040534242d0f7895"),
     "PDB/Rfam label lineage": (PDB_RFAM_REPO, "105bb55d2e959e587c85d3de7607fdc3c14c5c73"),
-    "margin incident recovery": (RECOVERY_REPO, "14d745b4e7d573947a738cdf814f5e9e5126201f"),
+    "margin incident recovery": (RECOVERY_REPO, "d597cbf08fbb3f8e8f3fcab1a64020c144bbd3f6"),
 }
 
 
@@ -613,10 +614,10 @@ def verify_matched_convergence_contract() -> list[str]:
     }:
         errors.append("ensemble current best identity mismatch")
     scheduler = json.loads(SOURCES["current_margin_scheduler"].read_text())
-    if set(scheduler["completed_arms"]) != {"matched_control", "ensemble_context"} or scheduler["evaluation"] is not None or scheduler["scientific_conclusion"] is not None:
-        errors.append("current two-arm completion/evaluation/conclusion state overclaimed")
-    if scheduler["processes"]["matched_control"]["status"] != "converged" or scheduler["processes"]["ensemble_context"]["status"] != "converged" or scheduler["processes"]["destroy_interval_shuffle"]["status"] != "running":
-        errors.append("current scheduler matched/ensemble/destroy process state mismatch")
+    if set(scheduler["completed_arms"]) != {"matched_control", "ensemble_context", "destroy_interval_shuffle"} or scheduler["evaluation"] is not None or scheduler["scientific_conclusion"] is not None:
+        errors.append("current three-arm completion/evaluation/conclusion state overclaimed")
+    if scheduler["processes"]["matched_control"]["status"] != "converged" or scheduler["processes"]["ensemble_context"]["status"] != "converged" or scheduler["processes"]["destroy_interval_shuffle"]["status"] != "converged" or scheduler["processes"]["independent_context"]["status"] != "running":
+        errors.append("current scheduler matched/ensemble/destroy/independent process state mismatch")
     ensemble_audit_path = SOURCES["ensemble_convergence_audit"]
     if not ensemble_audit_path.is_file():
         errors.append(f"missing ensemble convergence audit: {ensemble_audit_path}")
@@ -632,8 +633,23 @@ def verify_matched_convergence_contract() -> list[str]:
                 or ensemble_result.get("best_resume_tensor_identity_match") is not True
                 or ensemble_result.get("shared_scientific_identity_with_matched") is not True):
             errors.append("ensemble independent convergence audit contract mismatch")
+    destroy_audit_path = SOURCES["destroy_convergence_audit"]
+    if not destroy_audit_path.is_file():
+        errors.append(f"missing destroy convergence audit: {destroy_audit_path}")
+    else:
+        destroy_audit = json.loads(destroy_audit_path.read_text())
+        destroy_result = destroy_audit.get("destroy_interval_shuffle", {})
+        if (destroy_audit.get("status") != "PASS_DESTROY_NATURAL_CONVERGENCE_15000"
+                or destroy_result.get("training_stopped_step") != 15000
+                or destroy_result.get("best_step") != 12500
+                or destroy_result.get("best_validation_loss") != 0.3995759222122996
+                or destroy_result.get("convergence", {}).get("bad_evaluations") != 5
+                or destroy_result.get("best_convergence", {}).get("bad_evaluations") != 0
+                or destroy_result.get("best_resume_tensor_identity_match") is not True
+                or destroy_result.get("shared_scientific_identity_with_matched") is not True):
+            errors.append("destroy independent convergence audit contract mismatch")
     source = (RECOVERY_REPO / "tools/audit_structured_margin_converged_19000_v1.py").read_text()
-    for required in ["def validate_stop_sequence(", "len(rows) != 19000", "best_hashes != resume_hashes", "best_resume_tensor_identity_match", "additional_evaluation_started"]:
+    for required in ["def validate_stop_sequence(", "len(rows) != stop_step", "best_hashes != resume_hashes", "best_resume_tensor_identity_match", "additional_evaluation_started"]:
         if required not in source:
             errors.append(f"matched convergence audit source contract missing: {required}")
     return errors
@@ -1285,9 +1301,9 @@ def verify_narrative_guards() -> list[str]:
         "best_resume_tensor_identity_match=true",
         "step=10000、validation_loss=0.40810874768920063",
         "审计时历史状态",
-        "ensemble 同样在 **step=19000**",
+        "ensemble 在 **step=19000**",
         "best validation loss=**0.3766131074069069**",
-        "completed_arms={matched_control, ensemble_context}",
+        "当前三臂已收敛，independent_context 继续训练",
         "62 条重建、91 条 UNCHECKED",
         "58 true / 4 false",
         "4 条 DSSR scheme 修复",
