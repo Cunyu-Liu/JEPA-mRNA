@@ -59,7 +59,8 @@ def shared_identity(left: dict, right: dict) -> bool:
     return all(left.get(key) == right.get(key) for key in set(left) | set(right) if key != "arm")
 
 
-def audit_converged_arm(root: Path, arm: str, expected_latest: float, expected_best: float) -> dict:
+def audit_converged_arm(root: Path, arm: str, expected_latest: float, expected_best: float,
+                        stop_step: int = 19000, best_step: int = 16500) -> dict:
     directory = root / arm
     meta = json.loads((directory / "run_meta.json").read_text())
     validation = read_jsonl(directory / "validation_log.jsonl")
@@ -68,9 +69,9 @@ def audit_converged_arm(root: Path, arm: str, expected_latest: float, expected_b
     compute = read_jsonl(directory / "compute_ledger.jsonl")
     for name, rows in (("train", train), ("batch", batch), ("compute", compute)):
         require_contiguous(rows, f"{arm}_{name}")
-        if len(rows) != 19000:
-            raise ValueError(f"{arm} {name} does not end at exactly 19000")
-    for index in range(19000):
+        if len(rows) != stop_step:
+            raise ValueError(f"{arm} {name} does not end at exactly {stop_step}")
+    for index in range(stop_step):
         if batch[index]["record_ids"] != compute[index]["record_ids"]:
             raise ValueError(f"{arm} batch/compute mismatch at step {index + 1}")
         if not math.isfinite(float(train[index]["loss"])):
@@ -79,28 +80,28 @@ def audit_converged_arm(root: Path, arm: str, expected_latest: float, expected_b
         raise ValueError(f"{arm} non-finite validation loss")
     stopped = meta["convergence"]
     best_convergence = meta["best_convergence"]
-    if stopped["best_step"] != 16500:
-        raise ValueError(f"{arm} best step is not 16500")
-    validate_stop_sequence(validation, stopped["best_step"], 19000)
+    if stopped["best_step"] != best_step:
+        raise ValueError(f"{arm} best step is not {best_step}")
+    validate_stop_sequence(validation, stopped["best_step"], stop_step)
     if (meta["arm"] != arm or meta["status"] != "converged" or meta["converged"] is not True
             or meta["stop_reason"] != EXPECTED_STOP or meta["final_unfrozen_blocks"] != 20
-            or meta["steps_completed"] != 19000 or meta["training_stopped_step"] != 19000
-            or meta["training_stopped_optimizer_steps"] != 19000
-            or meta["optimizer_steps"] != 16500 or meta["restored_best_step"] != 16500):
+            or meta["steps_completed"] != stop_step or meta["training_stopped_step"] != stop_step
+            or meta["training_stopped_optimizer_steps"] != stop_step
+            or meta["optimizer_steps"] != best_step or meta["restored_best_step"] != best_step):
         raise ValueError(f"{arm} terminal metadata mismatch")
     if (stopped["bad_evaluations"] != 5 or stopped["eligible"] is not True
             or best_convergence != {**stopped, "bad_evaluations": 0}):
         raise ValueError(f"{arm} stopped/best convergence metadata mismatch")
     latest = validation[-1]
     if latest["validation_loss"] != expected_latest:
-        raise ValueError(f"{arm} 19000 validation loss mismatch")
+        raise ValueError(f"{arm} {stop_step} validation loss mismatch")
     if stopped["best_validation_loss"] != expected_best:
         raise ValueError(f"{arm} best validation loss mismatch")
 
     resume_path = directory / "resume.pt"
     resume = torch.load(resume_path, map_location="cpu", weights_only=False)
     resume_hashes = actual_model_hashes(resume)
-    if (resume["step"] != 16500 or resume["optimizer_steps"] != 16500
+    if (resume["step"] != best_step or resume["optimizer_steps"] != best_step
             or resume["n_unfrozen"] != 20 or resume["checkpoint_phase"] != "restored_best_eligible"
             or resume["terminal_status"] != "converged" or resume_hashes != resume["model_tensor_sha256"]
             or resume["run_identity"] != meta["run_identity"]
@@ -112,7 +113,7 @@ def audit_converged_arm(root: Path, arm: str, expected_latest: float, expected_b
     best = torch.load(best_path, map_location="cpu", weights_only=False)
     best_hashes = actual_model_hashes(best)
     nested_hashes = actual_model_hashes(best["model"])
-    if (best["step"] != 16500 or best["optimizer_steps"] != 16500
+    if (best["step"] != best_step or best["optimizer_steps"] != best_step
             or best["n_unfrozen"] != 20 or best["checkpoint_phase"] != "best_eligible"
             or best["terminal_status"] != "running" or best_hashes != best["model_tensor_sha256"]
             or nested_hashes != best_hashes or best_hashes != resume_hashes
@@ -124,19 +125,19 @@ def audit_converged_arm(root: Path, arm: str, expected_latest: float, expected_b
     if meta["best_checkpoint_sha256"] != best_sha256 or meta["resume_checkpoint_sha256"] != resume_sha256:
         raise ValueError(f"{arm} run_meta checkpoint SHA256 mismatch")
     return {
-        "status": f"PASS_{arm.upper()}_NATURAL_CONVERGENCE_19000",
+        "status": f"PASS_{arm.upper()}_NATURAL_CONVERGENCE_{stop_step}",
         "arm": arm,
-        "stop_reason": meta["stop_reason"], "training_stopped_step": 19000,
-        "best_step": 16500, "best_validation_loss": stopped["best_validation_loss"],
+        "stop_reason": meta["stop_reason"], "training_stopped_step": stop_step,
+        "best_step": best_step, "best_validation_loss": stopped["best_validation_loss"],
         "convergence": stopped, "best_convergence": best_convergence,
-        "validation_19000": latest,
+        f"validation_{stop_step}": latest,
         "ledgers": {"train_rows": len(train), "batch_rows": len(batch),
                     "compute_rows": len(compute), "validation_rows": len(validation),
                     "duplicates": 0, "missing": 0, "record_order_consistent": True,
                     "losses_finite": True},
-        "resume": {"step": 16500, "sha256": resume_sha256,
+        "resume": {"step": best_step, "sha256": resume_sha256,
                    "phase": "restored_best_eligible", "model_tensor_sha256": resume_hashes},
-        "best": {"step": 16500, "sha256": best_sha256,
+        "best": {"step": best_step, "sha256": best_sha256,
                  "phase": "best_eligible", "model_tensor_sha256": best_hashes,
                  "nested_export_tensors_match": True},
         "best_resume_tensor_identity_match": True,
@@ -152,6 +153,16 @@ def audit_ensemble_converged(root: Path, matched_meta: dict) -> dict:
     meta = json.loads((root / "ensemble_context/run_meta.json").read_text())
     if not shared_identity(meta["run_identity"], matched_meta["run_identity"]):
         raise ValueError("ensemble/matched shared scientific identity mismatch")
+    result["shared_scientific_identity_with_matched"] = True
+    return result
+
+
+def audit_destroy_converged(root: Path, matched_meta: dict) -> dict:
+    result = audit_converged_arm(root, "destroy_interval_shuffle", 0.43465043765782385,
+                                 0.3995759222122996, stop_step=15000, best_step=12500)
+    meta = json.loads((root / "destroy_interval_shuffle/run_meta.json").read_text())
+    if not shared_identity(meta["run_identity"], matched_meta["run_identity"]):
+        raise ValueError("destroy/matched shared scientific identity mismatch")
     result["shared_scientific_identity_with_matched"] = True
     return result
 
@@ -204,9 +215,21 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=Path("/home/foldnar_incident_run"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--ensemble-converged", action="store_true")
+    parser.add_argument("--destroy-converged", action="store_true")
     args = parser.parse_args()
     matched_meta = json.loads((args.root / "matched_control/run_meta.json").read_text())
-    if args.ensemble_converged:
+    if args.destroy_converged:
+        destroy = audit_destroy_converged(args.root, matched_meta)
+        report = {
+            "schema_version": "foldnar.structured_margin_destroy_converged_15000_audit.v1",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "status": "PASS_DESTROY_NATURAL_CONVERGENCE_15000",
+            "destroy_interval_shuffle": destroy,
+            "structural_model_selection_performed": False,
+            "additional_evaluation_started": False,
+            "scientific_conclusion": None,
+        }
+    elif args.ensemble_converged:
         ensemble = audit_ensemble_converged(args.root, matched_meta)
         report = {
             "schema_version": "foldnar.structured_margin_ensemble_converged_19000_audit.v1",
