@@ -315,12 +315,22 @@ def test_matched_natural_convergence_states_and_no_structural_claim():
     assert "bad_evaluations=5" in text
     assert "best_convergence` 为同一 best/loss、**bad_evaluations=0**" in text
     assert "additional_evaluation_started=false" in text
-    assert "destroy/independent 未完成，四臂结构结论仍不存在" in text
+    assert "independent_context 继续训练" in text
+    assert "四臂独立结构评估仍未开始" in text
 
 
 @pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
 def test_matched_convergence_artifact_contract():
     assert ledger.verify_matched_convergence_contract() == []
+
+
+def test_destroy_convergence_record():
+    text = ledger.DOC.read_text()
+    assert "PASS_DESTROY_NATURAL_CONVERGENCE_15000" in text
+    assert "step=15000" in text
+    assert "best=**12500**" in text
+    assert "0.3995759222122996" in text
+    assert "destroy_converged_15000_audit.json" in text
 
 
 def test_matched_ledger_and_best_resume_integrity():
@@ -339,11 +349,11 @@ def test_ensemble_audit_time_status_and_four_arm_conclusion_gate():
     text = ledger.DOC.read_text()
     assert "step=10000、validation_loss=0.40810874768920063" in text
     assert "审计时历史状态" in text
-    assert "ensemble 同样在 **step=19000**" in text
+    assert "ensemble 在 **step=19000**" in text
     assert "best validation loss=**0.3766131074069069**" in text
-    assert "completed_arms={matched_control, ensemble_context}" in text
+    assert "当前三臂已收敛，independent_context 继续训练" in text
     assert "evaluation=null" in text
-    assert "两臂 validation margin 不可直接比较为结构优劣" in text
+    assert "validation margin 不可直接比较为结构优劣" in text
     assert "独立结构评估仍未开始" in text
 
 
