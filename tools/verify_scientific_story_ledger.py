@@ -105,6 +105,7 @@ SOURCES = {
     "margin_gate_summary_mirror": F / "structured_margin_independent_eval_v1/generation_01/gate_summary.json",
     "round72_delivery": Path("/home/rna_jev_external_result_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round72_delivery.pptx"),
     "round73_delivery": Path("/home/rna_jev_label_protocol_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round73_delivery.pptx"),
+    "official_gap_decomposition": F / "official_gap_decomposition_v1/gap_decomposition.json",
     "adopted_scheduler_state": INCIDENT_EVIDENCE_ROOT / "adopted_scheduler_state.json",
     "linearpartition_run": LINEARPARTITION_RUN / "run_report.json",
     "linearpartition_metrics": LINEARPARTITION_RUN / "metrics.json",
@@ -1326,6 +1327,29 @@ def verify_margin_final_verdict_contract() -> list[str]:
     return errors
 
 
+def verify_official_gap_decomposition_contract() -> list[str]:
+    errors = []
+    path = SOURCES["official_gap_decomposition"]
+    if not path.is_file():
+        return [f"missing official gap decomposition: {path}"]
+    data = json.loads(path.read_text())
+    if not all(data["registry_reconcile"].values()):
+        errors.append("official gap decomposition does not reconcile with prediction registry")
+    if data["panel"]["n_sequences"] != 5388 or data["panel"]["n_truth_pairs"] != 127660:
+        errors.append("official gap decomposition panel counts mismatch")
+    if round(data["recall_gap"], 10) != 0.4254269152 or round(data["precision_gap"], 10) != 0.1434221718:
+        errors.append("official gap decomposition recall/precision gap mismatch")
+    stacking = data["strata"]["stacking"]
+    if round(stacking["isolated"]["xens2_recall"], 4) != 0.2668 or round(stacking["isolated"]["bpfold_recall"], 4) != 0.7451:
+        errors.append("isolated-pair recall stratum mismatch")
+    chemistry = data["strata"]["chemistry"]
+    if round(chemistry["wobble"]["xens2_recall"], 4) != 0.2760 or round(chemistry["wobble"]["bpfold_recall"], 4) != 0.7562:
+        errors.append("wobble-pair recall stratum mismatch")
+    if data["scope"]["model_selection"] is not False or data["scope"]["gpu_used"] is not False:
+        errors.append("official gap decomposition scope overclaimed")
+    return errors
+
+
 def verify_links() -> list[str]:
     errors = []
     for target in re.findall(r"\[[^]]+\]\(([^)]+)\)", DOC.read_text()):
@@ -1512,6 +1536,12 @@ def verify_narrative_guards() -> list[str]:
         "df7b5281cb4d63b64dc9d55bd504b0c69bce088e",
         "Source Han Sans/Serif SC",
         "本 FAIL 由结构门本身决定，与暴露分层无关",
+        "recall 缺口（0.4254）而非 precision（0.1434）",
+        "孤立对 0.2668 vs 0.7451",
+        "GU wobble 0.2760 vs 0.7562",
+        "四问全过",
+        "bacf6fd",
+        "先验整合候选尚未实现/训练，无任何正结果宣称",
     ]
     errors = [f"missing narrative guard: {item}" for item in required if item not in text]
     if OBSOLETE_MARGIN_EVALUATOR_COMMIT in text:
@@ -1904,7 +1934,7 @@ def main() -> int:
     args = parser.parse_args()
     errors = verify_links() + verify_narrative_guards()
     if not args.links_only:
-        errors += verify_numbers() + verify_source_commits() + verify_evaluator_v3_contract() + verify_bpfold_official_contract() + verify_archiveii_official_contract() + verify_archiveii_full_recovery_contract() + verify_archiveii_clean_full_consistency() + verify_matched_convergence_contract() + verify_pdb_rfam_contract() + verify_incident_recovery_contract() + verify_ts0_contract() + verify_testsetb_contract() + verify_projected_recovery_history() + verify_rfam_release_contract() + verify_takeover_contract() + verify_margin_final_verdict_contract()
+        errors += verify_numbers() + verify_source_commits() + verify_evaluator_v3_contract() + verify_bpfold_official_contract() + verify_archiveii_official_contract() + verify_archiveii_full_recovery_contract() + verify_archiveii_clean_full_consistency() + verify_matched_convergence_contract() + verify_pdb_rfam_contract() + verify_incident_recovery_contract() + verify_ts0_contract() + verify_testsetb_contract() + verify_projected_recovery_history() + verify_rfam_release_contract() + verify_takeover_contract() + verify_margin_final_verdict_contract() + verify_official_gap_decomposition_contract()
     for error in errors:
         print(f"FAIL: {error}")
     if errors:
