@@ -534,3 +534,11 @@ def test_training_data_contrast_record():
     assert "tr0 训练的单 plana（s1，10,682 行）**0.3400**" in text
     assert "“官方 tr0 训练修复标签错配”假设被否定" in text
     assert "MEA 解码杠杆" in text
+
+
+def test_mea_decoder_refutation_record():
+    text = ledger.DOC.read_text()
+    assert "MEA 解码杠杆被否定" in text
+    assert "micro-F1 **0.4874** vs nussinov **0.4890**" in text
+    assert "[-0.0232,-0.0181]" in text
+    assert "推理期杠杆（先验权重/MEA）均否定" in text
