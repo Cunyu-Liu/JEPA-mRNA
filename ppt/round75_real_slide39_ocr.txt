@@ -1,0 +1,58 @@
+39• FOLDNAR PHASE 1 / THERMODYNAMIC PRIOR SIGNAL
+先验携带边缘对信号，神经＋先验混合逐层最优
+bpRNA-new official-reference 5388•六冻结系统统一分层 recall•描述性机制审计•不选模•纯CPU
+system
+micro-F1
+孤立对 recall
+wobble recall
+xens2•纯神经
+0.4890
+Vienna MFE • 纯热力学
+0.6022
+Vienna MEA• 纯热力学
+0.6157
+CONTRAfold•学习热力学
+0.6297
+BPfold official release
+0.6340
+BPfold replay• 神经＋先验
+0.7745
+① 先验携带边缘对信号•② 混合协同
+纯热力学（Vienna/CONTRAfold）孤立对 recall~0.60、wobble~0.60，是 xens2
+（0.267/0.276）的两倍以上
+BPfold replay（神经＋先验）在每一分层都严格优于纯神经与纯热力学：孤立 0.745、
+wobble 0.756、canonical 0.870
+机制与上限同时确立：先验补边缘对，神经＋先验存在协同
+0.2668
+0.2760
+0.6137
+0.6100
+0.6020
+0.6028
+0.6049
+0.6227
+0.5415
+0.5543
+0.7451
+0.7562
+关键含义与下一候选
+canonical recall
+0.4507
+0.7273
+0.7260
+0.7307
+0.6939
+0.8698
+ge128 recall
+0.2458
+0.5512
+0.5410
+0.4350
+0.3838
+0.6533
+xens2 在所有分层均低于纯 Vienna MEA—当前神经集成在该官方分布上甚至不及简单热力学
+基线
+提示神经评分本身欠校准/欠拟合；先验整合需同时补边缘对召回与神经评分质量
+下一候选：神经+热力学先验 score-level 混合（已过四问，尚未实现，无正结果宣称）
+分解提交 60e59a8•micro-F1 与 system_metrics 十字节对账（vienna_mea 0.6156863010 / contrafold 0.6296755882）
+• 不训练/不推理/不用 GPU/不选模• 非 clean-OOD/SOTA

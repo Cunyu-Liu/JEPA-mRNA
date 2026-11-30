@@ -1,0 +1,42 @@
+{
+  "status": "PASS_BUILD_REOPEN_19_PRIOR_XML_ATOMIC_REPLACE_HASH_GATE",
+  "deck": "/home/foldnar_incident_publication/round75_real_work/round75_real_copy.pptx",
+  "deck_sha256": "ecc2d42f30df7ff2602affa30c364e64fcb4961f71d1c608f2919685c59f43fc",
+  "deck_bytes": 94824,
+  "prior_deck_sha256": "3c322d31200db13b066bd2bf39df5a1eb111dac3f2495ccfaec3c526e8237e79",
+  "backup": "/home/foldnar_incident_publication/round75_real_work/round75_real_copy.pre_round75.pptx",
+  "backup_sha256": "3c322d31200db13b066bd2bf39df5a1eb111dac3f2495ccfaec3c526e8237e79",
+  "source_delivery": {
+    "path": "/home/rna_jev_gap_result_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round74_delivery.pptx",
+    "bytes": 91631,
+    "sha256": "3c322d31200db13b066bd2bf39df5a1eb111dac3f2495ccfaec3c526e8237e79"
+  },
+  "source_verification": {
+    "path": "/home/rna_jev_gap_result_ppt/ppt/round74_real_build_verification.json",
+    "bytes": 1940,
+    "sha256": "b7bb7df6373b5d5c6f25a8c4d6feb9a758d7ccdbe64e3976f4d2af15b4408524"
+  },
+  "thermo_prior_signal": {
+    "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/official_gap_decomposition_v1/thermo_prior_signal.json",
+    "bytes": 15234,
+    "sha256": "5db8669ee8a61f71da2c37fdf040c045e2192949b7d8a29482103d15eba286be"
+  },
+  "builder": "/home/rna_jev_gap_result_ppt/ppt/add_thermo_signal_round75.py",
+  "builder_sha256": "26614730dcc502a22e92363d7de5bbb6af3b8795af4e7470dafc0a901b64825b",
+  "scope": {
+    "model_selection": false,
+    "gpu_used": false,
+    "training": false,
+    "positive_result_claim": false,
+    "descriptive_mechanism_audit": true
+  },
+  "atomic_replace": true,
+  "temporary_copy_only": true,
+  "real_ppt_modified": false,
+  "slide_count": 20,
+  "added_slide_number": 39,
+  "prior_slide_xml_preserved": 19,
+  "shape_bounds_checks": 11,
+  "new_slide_text_chars": 1030,
+  "render_visual_check": "PENDING_SEPARATE_RENDER_AND_OCR"
+}
