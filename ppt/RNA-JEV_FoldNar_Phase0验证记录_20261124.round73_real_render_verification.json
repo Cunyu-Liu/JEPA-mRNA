@@ -1,0 +1,41 @@
+{
+  "status": "PASS_RENDER_PDF_TEXT_AND_SLIDE37_OCR",
+  "deck_label": "REAL_ROUND72_DELIVERY_PLUS_PAGE37",
+  "deck": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.round73_work/real/round73_real_copy.pptx",
+  "deck_sha256": "0db4f6691db6d89b8eccb47ff45c0ae6e0f9500d4b2dd8389b77bcf4787fe8da",
+  "deck_unchanged": true,
+  "slides_rendered": 18,
+  "deck_slide_count": 18,
+  "renderer": "LibreOffice 26.8.1.1 bf6ef2662401c7d6dce671ab4deb26ee0af3a7c1 headless PDF; pdftoppm 120 dpi; OCR 400 dpi",
+  "ppt_to_pdf_complete_text_checks": 720,
+  "missing_or_clipped_text": [],
+  "wrap_tolerant_matches": [
+    {
+      "slide": 30,
+      "text": "16 门仅 4 过 / 12 失败"
+    },
+    {
+      "slide": 36,
+      "text": "PROJECTED · TS0 1288 · TestSetB 428\nfrozen project IDs；与 official 分开报告"
+    }
+  ],
+  "missing_new_page_pdf_text": [],
+  "missing_new_page_ocr_text": [],
+  "obsolete_evidence_text": [],
+  "ocr": {
+    "deck_index": 18,
+    "display_number": 37,
+    "png": "slide37-ocr.png",
+    "png_sha256": "2c1fe676622c834ed92cf67c646133aa7cedd2e3107ef931b25310e0e5ba75c0",
+    "text_path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.round73_work/real/render_real/slide37-ocr.txt",
+    "engine": "macOS Vision zh-Hans/en-US",
+    "characters": 1519
+  },
+  "pdf_sha256": "629bf048062a3937fb4282fe17604e921e9c47f1db353a5768dcce3486711c24",
+  "real_ppt_modified": false,
+  "cjk_fonts_verified": [
+    "Source Han Sans SC",
+    "Source Han Serif SC"
+  ],
+  "visual_review": "MODEL_NO_IMAGE_INPUT: substituted by full PDF-text checks + 400dpi OCR + builder shape-bounds audit"
+}

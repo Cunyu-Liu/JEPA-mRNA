@@ -84,7 +84,8 @@ def test_synthetic17_to_page37_preserves_all_prior_xml_and_real_ppt(tmp_path):
         "testsetb_official_full_coverage_identities": 7,
         "rfam_temporal_novel_supported": 269, "rfam_temporal_unchecked": 110,
         "rfam_temporal_blanket_qualified": False,
-        "pretrain_exposure_ranking_veto": False, "four_arm_converged": False,
+        "pretrain_exposure_ranking_veto": False, "four_arm_converged": True,
+        "four_arm_scientific_pass": False,
         "complete_sota_closed": False, "model_selection": False,
     }
     with zipfile.ZipFile(built["source"]) as before, zipfile.ZipFile(built["deck"]) as after:
@@ -103,8 +104,10 @@ def test_synthetic17_to_page37_preserves_all_prior_xml_and_real_ppt(tmp_path):
                    "RNAstructure fold/MaxExpect：1302/1305 · 429/430 partial",
                    "Rfam temporal：269 novel-supported", "110 UNCHECKED",
                    "TR1c exact 33", "cross-panel exact 2", "训练重叠不豁免",
-                   "5381/5388", "2048/2544", "下游去重后正常排序", "历史审计，不作排名否决", "完整 SOTA 仍未闭环", "四臂未收敛"):
+                   "5381/5388", "2048/2544", "下游去重后正常排序", "历史审计，不作排名否决", "完整 SOTA 仍未闭环", "四臂已收敛·独立验收FAIL"):
         assert phrase in content
+    assert "四臂未收敛" not in content
+    assert "GPU queued" not in content
     assert "58 rebuilt / 95 UNCHECKED" not in content
     assert "PDB58/95" not in content
     assert "全集无任何 full-coverage prediction" not in content
