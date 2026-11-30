@@ -1,0 +1,49 @@
+{
+  "status": "PASS_RENDER_PDF_TEXT_AND_SLIDE34_35_36_OCR",
+  "deck_label": "REAL_ROUND72_DELIVERY_MARGIN_FAIL_17_SLIDES",
+  "deck": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.round72_work/real_delivery/RNA-JEV_FoldNar_Phase0验证记录_20261124.round72_delivery.pptx",
+  "deck_sha256": "592d3b15c2ab460efbc8e7f2e350986712696b8558e3c97f661d090857877380",
+  "deck_unchanged": true,
+  "slides_rendered": 17,
+  "deck_slide_count": 17,
+  "renderer": "LibreOffice 26.8.1.1 bf6ef2662401c7d6dce671ab4deb26ee0af3a7c1 headless PDF; pdftoppm 120 dpi; OCR 400 dpi",
+  "ppt_to_pdf_complete_text_checks": 689,
+  "missing_or_clipped_text": [],
+  "missing_new_page_pdf_text": {},
+  "missing_new_page_ocr_text": {},
+  "ocr": {
+    "34": {
+      "deck_index": 15,
+      "png": "slide34-ocr.png",
+      "png_sha256": "28908142d53bafdfe55f1379d2671cabc8dbfeef136fb39ba3cb2773f7f7649f",
+      "text_path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.round72_work/real_delivery/render_real/slide34-ocr.txt",
+      "engine": "macOS Vision zh-Hans/en-US",
+      "characters": 1420,
+      "missing": []
+    },
+    "35": {
+      "deck_index": 16,
+      "png": "slide35-ocr.png",
+      "png_sha256": "19906960d435dd069c56230cf241f1f08a9fef6e3eeab738277a0e88a5b889e7",
+      "text_path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.round72_work/real_delivery/render_real/slide35-ocr.txt",
+      "engine": "macOS Vision zh-Hans/en-US",
+      "characters": 830,
+      "missing": []
+    },
+    "36": {
+      "deck_index": 17,
+      "png": "slide36-ocr.png",
+      "png_sha256": "cd5bfce6c91b6d6122ff4e867f18514b61de56690bf08c563d1a170b7d6f4cbe",
+      "text_path": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.round72_work/real_delivery/render_real/slide36-ocr.txt",
+      "engine": "macOS Vision zh-Hans/en-US",
+      "characters": 1066,
+      "missing": []
+    }
+  },
+  "pdf_sha256": "bfa07c6e8e3027b303ea62c024e62a15926ddcf2c8fdbae0a96ce3c83889e488",
+  "real_margin_data_used": true,
+  "real_ppt_modified": false,
+  "ocr_confusable_normalization": "12-char hex tokens only: o->0, l->1 (Vision 0/o confusion on d597cbf08fbb)",
+  "layout_audit": "all 17 slides: zero out-of-bounds shapes; min font 7.0pt (slide15 family-CI line), others >=7.6pt",
+  "visual_review": "MODEL_NO_IMAGE_INPUT: substituted by full PDF-text checks + 400dpi OCR + geometric bounds/font audit"
+}

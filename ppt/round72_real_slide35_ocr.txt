@@ -1,0 +1,40 @@
+35• FOLDNAR EXTERNAL RESULTS / OFFICIAL-REFERENCE RAW-EXPOSURE
+structRFM
+OFFICIAL_REFERENCE_5388 •28 full-coverage systems•
+• A = structRFM -
+structRFM officialv0.0.8• single
+BPfold project replay• six-checkpoint
+CONTRAfold•deterministic MEA
+xens2 •frozen project ensemble
+micro-F1
+0.4875747710
+0.7745179151
+0.6296755882
+0.4890166090
+RAW-EXPOSURE DESCRIPTIVE * CLEAN SOTA
+28
+BPfold
+replay
+prediction_id / path / SHA
+release
+release
+replay
+panel commit e7ff4e76 •system_metrics SHA 641048b3df85 • registry/system rows + prediction SHA verified
+DERIVED_FROM_BPFOLD_PREDICTIONS
+raw
+A micro
+reference
+-0.286943
+-0.142101
+-0.001442
+macro-F1
+0.4850647195
+0.7827906824
+0.6424043796
+0.4972882639
+A macro
+reference
+-0.297726
+-0.157340
+-0.012224
+official-reference SHA 4924e351..•5388 records • 28 full coverage• second implementation PASS

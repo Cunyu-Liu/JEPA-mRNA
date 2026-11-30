@@ -1,0 +1,595 @@
+{
+  "status": "PASS_BUILD_REOPEN_14_PRIOR_XML_ATOMIC_REPLACE_HASH_GATE",
+  "scientific_status": "FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL",
+  "scientific_overall_pass": false,
+  "deck": "/home/foldnar_incident_publication/publication_work_rerun6/transaction/RNA-JEV_FoldNar_Phase0验证记录_20261124.pptx",
+  "deck_sha256": "ea08af95576ef2bf185822bbeb7c3d872fc39ca03cc4c0abe21b8e2018977fe1",
+  "deck_bytes": 77420,
+  "prior_deck_sha256": "89d2aee9c83ace55385eaf1bfc6f619ff3422168f99f9152fe232c4ccb0524d0",
+  "backup": "/home/foldnar_incident_publication/publication_work_rerun6/transaction/round71_source14.pptx",
+  "backup_sha256": "89d2aee9c83ace55385eaf1bfc6f619ff3422168f99f9152fe232c4ccb0524d0",
+  "builder": "/home/rna_jev_external_result_ppt/ppt/add_phase0_structured_margin_result_round71.py",
+  "builder_sha256": "6c5ac80e7ee4aa61da4c41a139e0fe91bbd522d492f919f1c329e359d00e059c",
+  "evaluation_root": "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01",
+  "cross_source_boundary": {
+    "root": "/teams/HoulabData_1788502323/liucunyu/foldnar/cross_source_leakage_v1",
+    "code_commit": "06fa2f8e039a41324063ecf975c0101958243dab",
+    "summary": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/cross_source_leakage_v1/summary.json",
+      "bytes": 12568,
+      "sha256": "686954c2ed3257c75cee62cf66652c767fff8948964f1d0317163fe091acc059"
+    },
+    "artifact_manifest": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/cross_source_leakage_v1/artifact_manifest.json",
+      "bytes": 9393,
+      "sha256": "3285df97ebb0a9aa964c3d602a04143fc8a784ad524d20ee737c4ec5b1cc2b0b"
+    },
+    "independent_verification": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/cross_source_leakage_v1/independent_verification.json",
+      "bytes": 4260,
+      "sha256": "35da29ba85574dccd36c14797f99196348f448b39638daa382b80e664cf3df0f"
+    },
+    "matched_clean": {
+      "n_chanrg_validation_input": 5872,
+      "n_cluster_closure_excluded_chanrg_validation": 769,
+      "n_cluster_only_excluded_chanrg_validation": 23,
+      "n_direct_hit_chanrg_validation": 746,
+      "n_direct_hit_tr1c_cluster_train": 2499,
+      "n_implicated_chanrg80_clusters": 704,
+      "n_implicated_chanrg_train_cluster_members": 0,
+      "n_remaining_after_observed_exclusion": 5103,
+      "n_tr1c_cluster_train": 33421,
+      "remaining_state": "NOT_DETECTED_UNKNOWN",
+      "route_selection_eligible_for_current_tr1c_cluster_train_gec": false,
+      "state": "HOMOLOGY_DETECTED"
+    },
+    "gec_qualification": {
+      "changed": false,
+      "previous_state": "INELIGIBLE",
+      "reason": "Current registered GEC runs use TR1c cluster-train, not exact CHANRG matched-clean Train lineage; raw CHANRG Validation is independently non-route-eligible, and this local screen cannot certify any remaining subset clean.",
+      "registered_run_ids": [
+        "gec_seed0_v1/destroy_interval_shuffle",
+        "gec_seed0_v1/ensemble_context",
+        "gec_seed0_v1/independent_context",
+        "gec_seed0_v1/matched_control",
+        "gec_seed0_v2/destroy_interval_shuffle",
+        "gec_seed0_v2/ensemble_context",
+        "gec_seed0_v2/independent_context",
+        "gec_seed0_v2/matched_control",
+        "gec_seed0_v3/destroy_interval_shuffle",
+        "gec_seed0_v3/ensemble_context",
+        "gec_seed0_v3/independent_context",
+        "gec_seed0_v3/matched_control"
+      ],
+      "state_after_this_screen": "INELIGIBLE",
+      "train_ids_sha256": "3a5bdb60098c46a4db8923829f34b2827288be7bf54e795cba2627664c0584f3"
+    },
+    "display_boundary": "cross80 matched-clean val 5,872−closure 769=5,103 NOT_DETECTED_UNKNOWN (not clean) · GEC INELIGIBLE"
+  },
+  "exposure_sensitivity": {
+    "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/exposure_sensitivity.json",
+    "bytes": 359541,
+    "sha256": "1ae989ed6ffae43667b1d1415706845e9a6e6d1ff29196db29cd4b945454eb6d",
+    "embedded_field": "preregistered_exposure_sensitivity",
+    "embedded_matches": true,
+    "cluster_dev_counts": {
+      "EXACT": 7978,
+      "HOMOLOGY": 539,
+      "NOT_DETECTED_UNKNOWN": 626
+    },
+    "unknown_ensemble_minus_control": {
+      "pair": {
+        "f1": {
+          "delta_ensemble_minus_control": -0.053246296119363656,
+          "ensemble_context": 0.016116799393249906,
+          "family_cluster_sensitivity_ci95": [
+            -0.0603663080747536,
+            -0.04650948147711509
+          ],
+          "matched_control": 0.06936309551261356,
+          "paired_ci95": [
+            -0.06516478052097019,
+            -0.041022102284911634
+          ]
+        },
+        "precision": {
+          "delta_ensemble_minus_control": -0.10247164576060963,
+          "ensemble_context": 0.8542713567839196,
+          "family_cluster_sensitivity_ci95": [
+            -0.1560858459466922,
+            -0.056881405116605575
+          ],
+          "matched_control": 0.9567430025445293,
+          "paired_ci95": [
+            -0.2034775666105922,
+            -0.030811389264654945
+          ]
+        },
+        "recall": {
+          "delta_ensemble_minus_control": -0.027850887687227828,
+          "ensemble_context": 0.008135139015169641,
+          "family_cluster_sensitivity_ci95": [
+            -0.0316043757394748,
+            -0.024276800222665543
+          ],
+          "matched_control": 0.03598602670239747,
+          "paired_ci95": [
+            -0.03420767664184041,
+            -0.021465905191375232
+          ]
+        }
+      },
+      "stem": {
+        "f1": {
+          "delta_ensemble_minus_control": -0.004530866528223522,
+          "ensemble_context": 0.0,
+          "family_cluster_sensitivity_ci95": [
+            -0.006276131658964918,
+            -0.0027554270556538587
+          ],
+          "matched_control": 0.004530866528223522,
+          "paired_ci95": [
+            -0.00799854946238331,
+            -0.0018963280862630656
+          ]
+        },
+        "precision": {
+          "delta_ensemble_minus_control": -0.030379746835443037,
+          "ensemble_context": 0.0,
+          "family_cluster_sensitivity_ci95": [
+            -0.04120552249737986,
+            -0.018848986999171723
+          ],
+          "matched_control": 0.030379746835443037,
+          "paired_ci95": [
+            -0.05141529941025253,
+            -0.013122500721441239
+          ]
+        },
+        "recall": {
+          "delta_ensemble_minus_control": -0.0024479804161566705,
+          "ensemble_context": 0.0,
+          "family_cluster_sensitivity_ci95": [
+            -0.0033946488647071662,
+            -0.001491772773702344
+          ],
+          "matched_control": 0.0024479804161566705,
+          "paired_ci95": [
+            -0.004352169672098898,
+            -0.0010217536252403684
+          ]
+        }
+      },
+      "targets": {
+        "isolated_pair:isolated": {
+          "f1": {
+            "delta_ensemble_minus_control": 0.0,
+            "ensemble_context": 0.0,
+            "family_cluster_sensitivity_ci95": [
+              0.0,
+              0.0
+            ],
+            "matched_control": 0.0,
+            "paired_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "precision": {
+            "delta_ensemble_minus_control": 0.0,
+            "ensemble_context": 0.0,
+            "family_cluster_sensitivity_ci95": [
+              0.0,
+              0.0
+            ],
+            "matched_control": 0.0,
+            "paired_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "delta_ensemble_minus_control": 0.0,
+            "ensemble_context": 0.0,
+            "family_cluster_sensitivity_ci95": [
+              0.0,
+              0.0
+            ],
+            "matched_control": 0.0,
+            "paired_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "pair_span:16_31": {
+          "f1": {
+            "delta_ensemble_minus_control": -0.011707935348077587,
+            "ensemble_context": 0.020600558659217876,
+            "family_cluster_sensitivity_ci95": [
+              -0.0205185420982226,
+              -0.0031585919250423735
+            ],
+            "matched_control": 0.03230849400729546,
+            "paired_ci95": [
+              -0.025308424100748086,
+              0.003778528832545354
+            ]
+          },
+          "precision": {
+            "delta_ensemble_minus_control": -0.08500797448165875,
+            "ensemble_context": 0.8939393939393939,
+            "family_cluster_sensitivity_ci95": [
+              -0.17177498100637986,
+              -0.008261249527752939
+            ],
+            "matched_control": 0.9789473684210527,
+            "paired_ci95": [
+              -0.2512033277605286,
+              0.03066995517732213
+            ]
+          },
+          "recall": {
+            "delta_ensemble_minus_control": -0.006004945249028611,
+            "ensemble_context": 0.010420346167432003,
+            "family_cluster_sensitivity_ci95": [
+              -0.010512604480963377,
+              -0.001611719813794841
+            ],
+            "matched_control": 0.016425291416460614,
+            "paired_ci95": [
+              -0.012983987972782234,
+              0.001958838135778216
+            ]
+          }
+        },
+        "pair_span:32_63": {
+          "f1": {
+            "delta_ensemble_minus_control": -0.09191312513180042,
+            "ensemble_context": 0.018911617136240833,
+            "family_cluster_sensitivity_ci95": [
+              -0.10541239141157618,
+              -0.07871322788305195
+            ],
+            "matched_control": 0.11082474226804125,
+            "paired_ci95": [
+              -0.11460942609342462,
+              -0.06793146127798373
+            ]
+          },
+          "precision": {
+            "delta_ensemble_minus_control": -0.1086601307189542,
+            "ensemble_context": 0.875,
+            "family_cluster_sensitivity_ci95": [
+              -0.20292125783068704,
+              -0.02874607849418772
+            ],
+            "matched_control": 0.9836601307189542,
+            "paired_ci95": [
+              -0.30188679245283023,
+              0.015217093991403356
+            ]
+          },
+          "recall": {
+            "delta_ensemble_minus_control": -0.049161139289894656,
+            "ensemble_context": 0.009559110417479515,
+            "family_cluster_sensitivity_ci95": [
+              -0.056582453194470764,
+              -0.04192956094281216
+            ],
+            "matched_control": 0.05872024970737417,
+            "paired_ci95": [
+              -0.06162854734370473,
+              -0.03623170176835511
+            ]
+          }
+        },
+        "pair_span:64_127": {
+          "f1": {
+            "delta_ensemble_minus_control": -0.04897192232718548,
+            "ensemble_context": 0.005608974358974359,
+            "family_cluster_sensitivity_ci95": [
+              -0.06252818229992325,
+              -0.035680296980219794
+            ],
+            "matched_control": 0.05458089668615984,
+            "paired_ci95": [
+              -0.07209499386571204,
+              -0.02674155111307626
+            ]
+          },
+          "precision": {
+            "delta_ensemble_minus_control": 0.07894736842105265,
+            "ensemble_context": 1.0,
+            "family_cluster_sensitivity_ci95": [
+              0.017646144982228003,
+              0.13656134295196637
+            ],
+            "matched_control": 0.9210526315789473,
+            "paired_ci95": [
+              -0.7436701156421179,
+              0.19512195121951215
+            ]
+          },
+          "recall": {
+            "delta_ensemble_minus_control": -0.025311370028123746,
+            "ensemble_context": 0.002812374447569305,
+            "family_cluster_sensitivity_ci95": [
+              -0.03250593911627461,
+              -0.018329741883255923
+            ],
+            "matched_control": 0.02812374447569305,
+            "paired_ci95": [
+              -0.03769465648854962,
+              -0.013621250000000003
+            ]
+          }
+        },
+        "pair_span:ge128": {
+          "f1": {
+            "delta_ensemble_minus_control": -0.09339774557165863,
+            "ensemble_context": 0.0,
+            "family_cluster_sensitivity_ci95": [
+              -0.13062156684557177,
+              -0.058046354200032894
+            ],
+            "matched_control": 0.09339774557165863,
+            "paired_ci95": [
+              -0.1550186055079672,
+              -0.033083397832817364
+            ]
+          },
+          "precision": {
+            "delta_ensemble_minus_control": -0.58,
+            "ensemble_context": 0.0,
+            "family_cluster_sensitivity_ci95": [
+              -0.719487992611285,
+              -0.4274998978424322
+            ],
+            "matched_control": 0.58,
+            "paired_ci95": [
+              -0.8125578703703704,
+              -0.2652210884353746
+            ]
+          },
+          "recall": {
+            "delta_ensemble_minus_control": -0.050788091068301226,
+            "ensemble_context": 0.0,
+            "family_cluster_sensitivity_ci95": [
+              -0.07204430030741622,
+              -0.030959427372190026
+            ],
+            "matched_control": 0.050788091068301226,
+            "paired_ci95": [
+              -0.08761958266452649,
+              -0.017598018909303615
+            ]
+          }
+        }
+      }
+    }
+  },
+  "final_json": {
+    "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/independent_evaluation.json": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/independent_evaluation.json",
+      "bytes": 8666141,
+      "sha256": "2f2159b27702f5c290200313659724369a2dced303e868b49ce7f6eff94c2689"
+    },
+    "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/gate_summary.json": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/gate_summary.json",
+      "bytes": 21620,
+      "sha256": "4b753c306a58a059c6358863c2f24160e549b3092d78babb7bbe45197eb06a41"
+    },
+    "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/input_manifest.json": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/input_manifest.json",
+      "bytes": 2990,
+      "sha256": "93647c89a80b8f028dceb80e81155ded73a7e8196b5d77a83ceefbb0c1e2655e"
+    },
+    "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/exposure_sensitivity.json": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/exposure_sensitivity.json",
+      "bytes": 359541,
+      "sha256": "1ae989ed6ffae43667b1d1415706845e9a6e6d1ff29196db29cd4b945454eb6d"
+    }
+  },
+  "verified_source_identities": [
+    {
+      "path": "/home/foldnar_incident_eval/predictions/destroy_interval_shuffle/dev_predictions.jsonl",
+      "bytes": 5433255,
+      "sha256": "5a73a8ac44eed0a052a230c4ac4224fa20e020a508bf576c011f157d3a859db3"
+    },
+    {
+      "path": "/home/foldnar_incident_eval/predictions/ensemble_context/dev_predictions.jsonl",
+      "bytes": 5322825,
+      "sha256": "e20e1cff3206073ed9f5dc5795373843fbdfac7319e458a0d8be02d06d0a5362"
+    },
+    {
+      "path": "/home/foldnar_incident_eval/predictions/independent_context/dev_predictions.jsonl",
+      "bytes": 5334305,
+      "sha256": "c251ccd3e70bb3e4deefc4770c24c0fe594160c49e20c5f2a05f8d8eed749769"
+    },
+    {
+      "path": "/home/foldnar_incident_eval/predictions/matched_control/dev_predictions.jsonl",
+      "bytes": 5496352,
+      "sha256": "eca7b4ba60bbc12db846776101a32195a72a23058cba237f339cbad001111a26"
+    },
+    {
+      "path": "/home/foldnar_incident_run/destroy_interval_shuffle/best.pt",
+      "bytes": 5763510218,
+      "sha256": "cb67f7aa5c7526574370e535a5f780c785cdc3c323672a287f8384e6f9785824"
+    },
+    {
+      "path": "/home/foldnar_incident_run/destroy_interval_shuffle/resume.pt",
+      "bytes": 5763393832,
+      "sha256": "8082f98952c1d805d0209299f7127250180f5d74181832c7aa2dffe2cda82274"
+    },
+    {
+      "path": "/home/foldnar_incident_run/destroy_interval_shuffle/validation_log.jsonl",
+      "bytes": 8837,
+      "sha256": "b4ddd834545a04795230223a74f644a83b1859e924d9742aa1073c2dfd0769c7"
+    },
+    {
+      "path": "/home/foldnar_incident_run/ensemble_context/best.pt",
+      "bytes": 5763430410,
+      "sha256": "bb55f54b95b54b6cf15447977ba15113466a80c48a9bae5ced7226fbbfb9b715"
+    },
+    {
+      "path": "/home/foldnar_incident_run/ensemble_context/resume.pt",
+      "bytes": 5763313960,
+      "sha256": "0531decdff9479a653f766455f83f1a6e0077391ad6a26252276fcce24b2d44d"
+    },
+    {
+      "path": "/home/foldnar_incident_run/ensemble_context/validation_log.jsonl",
+      "bytes": 11270,
+      "sha256": "8e3664c97f269a89835bce97a4077c23f872d7e8927050660eabfc803d429966"
+    },
+    {
+      "path": "/home/foldnar_incident_run/independent_context/best.pt",
+      "bytes": 5763550218,
+      "sha256": "1579df297578980abc28488f5ab0da02f3ced463e5f5bc50685d07a052304f5c"
+    },
+    {
+      "path": "/home/foldnar_incident_run/independent_context/resume.pt",
+      "bytes": 5763433768,
+      "sha256": "fdc05caf52993b7c012a9253c818977ad5adab0139587f219437fb2bb0d24e53"
+    },
+    {
+      "path": "/home/foldnar_incident_run/independent_context/validation_log.jsonl",
+      "bytes": 7617,
+      "sha256": "7f22c560c7facfd9a9e279296d61322b9e07e9abe946e2397a833b9fb679a627"
+    },
+    {
+      "path": "/home/foldnar_incident_run/matched_control/best.pt",
+      "bytes": 5763430346,
+      "sha256": "acec9e6f3bc025597fef673422ab2b1d4081587ba7a5172b3494ce9c05e42ad0"
+    },
+    {
+      "path": "/home/foldnar_incident_run/matched_control/resume.pt",
+      "bytes": 5763313960,
+      "sha256": "5a9167ff1d26327c38900ec6e248fd752b8520eac7dc91d1a253afcb3735f1a6"
+    },
+    {
+      "path": "/home/foldnar_incident_run/matched_control/validation_log.jsonl",
+      "bytes": 11265,
+      "sha256": "556b0c37e0e43559cf7c832ba2a7113f075523d5f65cce2dc19a0b909977cc7e"
+    },
+    {
+      "path": "/home/rna_jev_margin_incident_recovery/configs/gec_structured_margin_convergence_v1.json",
+      "bytes": 5407,
+      "sha256": "ed06b080a5427593700c86a8160a90dba1920b1b52575af44c7499324e7e3f23"
+    },
+    {
+      "path": "/home/rna_jev_margin_incident_recovery/docs/plans/2026-11-26-structured-margin-candidate-design.md",
+      "bytes": 4563,
+      "sha256": "c86aad08ff79e3029ac3f11977642169e6a5e133a0bd85e2dc16d4ebcc9203e2"
+    },
+    {
+      "path": "/home/rna_jev_margin_incident_recovery/manifests/foldnar_v1/model_dev_registry.json",
+      "bytes": 12987,
+      "sha256": "62ae08e06f1b3a291c2de2a9cf52d2e57ec55570396fc810cd3638612c774902"
+    },
+    {
+      "path": "/home/rna_jev_margin_incident_recovery/tools/structured_margin_exposure_sensitivity_v1.py",
+      "bytes": 16428,
+      "sha256": "53a4f85cc3ced73864dbe9e43c82fb4f434d48f92e2b08b8d93bfce0a87a1d77"
+    },
+    {
+      "path": "/home/rna_jev_margin_incident_recovery/tools/structured_margin_independent_eval_v1.py",
+      "bytes": 31029,
+      "sha256": "2f30409e0fd247e8f8b5a89615e400ddd16441256adfe96cb662ce7de91819b9"
+    },
+    {
+      "path": "/home/rna_jev_pretrain_exposure/manifests/pretrain_exposure_v1/asset_registry.json",
+      "bytes": 5441,
+      "sha256": "37cdabc5b5132fc29224b1a3890fd25e642999f5fc87e9c7b96613a509006e4a"
+    },
+    {
+      "path": "/home/rna_jev_pretrain_exposure/manifests/pretrain_exposure_v1/independent_verification.json",
+      "bytes": 3973,
+      "sha256": "a8f43054123e9ce1a02cf436f223267d4d1f7167e7227d78088c20f8786e5484"
+    },
+    {
+      "path": "/home/rna_jev_pretrain_exposure/manifests/pretrain_exposure_v1/sequence_registry.jsonl.gz",
+      "bytes": 17438713,
+      "sha256": "5c0d95a31abe849a76975f06216835a3707129d139beb92569d112b645503301"
+    },
+    {
+      "path": "/home/rna_jev_pretrain_exposure/manifests/pretrain_exposure_v1/summary.json",
+      "bytes": 20746,
+      "sha256": "af39cd32a42344340f7d083b606e9d79208414d15b0e47d0690c40bfb28f4866"
+    },
+    {
+      "path": "/root/rna_jepa_data/ss_data/jsonl/bprna_tr1c.jsonl",
+      "bytes": 31262653,
+      "sha256": "5f024ab2c488e790632bdc7383452f8ef00b92af8fb3b027623ca1b2a49ea854"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/gec_run_identity_v1/phase0d_identity_convergence_20261124T034824Z/phase0d_gec_four_arm_convergence_contract_v1.json",
+      "bytes": 14979,
+      "sha256": "c579405a7275b3e20d2f6a183137e8cdff816765bf647d0df6d4ba5ab2d0ba3e"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/gec_seed0_v3/destroy_interval_shuffle/dev_predictions.jsonl",
+      "bytes": 7270784,
+      "sha256": "2cd847d8061b35bedfcd65a3e15b7c2bde430e48ce8d4d2cf1d382cc4872fd8f"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/gec_seed0_v3/ensemble_context/dev_predictions.jsonl",
+      "bytes": 7048672,
+      "sha256": "6d0b5fac167cd9c3f9dc3421abe1eb1d520f7abea0d936c033553d7ea3602ea8"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/gec_seed0_v3/independent_context/dev_predictions.jsonl",
+      "bytes": 7190169,
+      "sha256": "e946b5f652e0493f37f9f1f41e2a948b602b6c885fe3c5da44e7cd6ac2bc7116"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/gec_seed0_v3/matched_control/dev_predictions.jsonl",
+      "bytes": 7129508,
+      "sha256": "13d7b3c0f2d158cfa0e679254ac40b0e60b2dd235a2b739b6395fa5b1bbec3d5"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/gec_seed0_v3_requalified_v1/artifact_manifest.json",
+      "bytes": 1123,
+      "sha256": "ff34e3b0c072b49a16b7c96a463ebb7177f2eab386168a516813df39370a978a"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/gec_seed0_v3_requalified_v1/input_manifest.json",
+      "bytes": 21843,
+      "sha256": "ed85699ffc83b81fa3090f13a2ef1c1d093d7d1af1a13943b84da3978811b8e2"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/gec_seed0_v3_requalified_v1/qualification_summary.json",
+      "bytes": 4085,
+      "sha256": "542d3f887e33c8945f67ee8e57c445805e0e5578a302b0ce692be023aa29a06a"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/model_dev_v1/tr1c_cluster80_dev_ids.txt",
+      "bytes": 306963,
+      "sha256": "2560ecadf85b2557de048f53c4c0dddbb7841b840feae1e90deed7aceb1f1ae6"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/model_dev_v1/tr1c_cluster80_train_ids.txt",
+      "bytes": 1130259,
+      "sha256": "3a5bdb60098c46a4db8923829f34b2827288be7bf54e795cba2627664c0584f3"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/model_dev_v1/tr1c_panel_records.jsonl.gz",
+      "bytes": 3851786,
+      "sha256": "3ed9621dde2662b94f6ff49767e41bd6b790d8f677b9ba033ee5c501ebe4c1fe"
+    }
+  ],
+  "evaluator_git_head": "d597cbf08fbb3f8e8f3fcab1a64020c144bbd3f6",
+  "panel": {
+    "n_pairs": 247013,
+    "n_sequences": 9143,
+    "panel_id": "tr1c_cluster80_dev_v1"
+  },
+  "atomic_replace": true,
+  "slide_count": 15,
+  "deck_slide_index": 15,
+  "added_slide_number": 34,
+  "prior_slide_xml_preserved": 14,
+  "shape_bounds_checks": 18,
+  "new_slide_text_chars": 1546,
+  "render_visual_check": "PENDING_SEPARATE_RENDER_AND_OCR"
+}
