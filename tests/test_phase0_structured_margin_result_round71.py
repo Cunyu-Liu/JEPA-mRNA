@@ -67,7 +67,11 @@ def make_fixture(root: Path, scientific_pass: bool, family_null: bool = False) -
         nll_prediction.write_text(json.dumps({"fixture": marker, "nll_arm": arm}) + "\n")
         nll_inputs[f"{arm}:dev_predictions"] = file_identity(nll_prediction)
     script = root / "evaluator.py"
-    script.write_text("# synthetic evaluator identity only\n")
+    approved_script = Path("/home/rna_jev_margin_evaluator/tools/structured_margin_independent_eval_v1.py")
+    if approved_script.is_file():
+        script.write_bytes(approved_script.read_bytes())
+    else:
+        script.write_text("# synthetic evaluator identity only\n")
     nll_summary = root / "qualified_nll_summary.json"
     nll_manifest = root / "qualified_nll_manifest.json"
     nll_input_manifest = root / "qualified_nll_input_manifest.json"
@@ -119,7 +123,11 @@ def make_fixture(root: Path, scientific_pass: bool, family_null: bool = False) -
     }
     write_json(root / "exposure_sensitivity.json", exposure)
     exposure_script = root / "exposure_evaluator.py"
-    exposure_script.write_text("# synthetic exposure evaluator identity only\n")
+    approved_exposure_script = Path("/home/rna_jev_margin_evaluator/tools/structured_margin_exposure_sensitivity_v1.py")
+    if approved_exposure_script.is_file():
+        exposure_script.write_bytes(approved_exposure_script.read_bytes())
+    else:
+        exposure_script.write_text("# synthetic exposure evaluator identity only\n")
     arm_metrics = {}
     comparisons = {}
     nll_comparisons = {}

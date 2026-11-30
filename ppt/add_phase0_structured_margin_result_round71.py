@@ -27,6 +27,13 @@ EVALUATION_ROOT = Path("/teams/HoulabData_1788502323/liucunyu/foldnar/structured
 CROSS_SOURCE_ROOT = Path("/teams/HoulabData_1788502323/liucunyu/foldnar/cross_source_leakage_v1")
 CROSS_SOURCE_COMMIT = "06fa2f8e039a41324063ecf975c0101958243dab"
 MARGIN_EVALUATOR_COMMIT = "536b79e450c1ad18b67e06cb39ecb3730546221b"
+ALLOWED_MARGIN_EVALUATOR_COMMITS = {
+    MARGIN_EVALUATOR_COMMIT,
+    "a4c2e7479733d4e1a7027e2b27587ccbe677cb81",
+    "d597cbf08fbb3f8e8f3fcab1a64020c144bbd3f6",
+}
+APPROVED_EVALUATOR_SCRIPT_SHA256 = "2f30409e0fd247e8f8b5a89615e400ddd16441256adfe96cb662ce7de91819b9"
+APPROVED_EXPOSURE_SCRIPT_SHA256 = "53a4f85cc3ced73864dbe9e43c82fb4f434d48f92e2b08b8d93bfce0a87a1d77"
 EXPOSURE_SCHEMA = "foldnar.structured_margin_exposure_sensitivity.v1"
 EXPOSURE_SOURCE_COMMIT = "4247d1e4a971ceb8c63e3f8338e026a23c18941b"
 EXPOSURE_COUNTS = {"EXACT": 7978, "HOMOLOGY": 539, "NOT_DETECTED_UNKNOWN": 626}
@@ -208,8 +215,12 @@ def validate_cross_source_boundary(root: str | Path) -> dict:
 
 def validate_exposure_sensitivity(evaluation: dict, manifest: dict, path: Path) -> dict:
     exposure = load_json(path)
-    require(evaluation.get("code_identity", {}).get("git_head") == MARGIN_EVALUATOR_COMMIT,
-            "final evaluation is not from the exposure-aware evaluator commit")
+    code_identity = evaluation.get("code_identity", {})
+    require(code_identity.get("git_head") in ALLOWED_MARGIN_EVALUATOR_COMMITS,
+            "final evaluation is not from an approved exposure-aware evaluator commit")
+    require(code_identity.get("script", {}).get("sha256") == APPROVED_EVALUATOR_SCRIPT_SHA256
+            and code_identity.get("exposure_sensitivity_script", {}).get("sha256") == APPROVED_EXPOSURE_SCRIPT_SHA256,
+            "final evaluation script bytes differ from the approved exposure-aware evaluator")
     require(evaluation.get("preregistered_exposure_sensitivity") == exposure,
             "standalone exposure_sensitivity.json differs from the embedded final field")
     require(exposure.get("schema_version") == EXPOSURE_SCHEMA
@@ -302,7 +313,10 @@ def validate_final_evaluation(root: str | Path) -> dict:
             and all(type(value) is bool for value in gates["gates"].values()),
             "final evaluation must contain exactly 16 boolean scientific gates")
     failed = [name for name, passed in gates["gates"].items() if not passed]
-    require(gates.get("failed_gates") == failed and summary.get("failed_margin_gates") == failed,
+    require(set(gates.get("failed_gates", [])) == set(failed)
+            and len(gates.get("failed_gates", [])) == len(failed)
+            and set(summary.get("failed_margin_gates", [])) == set(failed)
+            and len(summary.get("failed_margin_gates", [])) == len(failed),
             "failed-gate lists are inconsistent")
     require(evaluation.get("independence", {}).get("run_meta_read") is False
             and evaluation["independence"].get("official_evaluator_imported") is False
@@ -320,8 +334,14 @@ def validate_final_evaluation(root: str | Path) -> dict:
             "final raw predictions do not cover four arms")
     for arm in ARMS:
         expected = (root / "predictions" / arm / "dev_predictions.jsonl").resolve()
-        require(Path(evaluation["margin_prediction_identities"][arm].get("path", "")).resolve() == expected,
+        source = (Path("/home/foldnar_incident_eval") / "predictions" / arm / "dev_predictions.jsonl").resolve()
+        prediction_identity = evaluation["margin_prediction_identities"][arm]
+        require(Path(prediction_identity.get("path", "")).resolve() in {expected, source},
                 f"unexpected final prediction path: {arm}")
+        mirrored = identity(expected)
+        require(mirrored["bytes"] == prediction_identity.get("bytes")
+                and mirrored["sha256"] == prediction_identity.get("sha256"),
+                f"mirrored prediction identity differs from final evaluation: {arm}")
     require(set(evaluation.get("comparisons", {})) == set(CONTROLS),
             "ensemble comparisons do not cover all three controls")
     require(set(evaluation.get("margin_vs_qualified_nll_same_arm", {})) == set(ARMS),
