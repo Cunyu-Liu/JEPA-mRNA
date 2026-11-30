@@ -1,0 +1,52 @@
+{
+  "status": "PASS_BUILD_REOPEN_20_PRIOR_XML_ATOMIC_REPLACE_HASH_GATE",
+  "deck": "/home/foldnar_incident_publication/round76_real_work/round76_real_copy.pptx",
+  "deck_sha256": "891b424c3a7ceee22b29ba0963c293de1d21071fcaef492d8d74bcee1a4a24fe",
+  "deck_bytes": 98391,
+  "prior_deck_sha256": "ecc2d42f30df7ff2602affa30c364e64fcb4961f71d1c608f2919685c59f43fc",
+  "backup": "/home/foldnar_incident_publication/round76_real_work/round76_real_copy.pre_round76.pptx",
+  "backup_sha256": "ecc2d42f30df7ff2602affa30c364e64fcb4961f71d1c608f2919685c59f43fc",
+  "source_delivery": {
+    "path": "/home/rna_jev_gap_result_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round75_delivery.pptx",
+    "bytes": 94824,
+    "sha256": "ecc2d42f30df7ff2602affa30c364e64fcb4961f71d1c608f2919685c59f43fc"
+  },
+  "source_verification": {
+    "path": "/home/rna_jev_gap_result_ppt/ppt/round75_real_build_verification.json",
+    "bytes": 1889,
+    "sha256": "843db0ee260a6c11a4590c4535fba51ef6866a6b64c7881baa50be388f8a48f8"
+  },
+  "sweep": {
+    "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/prior_weight_sweep_v1/sweep.json",
+    "bytes": 15104,
+    "sha256": "08b52dd085fdabf2e524af423240fd591ffa52d16ad49e96166dfc1e2a7ba648"
+  },
+  "label_shift": {
+    "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/official_gap_decomposition_v1/label_provenance_shift.json",
+    "bytes": 1804,
+    "sha256": "1ab413aa66defbc99310d94c874df2ad3cd266331457f6b6569ca70e2d57a755"
+  },
+  "disjointness": {
+    "path": "/teams/HoulabData_1788502323/liucunyu/foldnar/prior_weight_sweep_v1/tr0_test_disjointness.json",
+    "bytes": 497,
+    "sha256": "43c12993e7c26e14fe83e51e90622d096fcab488a5f3b89b6485c11beacf0ac7"
+  },
+  "builder": "/home/rna_jev_gap_result_ppt/ppt/add_prior_sweep_round76.py",
+  "builder_sha256": "a1c450a8cdc62dcfb32cc6ad3d87d768f16d8aa25e2a5fe0ba9232b17023fae8",
+  "scope": {
+    "model_selection": false,
+    "gpu_used": false,
+    "training": false,
+    "positive_result_claim": false,
+    "internal_negative_result_recorded": true
+  },
+  "atomic_replace": true,
+  "temporary_copy_only": true,
+  "real_ppt_modified": false,
+  "slide_count": 21,
+  "added_slide_number": 40,
+  "prior_slide_xml_preserved": 20,
+  "shape_bounds_checks": 20,
+  "new_slide_text_chars": 1118,
+  "render_visual_check": "PENDING_SEPARATE_RENDER_AND_OCR"
+}

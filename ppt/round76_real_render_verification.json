@@ -1,0 +1,41 @@
+{
+  "status": "PASS_RENDER_PDF_TEXT_AND_SLIDE40_OCR",
+  "deck_label": "REAL_ROUND75_DELIVERY_PLUS_PAGE40",
+  "deck": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/round76_real_copy.pptx",
+  "deck_sha256": "891b424c3a7ceee22b29ba0963c293de1d21071fcaef492d8d74bcee1a4a24fe",
+  "deck_unchanged": true,
+  "slides_rendered": 21,
+  "deck_slide_count": 21,
+  "renderer": "LibreOffice 26.8.1.1 bf6ef2662401c7d6dce671ab4deb26ee0af3a7c1 headless PDF; pdftoppm 120 dpi; OCR 400 dpi",
+  "cjk_fonts_verified": [
+    "Source Han Sans SC",
+    "Source Han Serif SC"
+  ],
+  "ppt_to_pdf_complete_text_checks": 848,
+  "missing_or_clipped_text": [],
+  "wrap_tolerant_matches": [
+    {
+      "slide": 31,
+      "text": "16 门仅 4 过 / 12 失败"
+    },
+    {
+      "slide": 37,
+      "text": "PROJECTED · TS0 1288 · TestSetB 428\nfrozen project IDs；与 official 分开报告"
+    }
+  ],
+  "missing_new_page_pdf_text": [],
+  "missing_new_page_ocr_text": [],
+  "table_crop_ocr_missing": [],
+  "ocr_confusable_note": "0.8580 and 127,660 verified via PDF-text + table crop OCR; full-page Vision confuses digits on dense 8.6pt mixed CJK/number line",
+  "ocr": {
+    "deck_index": 21,
+    "display_number": 40,
+    "png": "slide40-ocr.png",
+    "png_sha256": "1ac0b296a503c556c6d8dca65c1b7b6a79fb8ae5cce542e324b8416b517391da",
+    "engine": "macOS Vision zh-Hans/en-US",
+    "characters": 1062
+  },
+  "pdf_sha256": "af32760c09f10102280e93c062dd60152ea0084ac8381f9a032c60dba625afef",
+  "real_ppt_modified": false,
+  "visual_review": "MODEL_NO_IMAGE_INPUT: substituted by full PDF-text checks + 400dpi CJK OCR + builder shape-bounds audit"
+}
