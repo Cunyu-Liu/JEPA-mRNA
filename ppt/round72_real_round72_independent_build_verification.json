@@ -1,0 +1,51 @@
+{
+  "status": "PASS_INDEPENDENT_CLEAN_BUILD_ALL_ZIP_PARTS_IDENTICAL",
+  "primary_deck": "/home/foldnar_incident_publication/publication_work_rerun6/transaction/RNA-JEV_FoldNar_Phase0验证记录_20261124.pptx",
+  "independent_deck": "/home/foldnar_incident_publication/publication_work_rerun6/transaction/round72_independent/independent_round72.pptx",
+  "primary_sha256": "592d3b15c2ab460efbc8e7f2e350986712696b8558e3c97f661d090857877380",
+  "independent_sha256": "a1fe63b0237b04e60c7625ecc73eea9d291594a3bf40969a5ed1014e69168827",
+  "source_deck": "/home/foldnar_incident_publication/publication_work_rerun6/transaction/round72_margin15.pptx",
+  "source_sha256_before_and_after": "ea08af95576ef2bf185822bbeb7c3d872fc39ca03cc4c0abe21b8e2018977fe1",
+  "source_unchanged": true,
+  "primary_unchanged": true,
+  "margin_verification": "/home/foldnar_incident_publication/publication_work_rerun6/transaction/round71_build_verification.json",
+  "margin_verification_sha256": "ebcf5a440cbb38cc3a88eb14e5b782217c69a22d62d7056f151acc5c78878f36",
+  "margin_independent_verification": "/home/foldnar_incident_publication/publication_work_rerun6/transaction/round71_independent_build_verification.json",
+  "margin_independent_verification_sha256": "7359b9a3a6e7555f233e42dcc2da7f048f86eb257af2d2adb9db7fd133b6389b",
+  "exposure_sensitivity_path": "/teams/HoulabData_1788502323/liucunyu/foldnar/structured_margin_independent_eval_v1/generation_01/exposure_sensitivity.json",
+  "exposure_sensitivity_sha256": "1ae989ed6ffae43667b1d1415706845e9a6e6d1ff29196db29cd4b945454eb6d",
+  "exposure_embedded_matches": true,
+  "exposure_cluster_dev_counts": {
+    "EXACT": 7978,
+    "HOMOLOGY": 539,
+    "NOT_DETECTED_UNKNOWN": 626
+  },
+  "zip_parts_compared": 70,
+  "missing_parts": [],
+  "extra_parts": [],
+  "different_parts": [],
+  "slide_count": 17,
+  "prior_slide_xml_preserved": 15,
+  "original_phase0_xml_preserved": 14,
+  "added_slide_numbers": [
+    35,
+    36
+  ],
+  "compare_previous_deck": null,
+  "page35_xml_changed": null,
+  "page36_xml_unchanged": null,
+  "official_reference_panel_sha256": "4924e3512e89fd965233a1a14b327c3d87e6c583764b7682c2d293b1454159e4",
+  "scope": {
+    "unsupervised_pretrain_exposure_ranking_veto": false,
+    "external_raw_n": 5388,
+    "official_reference_descriptive_only": true,
+    "official_reference_full_coverage_systems": 28,
+    "old_derived_label_ranking_used": false,
+    "bpfold_replay_author_release_conflated": false,
+    "longseq_execution_column": "APPROXIMATE_SPARSE",
+    "train_only_not_unbiased_evaluation": true,
+    "holdout_descriptive_not_model_selection": true,
+    "exact_global_dp_claim": false,
+    "flops": "NOT_MEASURED"
+  }
+}
