@@ -1,0 +1,60 @@
+38• FOLDNAR PHASE 1/ OFFICIAL-PANEL GAP DECOMPOSITION
+差距在召回：孤立对与 GU wobble 被系统性漏检
+bpRNA-new official-reference 5388•xens2 vs BPfold replay •描述性机制审计•不选模•纯 CPU
+① 总量对账：差距在漏检，不在误报
+分层 recall：边缘对缺口最大
+system
+precision
+recall
+micro-F1
+truth 分层
+xens2
+0.5624
+0.4326
+0.4890
+孤立对 isolated
+xens2
+0.2668
+實星PaF981,9%60 • xens2 fn=72,440
+old fn=18,130
+只.幣望相近（42,9690343,644）
+recall 缺口 0.4254 》 precision 缺口 0.1434• BPfold 在 5,043/5,388 序列 recall 更高
+堆叠 stacked
+0.4832
+GU wobble
+0.2760
+AA A
+③ 机制：数据驱动分数压低边缘对
+④ margin 印证：锐化最先牺牲边缘对
+BPfold
+0.7451
+0.8925
+0.7562
+D0600
+缺口
+0.4784
+0.4092
+0.4802
+21101
+（NLL+MEA 系）对稀有/低稳定的孤立对与
+GU wobble 欠拟合；recall 随长度衰减
+le100 0.5081 201_400 0.2754 gt400 0.1810（BPfold 0.8962/0.7193/0.3118）
+BPfold 的热力学先验为边缘对补回概率质量一
+一这正是纯数据驱动所缺的归纳偏置
+margin 四臂 FAIL 的模式是 precision 升、recall 崩塌，与本分解一致
+ensemble 孤立对 F1:NLL 0.0843 margin 0.0004• isolated recall A-0.0723
+把分数推向高置信 stacked/canonical 对，方向与补齐边缘对召回恰好相反
+下一候选四问审查：热力学先验整合（已过四问，尚未实现，无正结果宣称）
+①失效点
+② 问题独立性
+xens2 漏检 73% 孤立对、72% wobble（已量
+化）
+学习势能 × 物理先验是
+CONTRAfold/BPfold/EternaFold 共同独立问题
+③ 机制解释
+物理先验补 loop/stacking 能量与 GU 相容性归纳
+偏置
+④ 可预测性
+改善应集中于孤立 /wobble/ 长跨距；去先验差距重
+现；锐化恶化（已证实）
+分解提交 bacf6fd •registry 六项对账全一致• 官方面板 SHA 4924e351 •xens2 SHA 22287fe8• 不训练/ 不推理/不用 GPU/ 不选模•非 clean-OOD/SOTA

@@ -1,0 +1,18 @@
+① 总量对账：差距在漏检，不在误报
+system
+precision
+Xens2
+0.5624
+recall
+0.4326
+micro-F1
+0.4890
+BPfold replay
+資实PAF9819%60•xens2 fn=72.4409BP2d fn=18,130
+0.3582
+0.7745
+FP
+量相近（42,961 vs 45,644）
+recall 缺口
+0.4254 》precision 缺口
+0.1434•BPfold 在 5,043/5,388 序列 recall 更高
