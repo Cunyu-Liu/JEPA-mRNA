@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_GAP_DECOMPOSITION_NOT_MODEL_SELECTION",
+  "panel": {
+    "dataset_id": "bpfold_official_bprna_new_reference_5388",
+    "n_sequences": 5388,
+    "n_truth_pairs": 127660,
+    "reference_sha256": "4924e3512e89fd965233a1a14b327c3d87e6c583764b7682c2d293b1454159e4"
+  },
+  "inputs": {
+    "xens2": {
+      "path": "/root/rna_jepa_data/eval_decision/xens2_board_4090/bprna_new.json",
+      "sha256": "22287fe819384e740b9c2f9920cbe23c579783d66360c699905c86a7cf79914a"
+    },
+    "bpfold_replay": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna_ssp_20261024/eval_decision/round39_clean_benchmark/bpfold/raw/bprna_new.json",
+      "sha256": "9832e97bcb5e6879e57a317ef560dd1ca364b11a48575b3f89cd9c94c773255a"
+    },
+    "registry": {
+      "path": "/home/rna_jev_foldnar_integration/manifests/foldnar_v1/bprna_new_official_reference_5388_prediction_registry.json",
+      "sha256": "8a033e5fefb7e90cc750caeac63f3dc23ef1b099a78fc0291f65c1b87599124c"
+    }
+  },
+  "recompute": {
+    "xens2": {
+      "tp": 55220,
+      "fp": 42961,
+      "fn": 72440,
+      "micro_precision": 0.5624306128476997,
+      "micro_recall": 0.4325552248159173,
+      "micro_f1": 0.48901660903024696
+    },
+    "bpfold_replay": {
+      "tp": 109530,
+      "fp": 45644,
+      "fn": 18130,
+      "micro_precision": 0.7058527846159794,
+      "micro_recall": 0.8579821400595331,
+      "micro_f1": 0.7745179151021446
+    }
+  },
+  "registry_reconcile": {
+    "xens2_tp_match": true,
+    "xens2_micro_f1_match": true,
+    "bpfold_tp_match": true,
+    "bpfold_fp_match": true,
+    "bpfold_fn_match": true,
+    "bpfold_micro_f1_match": true
+  },
+  "micro_f1_gap": 0.28550130607189766,
+  "recall_gap": 0.4254269152436158,
+  "precision_gap": 0.14342217176827976,
+  "differential_tp_bpfold_only_total": 55660,
+  "per_sequence_recall": {
+    "n_with_truth": 5388,
+    "bpfold_better": 5043,
+    "bpfold_worse": 82,
+    "equal": 263
+  },
+  "strata": {
+    "span": {
+      "32_63": {
+        "n_truth": 27666,
+        "xens2_tp": 11722,
+        "bpfold_tp": 23557,
+        "gap_tp_bpfold_only": 12089,
+        "xens2_fp": 11202,
+        "bpfold_fp": 10370,
+        "xens2_recall": 0.42369695655316997,
+        "bpfold_recall": 0.8514783488758765,
+        "recall_gap": 0.4277813923227065
+      },
+      "4_15": {
+        "n_truth": 46702,
+        "xens2_tp": 20870,
+        "bpfold_tp": 41342,
+        "gap_tp_bpfold_only": 20825,
+        "xens2_fp": 11450,
+        "bpfold_fp": 17180,
+        "xens2_recall": 0.4468759367907156,
+        "bpfold_recall": 0.8852297546143634,
+        "recall_gap": 0.4383538178236478
+      },
+      "16_31": {
+        "n_truth": 36243,
+        "xens2_tp": 16137,
+        "bpfold_tp": 31094,
+        "gap_tp_bpfold_only": 15283,
+        "xens2_fp": 12896,
+        "bpfold_fp": 12956,
+        "xens2_recall": 0.44524459895704,
+        "bpfold_recall": 0.8579311867119168,
+        "recall_gap": 0.4126865877548768
+      },
+      "le3": {
+        "n_truth": 78,
+        "xens2_tp": 0,
+        "bpfold_tp": 26,
+        "gap_tp_bpfold_only": 26,
+        "xens2_fp": 0,
+        "bpfold_fp": 275,
+        "xens2_recall": 0.0,
+        "bpfold_recall": 0.3333333333333333,
+        "recall_gap": 0.3333333333333333
+      },
+      "64_127": {
+        "n_truth": 13143,
+        "xens2_tp": 5550,
+        "bpfold_tp": 11010,
+        "gap_tp_bpfold_only": 5672,
+        "xens2_fp": 5660,
+        "bpfold_fp": 3618,
+        "xens2_recall": 0.42227801871718784,
+        "bpfold_recall": 0.8377082857795024,
+        "recall_gap": 0.41543026706231456
+      },
+      "ge128": {
+        "n_truth": 3828,
+        "xens2_tp": 941,
+        "bpfold_tp": 2501,
+        "gap_tp_bpfold_only": 1765,
+        "xens2_fp": 1753,
+        "bpfold_fp": 1245,
+        "xens2_recall": 0.24582027168234064,
+        "bpfold_recall": 0.6533437826541275,
+        "recall_gap": 0.40752351097178685
+      }
+    },
+    "stacking": {
+      "isolated": {
+        "n_truth": 29894,
+        "xens2_tp": 7975,
+        "bpfold_tp": 22275,
+        "gap_tp_bpfold_only": 14601,
+        "xens2_fp": 0,
+        "bpfold_fp": 0,
+        "xens2_recall": 0.26677594166053387,
+        "bpfold_recall": 0.7451328025690774,
+        "recall_gap": 0.47835686090854357
+      },
+      "stacked": {
+        "n_truth": 97766,
+        "xens2_tp": 47245,
+        "bpfold_tp": 87255,
+        "gap_tp_bpfold_only": 41059,
+        "xens2_fp": 0,
+        "bpfold_fp": 0,
+        "xens2_recall": 0.4832457091422376,
+        "bpfold_recall": 0.8924881860769592,
+        "recall_gap": 0.40924247693472166
+      }
+    },
+    "chemistry": {
+      "canonical": {
+        "n_truth": 114388,
+        "xens2_tp": 51557,
+        "bpfold_tp": 99494,
+        "gap_tp_bpfold_only": 49146,
+        "xens2_fp": 39143,
+        "bpfold_fp": 39603,
+        "xens2_recall": 0.4507203552820226,
+        "bpfold_recall": 0.8697940343392664,
+        "recall_gap": 0.4190736790572438
+      },
+      "wobble": {
+        "n_truth": 13272,
+        "xens2_tp": 3663,
+        "bpfold_tp": 10036,
+        "gap_tp_bpfold_only": 6514,
+        "xens2_fp": 3818,
+        "bpfold_fp": 6041,
+        "xens2_recall": 0.27599457504520797,
+        "bpfold_recall": 0.7561784207353828,
+        "recall_gap": 0.4801838456901748
+      }
+    },
+    "length": {
+      "le100": {
+        "n_truth": 48561,
+        "xens2_tp": 24673,
+        "bpfold_tp": 43519,
+        "gap_tp_bpfold_only": 19286,
+        "xens2_fp": 0,
+        "bpfold_fp": 0,
+        "xens2_recall": 0.5080826177385145,
+        "bpfold_recall": 0.8961718251271596,
+        "recall_gap": 0.38808920738864516
+      },
+      "101_200": {
+        "n_truth": 55326,
+        "xens2_tp": 24158,
+        "bpfold_tp": 49594,
+        "gap_tp_bpfold_only": 25758,
+        "xens2_fp": 0,
+        "bpfold_fp": 0,
+        "xens2_recall": 0.436648230488378,
+        "bpfold_recall": 0.8963959078914073,
+        "recall_gap": 0.45974767740302935
+      },
+      "gt400": {
+        "n_truth": 1674,
+        "xens2_tp": 303,
+        "bpfold_tp": 522,
+        "gap_tp_bpfold_only": 301,
+        "xens2_fp": 0,
+        "bpfold_fp": 0,
+        "xens2_recall": 0.18100358422939067,
+        "bpfold_recall": 0.3118279569892473,
+        "recall_gap": 0.13082437275985664
+      },
+      "201_400": {
+        "n_truth": 22099,
+        "xens2_tp": 6086,
+        "bpfold_tp": 15895,
+        "gap_tp_bpfold_only": 10315,
+        "xens2_fp": 0,
+        "bpfold_fp": 0,
+        "xens2_recall": 0.275397076790805,
+        "bpfold_recall": 0.7192633150821304,
+        "recall_gap": 0.4438662382913254
+      }
+    }
+  },
+  "scope": {
+    "model_selection": false,
+    "gpu_used": false,
+    "training": false,
+    "ranking_claim": false,
+    "purpose": "locate recall-gap mechanism to ground next candidate"
+  }
+}
