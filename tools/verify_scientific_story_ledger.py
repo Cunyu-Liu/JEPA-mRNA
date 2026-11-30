@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -99,6 +100,11 @@ SOURCES = {
     "ensemble_convergence_audit": INCIDENT_EVIDENCE_ROOT / "ensemble_converged_19000_audit.json",
     "destroy_convergence_audit": INCIDENT_EVIDENCE_ROOT / "destroy_converged_15000_audit.json",
     "current_margin_scheduler": LOCAL_SCHEDULER_ROOT / "recovery_scheduler_state.json",
+    "margin_final_evaluation": Path("/home/foldnar_incident_eval/independent_evaluation.json"),
+    "margin_final_evaluation_mirror": F / "structured_margin_independent_eval_v1/generation_01/independent_evaluation.json",
+    "margin_gate_summary_mirror": F / "structured_margin_independent_eval_v1/generation_01/gate_summary.json",
+    "round72_delivery": Path("/home/rna_jev_external_result_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round72_delivery.pptx"),
+    "round73_delivery": Path("/home/rna_jev_label_protocol_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round73_delivery.pptx"),
     "adopted_scheduler_state": INCIDENT_EVIDENCE_ROOT / "adopted_scheduler_state.json",
     "linearpartition_run": LINEARPARTITION_RUN / "run_report.json",
     "linearpartition_metrics": LINEARPARTITION_RUN / "metrics.json",
@@ -614,10 +620,10 @@ def verify_matched_convergence_contract() -> list[str]:
     }:
         errors.append("ensemble current best identity mismatch")
     scheduler = json.loads(SOURCES["current_margin_scheduler"].read_text())
-    if set(scheduler["completed_arms"]) != {"matched_control", "ensemble_context", "destroy_interval_shuffle"} or scheduler["evaluation"] is not None or scheduler["scientific_conclusion"] is not None:
-        errors.append("current three-arm completion/evaluation/conclusion state overclaimed")
-    if scheduler["processes"]["matched_control"]["status"] != "converged" or scheduler["processes"]["ensemble_context"]["status"] != "converged" or scheduler["processes"]["destroy_interval_shuffle"]["status"] != "converged" or scheduler["processes"]["independent_context"]["status"] != "running":
-        errors.append("current scheduler matched/ensemble/destroy/independent process state mismatch")
+    if set(scheduler["completed_arms"]) != {"matched_control", "ensemble_context", "destroy_interval_shuffle", "independent_context"} or scheduler["evaluation"] is None or scheduler["scientific_conclusion"] is not None:
+        errors.append("current four-arm completion/evaluation/conclusion state mismatch")
+    if any(scheduler["processes"][arm]["status"] != "converged" for arm in ("matched_control", "ensemble_context", "destroy_interval_shuffle", "independent_context")):
+        errors.append("current scheduler four-arm process state mismatch")
     ensemble_audit_path = SOURCES["ensemble_convergence_audit"]
     if not ensemble_audit_path.is_file():
         errors.append(f"missing ensemble convergence audit: {ensemble_audit_path}")
@@ -1230,6 +1236,96 @@ def verify_takeover_contract() -> list[str]:
     return errors
 
 
+def verify_margin_final_verdict_contract() -> list[str]:
+    errors = []
+    for name in ["margin_final_evaluation", "margin_final_evaluation_mirror", "margin_gate_summary_mirror",
+                 "round72_delivery", "round73_delivery"]:
+        if not SOURCES[name].is_file():
+            errors.append(f"missing margin final verdict source: {SOURCES[name]}")
+    if errors:
+        return errors
+    evaluation = json.loads(SOURCES["margin_final_evaluation"].read_text())
+    if evaluation["status"] != "FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL":
+        errors.append("margin final evaluation status is not the independent FAIL verdict")
+    if evaluation["overall_pass"] is not False or evaluation["final_verdict_allowed"] is not True:
+        errors.append("margin final overall_pass/final_verdict_allowed mismatch")
+    if evaluation["ci_contract_pass"] is not True:
+        errors.append("margin final paired CI contract did not pass")
+    identity = evaluation["code_identity"]
+    if identity["git_head"] != "d597cbf08fbb3f8e8f3fcab1a64020c144bbd3f6":
+        errors.append("margin final evaluator git head mismatch")
+    if identity["script"]["sha256"] != "2f30409e0fd247e8f8b5a89615e400ddd16441256adfe96cb662ce7de91819b9":
+        errors.append("margin final evaluator script SHA mismatch")
+    if identity["exposure_sensitivity_script"]["sha256"] != "53a4f85cc3ced73864dbe9e43c82fb4f434d48f92e2b08b8d93bfce0a87a1d77":
+        errors.append("margin final exposure sensitivity script SHA mismatch")
+    if evaluation["panel"]["n_sequences"] != 9143 or evaluation["panel"]["n_pairs"] != 247013:
+        errors.append("margin final panel counts mismatch")
+    audit = evaluation["validation_audit"]
+    for arm in ("matched_control", "ensemble_context", "destroy_interval_shuffle", "independent_context"):
+        if audit[arm]["status"] != "STOPPED" or audit[arm]["pass"] is not True:
+            errors.append(f"margin final validation audit not stopped/pass: {arm}")
+    independent = audit["independent_context"]["reconstruction"]
+    if (independent["stop_step"] != 13000 or independent["best_step"] != 10500
+            or independent["best_validation_loss"] != 0.44086666596810303
+            or independent["bad_evaluations"] != 5
+            or audit["independent_context"]["training_log"]["rows"] != 13000):
+        errors.append("independent natural convergence reconstruction mismatch")
+    gates = evaluation["margin_gates"]
+    expected_failed = {
+        "micro_pair_f1_nonnegative", "macro_pair_f1_strictly_positive",
+        "micro_stem_f1_loss_at_most_0.005", "strictly_improved_diverse_target",
+        "destroy_interval_shuffle:micro_pair_f1_strict_advantage",
+        "destroy_interval_shuffle:macro_pair_f1_strict_advantage",
+        "destroy_interval_shuffle:micro_stem_f1_strict_advantage",
+        "destroy_interval_shuffle:macro_stem_f1_strict_advantage",
+        "independent_context:micro_pair_f1_strict_advantage",
+        "independent_context:macro_pair_f1_strict_advantage",
+        "independent_context:micro_stem_f1_strict_advantage",
+    }
+    if len(gates["gates"]) != 16 or sum(1 for value in gates["gates"].values() if value) != 5:
+        errors.append("margin final gate counts are not 16 total / 5 passed")
+    if set(gates["failed_gates"]) != expected_failed or gates["pass"] is not False:
+        errors.append("margin final failed gate set mismatch")
+    expected_metrics = {
+        "matched_control": (0.1872216582, 0.1062534448, 0.0617226197, 0.1307831297),
+        "ensemble_context": (0.0677508894, 0.0448141429, 0.0074817463, 0.1590532672),
+        "destroy_interval_shuffle": (0.1442124810, 0.0846561593, 0.0433735622, 0.2064185594),
+        "independent_context": (0.0767818381, 0.0545089800, 0.0102502623, 0.1550514032),
+    }
+    for arm, values in expected_metrics.items():
+        metrics = evaluation["arm_metrics"][arm]
+        for key, expected in zip(("micro_pair_f1", "macro_pair_f1", "micro_stem_f1", "macro_stem_f1"), values):
+            if round(metrics[key], 10) != expected:
+                errors.append(f"margin final arm metric mismatch: {arm}/{key}")
+    expected_deltas = {
+        "matched_control": -0.5033651775, "ensemble_context": -0.6134801576,
+        "destroy_interval_shuffle": -0.5634904927, "independent_context": -0.5930509764,
+    }
+    for arm, expected in expected_deltas.items():
+        row = evaluation["margin_vs_qualified_nll_same_arm"][arm]["metrics"]["micro_pair_f1"]
+        if round(row["delta_margin_minus_nll"], 10) != expected:
+            errors.append(f"margin vs NLL micro pair delta mismatch: {arm}")
+        if not (row["paired_ci95"][0] < 0 and row["paired_ci95"][1] < 0):
+            errors.append(f"margin vs NLL paired CI not strictly negative: {arm}")
+    ensemble_pair = evaluation["margin_vs_qualified_nll_same_arm"]["ensemble_context"]["metrics"]
+    if round(ensemble_pair["micro_pair_precision"]["delta_margin_minus_nll"], 10) != 0.1687766838:
+        errors.append("ensemble precision rise delta mismatch")
+    if round(ensemble_pair["micro_pair_recall"]["delta_margin_minus_nll"], 10) != -0.5483314643:
+        errors.append("ensemble recall collapse delta mismatch")
+    mirror_bytes = SOURCES["margin_final_evaluation_mirror"].read_bytes()
+    if hashlib.sha256(mirror_bytes).hexdigest() != "2f2159b27702f5c290200313659724369a2dced303e868b49ce7f6eff94c2689":
+        errors.append("teams margin evaluation mirror SHA mismatch")
+    if mirror_bytes != SOURCES["margin_final_evaluation"].read_bytes():
+        errors.append("teams margin evaluation mirror differs from local evaluation bytes")
+    if hashlib.sha256(SOURCES["margin_gate_summary_mirror"].read_bytes()).hexdigest() != "4b753c306a58a059c6358863c2f24160e549b3092d78babb7bbe45197eb06a41":
+        errors.append("teams gate summary mirror SHA mismatch")
+    if hashlib.sha256(SOURCES["round72_delivery"].read_bytes()).hexdigest() != "592d3b15c2ab460efbc8e7f2e350986712696b8558e3c97f661d090857877380":
+        errors.append("round72 real delivery SHA mismatch")
+    if hashlib.sha256(SOURCES["round73_delivery"].read_bytes()).hexdigest() != "0db4f6691db6d89b8eccb47ff45c0ae6e0f9500d4b2dd8389b77bcf4787fe8da":
+        errors.append("round73 real delivery SHA mismatch")
+    return errors
+
+
 def verify_links() -> list[str]:
     errors = []
     for target in re.findall(r"\[[^]]+\]\(([^)]+)\)", DOC.read_text()):
@@ -1404,6 +1500,18 @@ def verify_narrative_guards() -> list[str]:
         "gate_use=FORBIDDEN",
         "original_16_gates_modified=false",
         "n_gates=16 / n_failed_gates=12",
+        "FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL",
+        "16 门仅 5 过 / 11 失败",
+        "independent stop13000/best10500",
+        "0.44086666596810303",
+        "precision 升、recall 崩塌",
+        "不得启动 seeds 1/2",
+        "2f2159b27702f5c290200313659724369a2dced303e868b49ce7f6eff94c2689",
+        "592d3b15c2ab460efbc8e7f2e350986712696b8558e3c97f661d090857877380",
+        "0db4f6691db6d89b8eccb47ff45c0ae6e0f9500d4b2dd8389b77bcf4787fe8da",
+        "df7b5281cb4d63b64dc9d55bd504b0c69bce088e",
+        "Source Han Sans/Serif SC",
+        "本 FAIL 由结构门本身决定，与暴露分层无关",
     ]
     errors = [f"missing narrative guard: {item}" for item in required if item not in text]
     if OBSOLETE_MARGIN_EVALUATOR_COMMIT in text:
@@ -1418,7 +1526,7 @@ def verify_numbers() -> list[str]:
     errors = []
     if missing_sources():
         return [f"missing JSON source: {item}" for item in missing_sources()]
-    data = {name: None if name in {"page34_builder", "official_panel"} else json.loads(path.read_text()) for name, path in SOURCES.items()}
+    data = {name: None if name in {"page34_builder", "official_panel", "round72_delivery", "round73_delivery"} else json.loads(path.read_text()) for name, path in SOURCES.items()}
     text = DOC.read_text()
     checks = []
 
@@ -1796,12 +1904,12 @@ def main() -> int:
     args = parser.parse_args()
     errors = verify_links() + verify_narrative_guards()
     if not args.links_only:
-        errors += verify_numbers() + verify_source_commits() + verify_evaluator_v3_contract() + verify_bpfold_official_contract() + verify_archiveii_official_contract() + verify_archiveii_full_recovery_contract() + verify_archiveii_clean_full_consistency() + verify_matched_convergence_contract() + verify_pdb_rfam_contract() + verify_incident_recovery_contract() + verify_ts0_contract() + verify_testsetb_contract() + verify_projected_recovery_history() + verify_rfam_release_contract() + verify_takeover_contract()
+        errors += verify_numbers() + verify_source_commits() + verify_evaluator_v3_contract() + verify_bpfold_official_contract() + verify_archiveii_official_contract() + verify_archiveii_full_recovery_contract() + verify_archiveii_clean_full_consistency() + verify_matched_convergence_contract() + verify_pdb_rfam_contract() + verify_incident_recovery_contract() + verify_ts0_contract() + verify_testsetb_contract() + verify_projected_recovery_history() + verify_rfam_release_contract() + verify_takeover_contract() + verify_margin_final_verdict_contract()
     for error in errors:
         print(f"FAIL: {error}")
     if errors:
         return 1
-    scope = "links and narrative guards" if args.links_only else "links, narrative guards, JSON numeric provenance, source commits, evaluator/v3 contracts, BPfold/ArchiveII official protocols, PDB/Rfam lineage, incident recovery, scheduler takeover, TS0/TestSetB coverage, projected recovery history, Rfam release lineage, ArchiveII full recovery clean/full consistency, and matched convergence"
+    scope = "links and narrative guards" if args.links_only else "links, narrative guards, JSON numeric provenance, source commits, evaluator/v3 contracts, BPfold/ArchiveII official protocols, PDB/Rfam lineage, incident recovery, scheduler takeover, TS0/TestSetB coverage, projected recovery history, Rfam release lineage, ArchiveII full recovery clean/full consistency, matched convergence, and margin final four-arm FAIL verdict"
     print(f"PASS: {scope}")
     return 0
 

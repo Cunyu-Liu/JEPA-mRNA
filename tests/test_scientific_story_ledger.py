@@ -457,3 +457,27 @@ def test_linearpartition_recall_and_gec_boundary():
     assert "HOLDOUT_DESCRIPTIVE_ONLY_NOT_FOR_MODEL_SELECTION" in text
     assert "candidate recall 不是最终结构准确率" in text
     assert "\n+- **" not in text
+
+
+def test_margin_final_four_arm_fail_verdict_record():
+    text = ledger.DOC.read_text()
+    assert "FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL" in text
+    assert "16 门仅 5 过 / 11 失败" in text
+    assert "independent stop13000/best10500" in text
+    assert "0.44086666596810303" in text
+    assert "0.1872216582" in text and "0.0677508894" in text
+    assert "0.1442124810" in text and "0.0767818381" in text
+    assert "-0.5033651775" in text and "-0.6134801576" in text
+    assert "-0.5634904927" in text and "-0.5930509764" in text
+    assert "precision 升、recall 崩塌" in text
+    assert "不得启动 seeds 1/2" in text
+    assert "本 FAIL 由结构门本身决定，与暴露分层无关" in text
+    assert "2f2159b27702f5c290200313659724369a2dced303e868b49ce7f6eff94c2689" in text
+    assert "592d3b15c2ab460efbc8e7f2e350986712696b8558e3c97f661d090857877380" in text
+    assert "0db4f6691db6d89b8eccb47ff45c0ae6e0f9500d4b2dd8389b77bcf4787fe8da" in text
+    assert "Source Han Sans/Serif SC" in text
+
+
+@pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
+def test_margin_final_verdict_artifact_contract():
+    assert ledger.verify_margin_final_verdict_contract() == []
