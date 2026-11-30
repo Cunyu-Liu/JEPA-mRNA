@@ -462,6 +462,16 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 - **Limitation**：单 seed 单模型对照（tr0_s1 vs tr1c_s0 含 seed 差异）；描述性，不选模。
 - **Next（MEA 解码杠杆）**：xens2 当前 nussinov 解码 recall 仅 0.43；改用 MEA（inside-outside 边际+阈值，margin 实验同款）可能提升 recall。脚本就绪（`xens2_mea_sweep.py`，VL0 选 gamma→官方 held-out 配对 CI），GPU 空余自动启动（守护 `run_mea_when_free.sh`）。
 
+## 36. MEA 解码杠杆被否定：官方 held-out 不优于 nussinov
+
+- **Claim（MEA 非杠杆）**：xens2 集成 inside-outside 边际 + MEA 解码（VL0 选 gamma=1.0）在官方 5388 held-out 上 micro-F1 **0.4874** vs nussinov **0.4890**，Δ=**-0.0016**，配对 macro CI **[-0.0232,-0.0181]** 显著为负；MEA recall 反而更低（0.3822 vs 0.4325）。**MEA 解码杠杆被否定**。内部负结果。
+- **Phenomenon**：xens2 nussinov recall 仅 0.43，假设 MEA 阈值解码可提 recall；VL0 上 gamma=1.0 F1 0.8878 略高于 nussinov 0.8792。
+- **Intervention**：`/home/rna_jev_prior_integration`（`xens2_mea_sweep.py`），VL0 选 gamma→官方 held-out 配对 CI；CUDA 强制（5090）。nussinov 基线 0.4890 与 registry xens2 精确吻合（协议验证通过）。
+- **Actual**：VL0 gamma 增大提 recall（0.866→0.903）但降 F1；官方 gamma=1.0 MEA recall 0.3822 < nussinov 0.4325，F1 略降。VL0 与官方趋势不一致，MEA 不能改善官方面板。
+- **Artifact / links**：[MEA 扫描](/teams/HoulabData_1788502323/liucunyu/foldnar/prior_weight_sweep_v1/mea_sweep.json)。
+- **Limitation**：VL0 单面板选 gamma；内部负结果。
+- **Next**：推理期杠杆（先验权重/MEA）均否定；集成扩展（更多种子）待 GPU 空余自动运行。正结果须转向实质性训练改进（架构/先验/数据），而非推理期微调。
+
 ## Claim → evidence 索引（审稿时逐项回溯）
 
 | Claim | Phenomenon | Intervention | Expected observation | Artifact | Limitation |
@@ -479,6 +489,7 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 | 标签口径错配 | 需区分能力不足与口径错配 | 冻结预测在项目/官方标签下分别重算 | 仅 2% 标签一致；xens2 -0.0641、BPfold +0.0375 | `label_provenance_shift.json`（755e06c） | 描述性；annotation-style 错配；不选模 |
 | 先验强度杠杆被否定 | 边缘对漏检需分离先验强弱 | 零训练仿射扫描 VL0 选权重+官方 held-out 配对 CI | 训练值近最优；降权重官方 Δ-0.0859 CI 负 | `prior_weight_sweep_v1/sweep.json`（c4b14b0） | 内部负结果；先验强度非瓶颈；转向官方标签训练 |
 | 训练数据对照否定 tr0 假设 | 标签错配需验证修复路径 | tr0/tr1c 单 plana 官方 5388 对照 | tr1c 0.4199 > tr0 0.3400（+0.0799） | `official_label_training_v1/training_data_contrast.json`（03bb70b） | 内部负结果；数据量有帮助；转向 MEA 解码 |
+| MEA 解码杠杆被否定 | nussinov recall 低需验证 MEA | VL0 选 gamma+官方 held-out 配对 CI | MEA 0.4874 < nussinov 0.4890，CI 负 | `prior_weight_sweep_v1/mea_sweep.json` | 内部负结果；推理期杠杆无效；转向训练改进 |
 | structRFM 旧派生标签审计 | 历史预测无法绑定官方权重 | 官方 v0.0.8 全量新推理+独立评分 | 5,388 条身份/coverage/raw 指标完整 | `structrfm_official_bprna_new_metrics_20261126.json` | 标签来自 BPfold 预测；仅 circular-audit-only；不是独立 SOTA |
 | Official-reference 下 BPfold/CONTRAfold 相对 xens2 的差值 | 旧 raw 标签循环且预测身份不同 | 同 5,388 官方参考 strict micro-F1 相减 | 身份/coverage 一致且差值可复算 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；不是候选提升、clean-OOD 或选模 |
 | BPfold 官方参考 5,388 面板 | 项目旧标签与官方参考不同 | 官方参考重建+第二实现复算 | 同面板/同协议/全覆盖描述比较 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；0.9617 禁排名；不选模 |

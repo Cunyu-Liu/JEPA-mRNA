@@ -111,6 +111,7 @@ SOURCES = {
     "prior_weight_sweep": F / "prior_weight_sweep_v1/sweep.json",
     "tr0_test_disjointness": F / "prior_weight_sweep_v1/tr0_test_disjointness.json",
     "training_data_contrast": F / "official_label_training_v1/training_data_contrast.json",
+    "mea_sweep": F / "prior_weight_sweep_v1/mea_sweep.json",
     "adopted_scheduler_state": INCIDENT_EVIDENCE_ROOT / "adopted_scheduler_state.json",
     "linearpartition_run": LINEARPARTITION_RUN / "run_report.json",
     "linearpartition_metrics": LINEARPARTITION_RUN / "metrics.json",
@@ -1413,6 +1414,17 @@ def verify_label_shift_and_prior_sweep_contract() -> list[str]:
         errors.append("training-data contrast F1 mismatch")
     if contrast["tr1c_s0"]["micro_f1"] <= contrast["tr0_s1"]["micro_f1"]:
         errors.append("training-data contrast ordering (tr1c>tr0) not satisfied")
+    mea = json.loads(SOURCES["mea_sweep"].read_text())
+    mh = mea["official_panel_heldout"]
+    if mh["selected_gamma"] != 1.0:
+        errors.append("MEA selected gamma mismatch")
+    if round(mh["nussinov"]["micro_f1"], 4) != 0.4890:
+        errors.append("MEA nussinov baseline does not reproduce registry xens2 0.4890")
+    if mh["micro_f1_delta_mea_minus_nussinov"] >= 0:
+        errors.append("MEA held-out delta not negative (refutation claim mismatch)")
+    mci = mh["paired_macro_f1_ci"]["ci95"]
+    if not (mci[0] < 0 and mci[1] < 0):
+        errors.append("MEA held-out CI not strictly negative")
     return errors
 
 
@@ -1624,6 +1636,10 @@ def verify_narrative_guards() -> list[str]:
         "tr0 训练的单 plana（s1，10,682 行）**0.3400**",
         "“官方 tr0 训练修复标签错配”假设被否定",
         "MEA 解码杠杆",
+        "MEA 解码杠杆被否定",
+        "micro-F1 **0.4874** vs nussinov **0.4890**",
+        "[-0.0232,-0.0181]",
+        "推理期杠杆（先验权重/MEA）均否定",
     ]
     errors = [f"missing narrative guard: {item}" for item in required if item not in text]
     if OBSOLETE_MARGIN_EVALUATOR_COMMIT in text:
