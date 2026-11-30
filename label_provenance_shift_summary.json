@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_LABEL_PROVENANCE_SHIFT_NOT_MODEL_SELECTION",
+  "n_sequences": 5388,
+  "identical_pair_set_project_vs_official": 106,
+  "identical_fraction": 0.01967334818114328,
+  "systems": {
+    "xens2": {
+      "path": "/root/rna_jepa_data/eval_decision/xens2_board_4090/bprna_new.json",
+      "project_labels": {
+        "micro_f1": 0.553142073575729,
+        "micro_precision": 0.6573777003697253,
+        "micro_recall": 0.4774381583619363,
+        "tp": 64542,
+        "fp": 33639,
+        "fn": 70642
+      },
+      "official_labels": {
+        "micro_f1": 0.48901660903024696,
+        "micro_precision": 0.5624306128476997,
+        "micro_recall": 0.4325552248159173,
+        "tp": 55220,
+        "fp": 42961,
+        "fn": 72440
+      },
+      "official_minus_project_f1": -0.06412546454548201
+    },
+    "bpfold_replay": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna_ssp_20261024/eval_decision/round39_clean_benchmark/bpfold/raw/bprna_new.json",
+      "project_labels": {
+        "micro_f1": 0.7370074184282851,
+        "micro_precision": 0.6895356180803485,
+        "micro_recall": 0.7914989939637826,
+        "tp": 106998,
+        "fp": 48176,
+        "fn": 28186
+      },
+      "official_labels": {
+        "micro_f1": 0.7745179151021446,
+        "micro_precision": 0.7058527846159794,
+        "micro_recall": 0.8579821400595331,
+        "tp": 109530,
+        "fp": 45644,
+        "fn": 18130
+      },
+      "official_minus_project_f1": 0.03751049667385953
+    }
+  },
+  "interpretation": "xens2 drops on official labels (overfit to BPfold-derived project labels); BPfold replay rises on official labels (physics prior generalizes to ground truth)",
+  "scope": {
+    "model_selection": false,
+    "gpu_used": false,
+    "training": false
+  }
+}
