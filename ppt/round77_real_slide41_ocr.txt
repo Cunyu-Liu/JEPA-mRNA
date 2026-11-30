@@ -1,0 +1,42 @@
+41•FOLDNAR PHASE 1/ CANDIDATE TESTING SUMMARY
+系统假设检验：推理期杠杆穷尽，转向训练改进
+每个候选先过四问、预注册门、独立验收•内部负结果完整留痕•不作正结果交付
+候选
+structured margin
+先验权菫
+官方 trO 训练
+MEA 解码
+集成扩展
+BPfold 先验训练
+干预
+四臂收敛＋独立验收
+零训练仿射扫描
+trO/trlc 单模型对照
+VLO 选 gamma+held-out
+4 plana+3r2d 种子
+inner_outer+ 收敛
+裁決
+FAIL
+否定
+否定
+否定
+待 GPU
+待 GPU
+关键证据
+16 门 5过；margin-NLL 显著负
+训练值近最优；降权重 A-0.086
+trlc 0.420>tr0 0.340
+MEA 0.487 <nussinov 0.489
+零训练；排队自动启动
+实质改进；smoke 预检
+机制结论（证据链闭合）
+正结果路径（活跃候选）
+差距在召回：孤立对/GU wobble 被系统性漏检（p38）
+纯热力学先验携带该信号，神经＋先验混合逐层最优（p39）
+先验强度非瓶颈、标签口径错配为主因（P40）
+推理期微调（权重/解码）收益有限，瓶颈在架构/训练质量
+集成扩展：更多训练种子平均，零训练近期杠杆
+BPfold 先验收敛训练：inner_outer 生物物理先验+trlc
+训练到收敛（patience=5，无固定步数上限）
+目标：超过纯 Vienna（0.616）并逼近 BPfold（0.7745）
+margin d597cbf• 先验扫描 c4b14b0• 标签口径 755e06c•数据对照 03bb70b•MEA mea_sweep•训练 50e4683• CUDA 强制•非 clean-OOD/SOTA
