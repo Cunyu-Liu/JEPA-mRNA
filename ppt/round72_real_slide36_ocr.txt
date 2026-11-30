@@ -1,67 +1,57 @@
-36 •FOLDNAR EXTERNAL RESULTS / LONG-SEQUENCE COMPUTE BOUNDARY
-LinearPartition
-DP
-LinearPartition-C •serial CPU .beam 100 / cutoff 0.0•APPROXIMATE_SPARSE •BPP
-/MEA
+36• FOLDNAR EXTERNAL RESULTS / LONG-SEQUENCE COMPUTE BOUNDARY
+LinearPartition 长序列边界：能跑完，不等于精确全局 DP
+LinearPartition-C •serial CPU • beam 100/ cutoff 0.0• APPROXIMATE_SPARSE• BPP 候选对/ MEA结构
 target
-9MR4_5
-9070_5
-7AM2_1
-span recall
-target
-9MR4_5
-99795
-7AM2_1
-train-only•
-7,224 nt
-train-only•
-7,224 nt
-holdout•
-19,000 nt
-BPP/MEA span=j-i zero-based inclusive
-0-49
-99.6% / 51.3% •n=470
-99.6% / 50.3% ．n=457
-97.6% / 14.3% n=42
+数据角色
+全长
 coverage
-1.000.full
-1.000.full
-1.000.full
-null
-。
 BPP overall recall
-913/964．94.71%
-885/934．94.75%
-53/73.72.60%
-50-199
-95.6%/57.6%．n=342
-93.9% / 59.8%• n=326
-66.7% / 11.1%．n=18
 MEA overall recall
-4961964．51.45%
-479/934 .51.28%
-8/73．10.96%
+9MR4_5
+train-only• 非独立评估
+7,224 nt
+1.000 •full
+913/964．94.71%
+496/964．51.45%
+9Q70_5
+train-only•非独立评估
+7,224 nt
+1.000 •full
+885/934•94.75%
+479/934．51.28%
+7AM2_1
+holdout•描述性
+19,000 nt
+1.000 .full
+53/73．72.60%
+8/73•10.96%
+分span recall：每格 BPP/MEA；span=j-i（zero-based inclusive）；空桶为 null，不当作0。
+target
+0-49
+50-199
 200-999
-77.0%/ 39.2%•n=148
-81.6% 1 36.7%•n=147
+9MR4_5
+99.6% / 51.3% •n=470
+95.6% / 57.6%．n=342
+77.0%/ 39.2% n=148
+9070-5
+99.6% /50.3%．n=457
+93.9% / 59.8%•n=326
+81.6% / 36.7%•n=147
+7AM2_1
+97.6% /14.3%•n=42
+66.7% / 11.1%•n=18
 0.0% 1 0.0%•n=13
-APPROXIMATE_SPARSE
-beam/cutoff
-pair
-target IDs • 9MR4_5•9Q7Q_5•7AM2_1
-7224 train-only
-19000 holdout
-GEC
-NOT_ESTABLISHED
-coverage / recall / GNU time RSS
-raw
-independent_verification
-EXACT_GLOBAL_DP FLOPS NOT_MEASURED
-wall•peak CPU RSS
-32.78 s•1,679,233,024 B RSS
+APPROXIMATE_SPARSE :beam/cutoff 保留候选对；未出现的pair 不是精确0，不能归入EXACT_GLOBAL_DP。FLOPS NOT_MEASURED。
+target IDs • 9MR4_5•9Q79_
+5•7AM2_1
+7224仅 train-only 工程边界，不作无偏科学评估；19000 holdout 仅描述性记录，不用于模型选择；GEC 长序列支持 NOT_ESTABLISHED。
+coverage/ recall/GNU time RSS均从冻结raw 输出与 independent_verification 重算记录读取；未以短链外推资源。
+wall• peak CPU RSS
+32.78 s •1,679,233,024 B RSS
 31.78 s •1,683,169,280 B RSS
-362.79 S • 8,481,693,696 B RSS
+362.79 S•8,481,693,696 B RSS
 ≥1000
-100.0% 1 0.0%•n=4
+100.0%/ 0.0%•n=4
 100.0%10.0%•n=4
 n=0•—

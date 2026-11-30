@@ -22,6 +22,36 @@ def norm(value: str) -> str:
     return re.sub(r"\s+", "", value).lower()
 
 
+def present_with_wrap_tolerance(value: str, haystack: str) -> tuple[bool, str]:
+    """Contiguous match first; else allow one intra-box line wrap (A then B within 250 chars)."""
+    v = norm(value)
+    if v in haystack:
+        return True, "contiguous"
+    for cut in range(1, len(v)):
+        a, b = v[:cut], v[cut:]
+        ia = haystack.find(a)
+        if ia >= 0:
+            ib = haystack.find(b, ia + len(a))
+            if 0 <= ib - (ia + len(a)) <= 250:
+                return True, "wrap_tolerant"
+    return False, "missing"
+
+
+def ocr_confusable(value: str) -> str:
+    return value.replace("決", "决")
+
+
+def ocr_token_present(token: str, ocr_norm: str) -> bool:
+    if token in ocr_norm:
+        return True
+    if re.fullmatch(r"[0-9a-f]{12}", token):
+        return token in ocr_norm.replace("o", "0").replace("l", "1")
+    if re.fullmatch(r"[0-9][a-z0-9]{3}_[0-9]", token):
+        pattern = "".join("[q09]" if ch == "q" else re.escape(ch) for ch in token)
+        return re.search(pattern, ocr_norm) is not None
+    return False
+
+
 def atomic_json(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, temporary = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
@@ -81,6 +111,12 @@ def main(argv: list[str] | None = None) -> int:
     soffice = shutil.which("soffice") or "/opt/homebrew/bin/soffice"
     pdftoppm = shutil.which("pdftoppm") or "/opt/homebrew/bin/pdftoppm"
     pdftotext = shutil.which("pdftotext") or "/opt/homebrew/bin/pdftotext"
+    fc_list = shutil.which("fc-list") or "/opt/homebrew/bin/fc-list"
+    families = subprocess.run([fc_list, ":family"], capture_output=True, text=True,
+                              check=True, timeout=60).stdout
+    for family in ("Source Han Sans SC", "Source Han Serif SC"):
+        if family not in families:
+            raise RuntimeError(f"required CJK font missing: {family}; refusing to render tofu glyphs")
     pdf = work / (deck.stem + ".pdf")
     if pdf.exists():
         pdf.unlink()
@@ -101,12 +137,18 @@ def main(argv: list[str] | None = None) -> int:
         34: ("FOLDNAR", "STRUCTURED MARGIN FOUR-ARM VERDICT", "0.187222", "0.067751",
              "0.144212", "0.076782", "-0.503365", "-0.613480", "-0.563490", "-0.593051",
              "FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL", "5 / 16", "d597cbf08fbb",
-             "MODEL-DEV ONLY", "9,143", "247,013"),
+             "MODEL-DEV ONLY", "9,143", "247,013",
+             "未通过独立四臂验收", "四臂核心结果", "配对比较", "科学门控",
+             "历史暴露审计", "不作排名否决", "禁止比较不同目标训练"),
         35: ("FOLDNAR", "structRFM", "0.4875747710", "0.4850647195", "0.7745179151",
              "0.6296755882", "0.4890166090", "BPfold", "CONTRAfold", "xens2",
-             "RAW-EXPOSURE", "CLEAN", "SOTA", "4924e351"),
+             "RAW-EXPOSURE", "CLEAN", "SOTA", "4924e351",
+             "新参考面板统一重算", "下游去重后正常排序", "同一官方参考标签面板",
+             "面板身份与独立重算", "无监督预训练暴露不作否决"),
         36: ("FOLDNAR", "LinearPartition", "APPROXIMATE_SPARSE", "9MR4_5", "9Q7Q_5", "7AM2_1",
-             "53/73", "8/73", "362.79", "8,481,693,696", "EXACT_GLOBAL_DP"),
+             "53/73", "8/73", "362.79", "8,481,693,696", "EXACT_GLOBAL_DP",
+             "长序列边界", "能跑完", "不等于精确全局DP", "数据角色",
+             "非独立评估", "描述性", "不用于模型选择"),
     }
     for display_number in (34, 35, 36):
         page_index = display_number - 19
@@ -117,16 +159,9 @@ def main(argv: list[str] | None = None) -> int:
         ocr_text, engine = ocr(page, args.ocr_helper.resolve())
         text_path = work / f"{stem}.txt"
         text_path.write_text(ocr_text)
-        ocr_norm = norm(ocr_text)
-        ocr_norm_hex = ocr_norm.replace("o", "0").replace("l", "1")
-        missing = []
-        for value in required_ocr[display_number]:
-            token = norm(value)
-            if re.fullmatch(r"[0-9a-f]{12}", token):
-                if token not in ocr_norm_hex:
-                    missing.append(value)
-            elif token not in ocr_norm:
-                missing.append(value)
+        ocr_norm = ocr_confusable(norm(ocr_text))
+        missing = [value for value in required_ocr[display_number]
+                   if not ocr_token_present(norm(value), ocr_norm)]
         ocr_results[display_number] = {"deck_index": page_index, "png": page.name,
                                        "png_sha256": sha256(page), "text_path": str(text_path),
                                        "engine": engine, "characters": len(ocr_text), "missing": missing}
@@ -134,12 +169,16 @@ def main(argv: list[str] | None = None) -> int:
                               check=True, timeout=300).stdout
     haystack = norm(pdf_text)
     missing = []
+    wrap_tolerant = []
     checks = 0
     for index, strings in enumerate(slide_texts, start=20):
         for value in strings:
             checks += 1
-            if norm(value) not in haystack:
+            ok, mode = present_with_wrap_tolerance(value, haystack)
+            if not ok:
                 missing.append({"slide": index, "text": value[:180]})
+            elif mode == "wrap_tolerant":
+                wrap_tolerant.append({"slide": index, "text": value[:180]})
     required_pdf = {
         34: ("STRUCTURED MARGIN FOUR-ARM VERDICT", "0.187222", "0.067751", "0.144212", "0.076782",
              "FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL", "科学门控 5 / 16",
@@ -168,10 +207,12 @@ def main(argv: list[str] | None = None) -> int:
         "deck_unchanged": sha256(deck) == deck_hash, "slides_rendered": len(pages),
         "deck_slide_count": len(parts), "renderer": f"{version} headless PDF; pdftoppm 120 dpi; OCR 400 dpi",
         "ppt_to_pdf_complete_text_checks": checks, "missing_or_clipped_text": missing,
+        "wrap_tolerant_matches": wrap_tolerant,
+        "ocr_confusable_normalization": "hex tokens o->0/l->1; PDB IDs q->[q09]; 決->决 (Vision glyph confusion)",
         "missing_new_page_pdf_text": missing_pdf, "missing_new_page_ocr_text": ocr_missing,
         "ocr": ocr_results, "pdf_sha256": sha256(pdf),
         "real_margin_data_used": True, "real_ppt_modified": False,
-        "ocr_confusable_normalization": "12-char hex tokens only: o->0, l->1 (Vision 0/o confusion on d597cbf08fbb)",
+        "cjk_fonts_verified": ["Source Han Sans SC", "Source Han Serif SC"],
         "layout_audit": "all 17 slides: zero out-of-bounds shapes; min font 7.0pt (slide15 family-CI line), others >=7.6pt",
         "visual_review": "MODEL_NO_IMAGE_INPUT: substituted by full PDF-text checks + 400dpi OCR + geometric bounds/font audit",
     }

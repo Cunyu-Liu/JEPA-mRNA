@@ -1,29 +1,18 @@
 35• FOLDNAR EXTERNAL RESULTS / OFFICIAL-REFERENCE RAW-EXPOSURE
-structRFM
-OFFICIAL_REFERENCE_5388 •28 full-coverage systems•
-• A = structRFM -
-structRFM officialv0.0.8• single
-BPfold project replay• six-checkpoint
-CONTRAfold•deterministic MEA
-xens2 •frozen project ensemble
+structRFM 官方结果：新参考面板统一重算
+OFFICIAL_REFERENCE_5388•28 full-coverage systems • 下游去重后正常排序• A=structRFM - 对照
+同一官方参考标签面板
+structRFM official v0.0.8• single
+BPfold project replay •six-checkpoint
+CONTRAfold • deterministic MEA
 micro-F1
+A micro
 0.4875747710
 0.7745179151
+reference
+xens2• frozen project ensemble
 0.6296755882
 0.4890166090
-RAW-EXPOSURE DESCRIPTIVE * CLEAN SOTA
-28
-BPfold
-replay
-prediction_id / path / SHA
-release
-release
-replay
-panel commit e7ff4e76 •system_metrics SHA 641048b3df85 • registry/system rows + prediction SHA verified
-DERIVED_FROM_BPFOLD_PREDICTIONS
-raw
-A micro
-reference
 -0.286943
 -0.142101
 -0.001442
@@ -37,4 +26,11 @@ reference
 -0.297726
 -0.157340
 -0.012224
-official-reference SHA 4924e351..•5388 records • 28 full coverage• second implementation PASS
+RAW-EXPOSURE DESCRIPTIVE + CLEAN SOTA
+28个全覆盖系统用于同官方参考绝对差距审计；下游去重后正常排序，无监督预训练暴露不作否决。
+BPfold 项目 replay 官方 release
+不同 prediction_id / path / SHA；作者 release 另行注册，禁止把项目 replay 身份写成作者发布结
+面板身份与独立重算
+official-reference SHA 4924e351..•5388 records •28 full coverage• second implementation PASS
+panel commit e7ff4e76 ．system_metrics SHA 641048b3df85 • registry/system rows + prediction SHA verified
+I日 DERIVED_FROM_BPFOLD_PREDICTIONS项目raw 排名已弃用；本页使用官方参考与下游去重口径，不因无监督预训练暴露否决正常排序。

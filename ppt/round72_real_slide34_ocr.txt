@@ -1,42 +1,38 @@
-34．FOLDNAR PHASE 1/STRUCTURED MARGIN FOUR-ARM VERDICT
-margin
-MODEL-DEV ONLY • 9,143 sequences / 247,013 pairs• seedO•
-EXACT 7,978•HOMOLOGY 539• UNKNOWN 626．
-MEA•
-pair
+34• FOLDNAR PHASE 1/ STRUCTURED MARGIN FOUR-ARM VERDICT
+结构化 margin 未通过独立四臂验收
+MODEL-DEV ONLY • 9,143 sequences / 247,013 pairs • seedO• 固定 MEA• 独立原始 pair 重算
+EXACT 7,978•HOMOLOGY 539•UNKNOWN 626•历史暴露审计•不作排名否決
+四臂核心结果
+micro pair-F1
 control
-ensemble
-destroy
-independent
-ensemble
-A= ensemble -
-ensemble - control
-ensemble - destroy
-ensemble - independent
-A = margin - QUALIFIED NLL •
-control
-ensemble
-destroy
-independent
-micro pair-.F1
 0.187222
+ensemble
 0.067751
+destroy
 0.144212
+independent
 0.076782
-isolated / span≥128
-micro pair recall
-A miero palr:Fi
+ensemble 对三个对照：A=ensemble - 对照；isolated / span≥128 均为 micro pair recall。
+配对比较
+A micro pair-F1
+ensemble - control
 -0.119471
 -0.076462
--0.009031
-loss
-MEA•
+ensemble - destroy
+ensemble - independent
+同臂 A=margin -QUALIFIED NLL • 相同冻结 MEA• 禁止比较不同目标训练 loss
+同臂
 A pair-F1
+control
 -0.503365
+ensemble
 -0.613480
+destroy
 -0.563490
+independent
 -0.593051
-paired 95%cI
+-0.009031
+paired 95% CI
 ［-0.5101，-0.4968］
 ［-0.6194，-0.6074］
 ［-0.5696，-0.5574］
@@ -56,27 +52,27 @@ A stem-F1
 -0.315630
 -0.316370
 evaluator d597cbfo8fbb• cross80 matched-clean val 5,872-closure 769=5,103 NOT_DETECTED_UNKNOWN （not clean） • GEC INELIGIBLE • no external test/decoder tuning
-cross80 06fa2f8 .frozen summary 686954c2ed32 .final four-arm JSON + source SHA-256 verified
+cross80 06fa2f8 ．frozen summary 686954c2ed32 •final four-arm JSON + source SHA-256 verified
 micro stem-F1
 0.061723
 0.007482
 0.043374
 0.010250
-A isolated recall
--0.005487
--0.002743
--0.000196
 macro stem-F1
 0.130783
 0.159053
 0.206419
 0.155051
+A isolated recall
+-0.005487
+-0.002743
 A span≥128 recall
 -0.092439
 -0.017738
+-0.000196
 -0.046017
-5/16
+科学门控 5/16
 FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL
-UNKNOWN pair A-0.053246•CI［-0.0652，-0.0410］
-UNKNOWN stem A -0.004531•CI［-0.0080，-0.0019］
-family Cl pair/stem： ［-0.0604， -0.0465］ / ［-0.0063，-0.0028］
+UNKNOWN pair A-0.053246•CI ［-0.0652， -0.0410］
+UNKNOWN stem A -0.004531•CI ［-0.0080， -0.0019］
+family CI pair/stem： ［-0.0604， -0.0465］ / ［-0.0063，-0.0028］
