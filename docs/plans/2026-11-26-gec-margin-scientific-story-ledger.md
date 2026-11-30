@@ -429,6 +429,28 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 - **Limitation**：单面板描述性；BPfold replay 为项目六 checkpoint 集成；混合协同是观察性证据，尚未实现我们自己的先验整合候选，无正结果宣称；非 clean-OOD/SOTA。
 - **Next**：实现神经+热力学先验混合的最小可证版本（需冻结 xens2 的原始 pair 分数做 score-level 融合，GPU 推理），验证孤立/wobble recall 按预测回升且 micro-F1 显著超过 xens2。
 
+## 33. 标签口径错配：xens2 匹配 bpRNA 派生口径，物理先验泛化到官方真值
+
+- **Claim（口径错配）**：项目 bpRNA-new 标签（BPfold 派生）与官方真值仅 **106/5388（2%）** 完全一致；xens2 项目标签 F1 0.5531 → 官方 0.4890（**-0.0641**），BPfold replay 0.7370 → 0.7745（**+0.0375**）。描述性审计，不选模。
+- **Phenomenon**：第 31/32 节定位边缘对召回缺口与先验信号；需区分“模型能力不足”与“标签口径错配”。
+- **Intervention**：纯 CPU 对冻结预测分别在项目/官方标签下独立重算 micro-F1（`/home/rna_jev_official_gap_decomposition`@`755e06c`）。
+- **Actual**：仅 2% 标签一致；xens2（bpRNA TR1c 训练）匹配 bpRNA 风格项目标签更好，BPfold 匹配其归档官方标签更好——annotation-style 错配，而非单纯模型能力。
+- **Artifact / links**：[标签口径分解](/teams/HoulabData_1788502323/liucunyu/foldnar/official_gap_decomposition_v1/label_provenance_shift.json)（`755e06c`）。
+- **Limitation**：单面板描述性；不选模、非 clean-OOD/SOTA。
+- **Next**：官方标签训练候选（见第 34 节后的可行性）。
+
+## 34. Turner 先验权重零训练扫描：训练值近最优，先验强度杠杆被否定
+
+- **Claim（先验强度非瓶颈）**：xens2 FlatDecisionHead 内置可学习 Turner 先验（训练值 **0.7017**）；零训练扫描（仿射 `s_w=(base+w·prior)/T`，数值验证 err~1e-6）在 VL0 选权重、官方 5388 held-out 评估，**否定“先验强度失配”假设**。内部负结果，不作正结果交付。
+- **Phenomenon**：边缘对漏检可能源于先验太弱或太强；需零训练分离，避免盲目训练。
+- **Intervention**：`/home/rna_jev_prior_integration`@`c4b14b0`，VL0 196 选权重 {0,0.35,0.7017,1,1.5,2,3,4}，冻结选中权重在官方 5388 与基线做配对 bootstrap CI。CUDA 强制（RTX 5090 sm_120 / lucaone_cu128），显存 5.2GB，无 CPU 降级。
+- **Actual（VL0 选择）**：w=0.35 最优 F1 0.8788，训练值 0.7017 F1 0.8783（差 0.0005）；增大权重损害边缘对（w=4 孤立对 0.773→0.571）。
+- **Actual（官方 held-out）**：选中 w=0.35 F1 **0.4060**（P0.5635/R0.3174）vs 基线 w=0.7017 F1 **0.4919**（P0.5617/R0.4375），Δ=**-0.0859**，配对 macro CI **[-0.1006,-0.0929]** 显著为负。降权重→recall 崩塌（0.4375→0.3174），precision 不变。
+- **结论**：训练先验权重近最优；降低或增大都不能改善官方面板，先验强度不是瓶颈。基线 w=0.7017 统一覆盖各成员，与真实 xens2（各成员自有训练权重，官方 0.4890）略有差异（0.4919），不影响“降权重显著有害”的结论。
+- **Artifact / links**：[先验扫描](/teams/HoulabData_1788502323/liucunyu/foldnar/prior_weight_sweep_v1/sweep.json)（`c4b14b0`）。
+- **Limitation**：VL0 单面板选权重；内部负结果。
+- **Next（正结果转向）**：官方标签训练——TR0 10,814 与 bpRNAnew 5,388 **精确不相交**（0 名称/0 序列重叠，`00404a2`）；TR0 训练 jsonl 已就绪（结构一致性 0 错误，`192f818`）。需补同源性检查后 GPU 训练到收敛。
+
 ## Claim → evidence 索引（审稿时逐项回溯）
 
 | Claim | Phenomenon | Intervention | Expected observation | Artifact | Limitation |
@@ -443,6 +465,8 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 | margin 四臂独立验收 FAIL | 98.31% FN 定位仅为分类描述 | 四臂自然收敛+冻结 MEA 独立原始 pair 重算 | 16 门 5 过 11 失败；ensemble 全对照劣势；margin−NLL 显著为负 | `independent_evaluation.json`（teams 镜像 SHA 2f2159b2） | 单 seed0/model-dev；禁止 seeds 1/2 与阳性宣称 |
 | 官方面板 recall 缺口机制 | margin FAIL 后需外部定位漏检 | xens2 vs BPfold 冻结预测分层分解+registry 对账 | recall 缺口 0.4254 主导；孤立对 0.267/0.745、wobble 0.276/0.756 | `official_gap_decomposition_v1/gap_decomposition.json`（bacf6fd） | 描述性审计；先验整合候选过四问但未实现；不选模 |
 | 热力学先验信号与混合协同 | 需验证先验携带边缘对信号 | 六冻结系统统一分层分解+system_metrics 对账 | 纯先验孤立/wobble≈0.60（xens2≈0.27 两倍）；BPfold 混合逐层最优 | `official_gap_decomposition_v1/thermo_prior_signal.json`（60e59a8） | 观察性协同证据；自有混合候选未实现；不选模 |
+| 标签口径错配 | 需区分能力不足与口径错配 | 冻结预测在项目/官方标签下分别重算 | 仅 2% 标签一致；xens2 -0.0641、BPfold +0.0375 | `label_provenance_shift.json`（755e06c） | 描述性；annotation-style 错配；不选模 |
+| 先验强度杠杆被否定 | 边缘对漏检需分离先验强弱 | 零训练仿射扫描 VL0 选权重+官方 held-out 配对 CI | 训练值近最优；降权重官方 Δ-0.0859 CI 负 | `prior_weight_sweep_v1/sweep.json`（c4b14b0） | 内部负结果；先验强度非瓶颈；转向官方标签训练 |
 | structRFM 旧派生标签审计 | 历史预测无法绑定官方权重 | 官方 v0.0.8 全量新推理+独立评分 | 5,388 条身份/coverage/raw 指标完整 | `structrfm_official_bprna_new_metrics_20261126.json` | 标签来自 BPfold 预测；仅 circular-audit-only；不是独立 SOTA |
 | Official-reference 下 BPfold/CONTRAfold 相对 xens2 的差值 | 旧 raw 标签循环且预测身份不同 | 同 5,388 官方参考 strict micro-F1 相减 | 身份/coverage 一致且差值可复算 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；不是候选提升、clean-OOD 或选模 |
 | BPfold 官方参考 5,388 面板 | 项目旧标签与官方参考不同 | 官方参考重建+第二实现复算 | 同面板/同协议/全覆盖描述比较 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；0.9617 禁排名；不选模 |

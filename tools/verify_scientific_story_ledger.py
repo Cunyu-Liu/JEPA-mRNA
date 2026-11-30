@@ -107,6 +107,9 @@ SOURCES = {
     "round73_delivery": Path("/home/rna_jev_label_protocol_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round73_delivery.pptx"),
     "official_gap_decomposition": F / "official_gap_decomposition_v1/gap_decomposition.json",
     "thermo_prior_signal": F / "official_gap_decomposition_v1/thermo_prior_signal.json",
+    "label_provenance_shift": F / "official_gap_decomposition_v1/label_provenance_shift.json",
+    "prior_weight_sweep": F / "prior_weight_sweep_v1/sweep.json",
+    "tr0_test_disjointness": F / "prior_weight_sweep_v1/tr0_test_disjointness.json",
     "adopted_scheduler_state": INCIDENT_EVIDENCE_ROOT / "adopted_scheduler_state.json",
     "linearpartition_run": LINEARPARTITION_RUN / "run_report.json",
     "linearpartition_metrics": LINEARPARTITION_RUN / "metrics.json",
@@ -1374,6 +1377,39 @@ def verify_thermo_prior_signal_contract() -> list[str]:
     return errors
 
 
+def verify_label_shift_and_prior_sweep_contract() -> list[str]:
+    errors = []
+    for name in ["label_provenance_shift", "prior_weight_sweep", "tr0_test_disjointness"]:
+        if not SOURCES[name].is_file():
+            errors.append(f"missing source: {SOURCES[name]}")
+    if errors:
+        return errors
+    shift = json.loads(SOURCES["label_provenance_shift"].read_text())
+    if shift["identical_pair_set_project_vs_official"] != 106 or shift["n_sequences"] != 5388:
+        errors.append("label shift identical/n counts mismatch")
+    if round(shift["systems"]["xens2"]["official_minus_project_f1"], 10) != -0.0641254645:
+        errors.append("xens2 label-shift delta mismatch")
+    if round(shift["systems"]["bpfold_replay"]["official_minus_project_f1"], 10) != 0.0375104967:
+        errors.append("bpfold label-shift delta mismatch")
+    sweep = json.loads(SOURCES["prior_weight_sweep"].read_text())
+    held = sweep["official_panel_heldout"]
+    if held["selected_weight"] != 0.35 or held["baseline_weight"] != 0.7017:
+        errors.append("prior sweep selected/baseline weight mismatch")
+    if round(held["micro_f1_delta_selected_minus_baseline"], 6) != -0.085852:
+        errors.append("prior sweep held-out delta mismatch")
+    ci = held["paired_macro_f1_ci"]["ci95"]
+    if not (ci[0] < 0 and ci[1] < 0):
+        errors.append("prior sweep held-out CI not strictly negative")
+    if sweep["vl0_selection"]["selected_weight"] != 0.35:
+        errors.append("prior sweep VL0 selected weight mismatch")
+    disj = json.loads(SOURCES["tr0_test_disjointness"].read_text())
+    if disj["exact_disjoint"] is not True or disj["exact_sequence_overlap"] != 0 or disj["name_overlap"] != 0:
+        errors.append("TR0/test disjointness not verified")
+    if disj["tr0_n"] != 10814 or disj["bprnanew_n"] != 5388:
+        errors.append("TR0/test counts mismatch")
+    return errors
+
+
 def verify_links() -> list[str]:
     errors = []
     for target in re.findall(r"\[[^]]+\]\(([^)]+)\)", DOC.read_text()):
@@ -1570,6 +1606,14 @@ def verify_narrative_guards() -> list[str]:
         "BPfold replay（神经+先验混合）在每一分层都严格优于纯神经与纯热力学",
         "60e59a8",
         "xens2 在所有分层均低于纯 Vienna MEA",
+        "106/5388（2%）",
+        "xens2 项目标签 F1 0.5531 → 官方 0.4890",
+        "BPfold replay 0.7370 → 0.7745",
+        "否定“先验强度失配”假设",
+        "Δ=**-0.0859**",
+        "[-0.1006,-0.0929]",
+        "精确不相交",
+        "内部负结果，不作正结果交付",
     ]
     errors = [f"missing narrative guard: {item}" for item in required if item not in text]
     if OBSOLETE_MARGIN_EVALUATOR_COMMIT in text:
@@ -1962,7 +2006,7 @@ def main() -> int:
     args = parser.parse_args()
     errors = verify_links() + verify_narrative_guards()
     if not args.links_only:
-        errors += verify_numbers() + verify_source_commits() + verify_evaluator_v3_contract() + verify_bpfold_official_contract() + verify_archiveii_official_contract() + verify_archiveii_full_recovery_contract() + verify_archiveii_clean_full_consistency() + verify_matched_convergence_contract() + verify_pdb_rfam_contract() + verify_incident_recovery_contract() + verify_ts0_contract() + verify_testsetb_contract() + verify_projected_recovery_history() + verify_rfam_release_contract() + verify_takeover_contract() + verify_margin_final_verdict_contract() + verify_official_gap_decomposition_contract() + verify_thermo_prior_signal_contract()
+        errors += verify_numbers() + verify_source_commits() + verify_evaluator_v3_contract() + verify_bpfold_official_contract() + verify_archiveii_official_contract() + verify_archiveii_full_recovery_contract() + verify_archiveii_clean_full_consistency() + verify_matched_convergence_contract() + verify_pdb_rfam_contract() + verify_incident_recovery_contract() + verify_ts0_contract() + verify_testsetb_contract() + verify_projected_recovery_history() + verify_rfam_release_contract() + verify_takeover_contract() + verify_margin_final_verdict_contract() + verify_official_gap_decomposition_contract() + verify_thermo_prior_signal_contract() + verify_label_shift_and_prior_sweep_contract()
     for error in errors:
         print(f"FAIL: {error}")
     if errors:
