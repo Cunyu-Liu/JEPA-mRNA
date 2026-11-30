@@ -302,7 +302,10 @@ def validate_final_evaluation(root: str | Path) -> dict:
             and all(type(value) is bool for value in gates["gates"].values()),
             "final evaluation must contain exactly 16 boolean scientific gates")
     failed = [name for name, passed in gates["gates"].items() if not passed]
-    require(gates.get("failed_gates") == failed and summary.get("failed_margin_gates") == failed,
+    require(set(gates.get("failed_gates", [])) == set(failed)
+            and len(gates.get("failed_gates", [])) == len(failed)
+            and set(summary.get("failed_margin_gates", [])) == set(failed)
+            and len(summary.get("failed_margin_gates", [])) == len(failed),
             "failed-gate lists are inconsistent")
     require(evaluation.get("independence", {}).get("run_meta_read") is False
             and evaluation["independence"].get("official_evaluator_imported") is False
