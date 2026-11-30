@@ -106,6 +106,7 @@ SOURCES = {
     "round72_delivery": Path("/home/rna_jev_external_result_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round72_delivery.pptx"),
     "round73_delivery": Path("/home/rna_jev_label_protocol_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round73_delivery.pptx"),
     "official_gap_decomposition": F / "official_gap_decomposition_v1/gap_decomposition.json",
+    "thermo_prior_signal": F / "official_gap_decomposition_v1/thermo_prior_signal.json",
     "adopted_scheduler_state": INCIDENT_EVIDENCE_ROOT / "adopted_scheduler_state.json",
     "linearpartition_run": LINEARPARTITION_RUN / "run_report.json",
     "linearpartition_metrics": LINEARPARTITION_RUN / "metrics.json",
@@ -1350,6 +1351,29 @@ def verify_official_gap_decomposition_contract() -> list[str]:
     return errors
 
 
+def verify_thermo_prior_signal_contract() -> list[str]:
+    errors = []
+    path = SOURCES["thermo_prior_signal"]
+    if not path.is_file():
+        return [f"missing thermo prior signal: {path}"]
+    data = json.loads(path.read_text())
+    systems = data["systems"]
+    expected_f1 = {"vienna_mea": 0.6156863010, "vienna_mfe": 0.6022123865,
+                   "contrafold": 0.6296755882, "xens2": 0.4890166090, "bpfold_replay": 0.7745179151}
+    for name, f1 in expected_f1.items():
+        if round(systems[name]["micro"]["micro_f1"], 10) != f1:
+            errors.append(f"thermo prior signal micro_f1 mismatch: {name}")
+    iso = {n: systems[n]["strata"]["stacking"]["isolated"]["recall"] for n in systems}
+    if not (iso["vienna_mea"] > 2 * iso["xens2"] and iso["bpfold_replay"] > iso["vienna_mea"]):
+        errors.append("thermo prior isolated-recall ordering (xens2 < vienna < bpfold) not satisfied")
+    wob = {n: systems[n]["strata"]["chemistry"]["wobble"]["recall"] for n in systems}
+    if not (wob["vienna_mea"] > 2 * wob["xens2"] and wob["bpfold_replay"] > wob["vienna_mea"]):
+        errors.append("thermo prior wobble-recall ordering not satisfied")
+    if data["scope"]["model_selection"] is not False or data["scope"]["gpu_used"] is not False:
+        errors.append("thermo prior signal scope overclaimed")
+    return errors
+
+
 def verify_links() -> list[str]:
     errors = []
     for target in re.findall(r"\[[^]]+\]\(([^)]+)\)", DOC.read_text()):
@@ -1542,6 +1566,10 @@ def verify_narrative_guards() -> list[str]:
         "四问全过",
         "bacf6fd",
         "先验整合候选尚未实现/训练，无任何正结果宣称",
+        "纯热力学系统（Vienna MEA/MFE、CONTRAfold）的孤立对/wobble recall≈0.60",
+        "BPfold replay（神经+先验混合）在每一分层都严格优于纯神经与纯热力学",
+        "60e59a8",
+        "xens2 在所有分层均低于纯 Vienna MEA",
     ]
     errors = [f"missing narrative guard: {item}" for item in required if item not in text]
     if OBSOLETE_MARGIN_EVALUATOR_COMMIT in text:
@@ -1934,7 +1962,7 @@ def main() -> int:
     args = parser.parse_args()
     errors = verify_links() + verify_narrative_guards()
     if not args.links_only:
-        errors += verify_numbers() + verify_source_commits() + verify_evaluator_v3_contract() + verify_bpfold_official_contract() + verify_archiveii_official_contract() + verify_archiveii_full_recovery_contract() + verify_archiveii_clean_full_consistency() + verify_matched_convergence_contract() + verify_pdb_rfam_contract() + verify_incident_recovery_contract() + verify_ts0_contract() + verify_testsetb_contract() + verify_projected_recovery_history() + verify_rfam_release_contract() + verify_takeover_contract() + verify_margin_final_verdict_contract() + verify_official_gap_decomposition_contract()
+        errors += verify_numbers() + verify_source_commits() + verify_evaluator_v3_contract() + verify_bpfold_official_contract() + verify_archiveii_official_contract() + verify_archiveii_full_recovery_contract() + verify_archiveii_clean_full_consistency() + verify_matched_convergence_contract() + verify_pdb_rfam_contract() + verify_incident_recovery_contract() + verify_ts0_contract() + verify_testsetb_contract() + verify_projected_recovery_history() + verify_rfam_release_contract() + verify_takeover_contract() + verify_margin_final_verdict_contract() + verify_official_gap_decomposition_contract() + verify_thermo_prior_signal_contract()
     for error in errors:
         print(f"FAIL: {error}")
     if errors:

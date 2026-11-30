@@ -417,6 +417,18 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 - **Limitation**：单面板描述性审计；BPfold replay 是项目六 checkpoint 集成而非作者 release；先验整合候选尚未实现/训练，无任何正结果宣称；不是 clean-OOD 或 SOTA。
 - **Next**：实现先验整合候选的最小可证版本（在 NLL 势能上叠加可微热力学先验项），先小规模验证孤立/wobble recall 是否按预测回升，再决定是否全量训练；不调 margin 门、不堆模块。
 
+## 32. 热力学先验信号验证：纯先验召回边缘对翻倍，神经+先验混合逐层最优
+
+- **Claim（先验信号与协同）**：在官方参考 bpRNA-new 5388 上，纯热力学系统（Vienna MEA/MFE、CONTRAfold）的孤立对/wobble recall≈0.60，是 xens2（≈0.27）的两倍以上；BPfold replay（神经+先验混合）在每一分层都严格优于纯神经与纯热力学。先验携带边缘对信号、混合存在协同——为先验整合候选提供机制与上限证据。描述性审计，不选模。
+- **Phenomenon**：第 31 节定位 xens2 缺口在边缘对召回；需验证“热力学先验本身是否携带该信号”以及“神经+先验是否优于两者单独”，才能确立候选不是凭空假设。
+- **Intervention**：纯 CPU 跨系统分层分解 `/home/rna_jev_official_gap_decomposition`@`60e59a8`，对 xens2/BPfold replay/BPfold official/Vienna MEA/Vienna MFE/CONTRAfold 六个冻结系统统一按孤立-堆叠/化学类型/span/长度重算 recall；micro-F1 与冻结 system_metrics 十字节对账（vienna_mea 0.6156863010、vienna_mfe 0.6022123865、contrafold 0.6296755882）。
+- **Expected observation**：若先验携带边缘对信号，纯热力学系统的孤立/wobble recall 应显著高于 xens2；若混合协同，BPfold 应逐层不低于两者。
+- **Actual（分层 recall）**：孤立对 xens2 0.2668 / vienna_mea 0.6020 / contrafold 0.6049 / BPfold replay 0.7451；wobble xens2 0.2760 / vienna_mea 0.6028 / contrafold 0.6227 / BPfold replay 0.7562；canonical xens2 0.4507 / vienna_mea 0.7260 / BPfold replay 0.8698；ge128 xens2 0.2458 / vienna_mea 0.5410 / BPfold replay 0.6533。micro-F1：xens2 0.4890 < vienna_mea 0.6157 < contrafold 0.6297 < BPfold replay 0.7745。
+- **Actual（关键含义）**：xens2 在所有分层均低于纯 Vienna MEA——当前神经集成在该官方分布上甚至不及简单热力学基线，提示神经评分本身欠校准/欠拟合，先验整合需同时补边缘对召回与神经评分质量。
+- **Artifact / links**：[先验信号分解](/teams/HoulabData_1788502323/liucunyu/foldnar/official_gap_decomposition_v1/thermo_prior_signal.json)（工具 `tools/decompose_thermo_prior_signal.py`，提交 `60e59a8`）。
+- **Limitation**：单面板描述性；BPfold replay 为项目六 checkpoint 集成；混合协同是观察性证据，尚未实现我们自己的先验整合候选，无正结果宣称；非 clean-OOD/SOTA。
+- **Next**：实现神经+热力学先验混合的最小可证版本（需冻结 xens2 的原始 pair 分数做 score-level 融合，GPU 推理），验证孤立/wobble recall 按预测回升且 micro-F1 显著超过 xens2。
+
 ## Claim → evidence 索引（审稿时逐项回溯）
 
 | Claim | Phenomenon | Intervention | Expected observation | Artifact | Limitation |
@@ -430,6 +442,7 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 | NLL 仅恢复结构参照 | 收敛元数据缺陷 | raw ledger/checkpoint 双实现复核 | 唯一资格缺陷解除且科学门不动 | `qualification_summary.json` | 不是科学 PASS 或 margin 参照 checkpoint |
 | margin 四臂独立验收 FAIL | 98.31% FN 定位仅为分类描述 | 四臂自然收敛+冻结 MEA 独立原始 pair 重算 | 16 门 5 过 11 失败；ensemble 全对照劣势；margin−NLL 显著为负 | `independent_evaluation.json`（teams 镜像 SHA 2f2159b2） | 单 seed0/model-dev；禁止 seeds 1/2 与阳性宣称 |
 | 官方面板 recall 缺口机制 | margin FAIL 后需外部定位漏检 | xens2 vs BPfold 冻结预测分层分解+registry 对账 | recall 缺口 0.4254 主导；孤立对 0.267/0.745、wobble 0.276/0.756 | `official_gap_decomposition_v1/gap_decomposition.json`（bacf6fd） | 描述性审计；先验整合候选过四问但未实现；不选模 |
+| 热力学先验信号与混合协同 | 需验证先验携带边缘对信号 | 六冻结系统统一分层分解+system_metrics 对账 | 纯先验孤立/wobble≈0.60（xens2≈0.27 两倍）；BPfold 混合逐层最优 | `official_gap_decomposition_v1/thermo_prior_signal.json`（60e59a8） | 观察性协同证据；自有混合候选未实现；不选模 |
 | structRFM 旧派生标签审计 | 历史预测无法绑定官方权重 | 官方 v0.0.8 全量新推理+独立评分 | 5,388 条身份/coverage/raw 指标完整 | `structrfm_official_bprna_new_metrics_20261126.json` | 标签来自 BPfold 预测；仅 circular-audit-only；不是独立 SOTA |
 | Official-reference 下 BPfold/CONTRAfold 相对 xens2 的差值 | 旧 raw 标签循环且预测身份不同 | 同 5,388 官方参考 strict micro-F1 相减 | 身份/coverage 一致且差值可复算 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；不是候选提升、clean-OOD 或选模 |
 | BPfold 官方参考 5,388 面板 | 项目旧标签与官方参考不同 | 官方参考重建+第二实现复算 | 同面板/同协议/全覆盖描述比较 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；0.9617 禁排名；不选模 |

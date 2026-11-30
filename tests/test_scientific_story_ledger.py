@@ -496,3 +496,16 @@ def test_official_gap_decomposition_record():
 @pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
 def test_official_gap_decomposition_artifact_contract():
     assert ledger.verify_official_gap_decomposition_contract() == []
+
+
+def test_thermo_prior_signal_record():
+    text = ledger.DOC.read_text()
+    assert "纯热力学系统（Vienna MEA/MFE、CONTRAfold）的孤立对/wobble recall≈0.60" in text
+    assert "BPfold replay（神经+先验混合）在每一分层都严格优于纯神经与纯热力学" in text
+    assert "60e59a8" in text
+    assert "xens2 在所有分层均低于纯 Vienna MEA" in text
+
+
+@pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
+def test_thermo_prior_signal_artifact_contract():
+    assert ledger.verify_thermo_prior_signal_contract() == []
