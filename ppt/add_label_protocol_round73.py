@@ -511,7 +511,7 @@ def add_label_slide(prs: Presentation, evidence: dict) -> None:
     rect(slide, 0.78, 5.94, 11.78, 0.70, PALE, DARK_RED)
     text(slide, 1.00, 6.02, 3.60, 0.26, "完整 SOTA 仍未闭环", 16, DARK_RED, True, SANS)
     text(slide, 4.25, 6.02, 8.08, 0.48,
-         "official标签 × full coverage × model-specific exposure × PDB coordinate/observation lineage\n四臂未收敛；外部描述值不能替代任何一项证据资格。",
+         "official标签 × full coverage × model-specific exposure × PDB coordinate/observation lineage\n四臂已收敛·独立验收FAIL；外部描述值不能替代任何一项证据资格。",
          9.0, INK, True, SANS)
     text(slide, 0.78, 6.80, 11.70, 0.18,
          "LABEL_REFERENCE_REBUILD_ONLY · PDB62/91不得排名 · legacy prediction-derived labels不用于独立SOTA · 下游去重/同协议/同覆盖后正常排序",
@@ -543,11 +543,12 @@ def verify_built_deck(path: Path, prior_deck: Path, evidence: dict) -> dict:
                 "Rfam temporal", "269 novel-supported", "110 UNCHECKED",
                 "TR1c exact 33", "cross-panel exact 2", "训练重叠不豁免",
                 "不得排名", "5381/5388", "2048/2544", "下游去重后正常排序",
-                "完整 SOTA 仍未闭环", "四臂未收敛", "历史审计，不作排名否决")
+                "完整 SOTA 仍未闭环", "四臂已收敛·独立验收FAIL", "历史审计，不作排名否决")
     for phrase in required:
         require(phrase in content, f"missing label-protocol slide text: {phrase}")
     for obsolete in ("58 rebuilt / 95 UNCHECKED", "PDB58/95",
-                     "全集无任何 full-coverage prediction", "ArchiveII full3966：5 full"):
+                     "全集无任何 full-coverage prediction", "ArchiveII full3966：5 full",
+                     "四臂未收敛", "GPU queued", "ArchiveII full3966：8 full"):
         require(obsolete not in content, f"obsolete evidence value remains on slide: {obsolete}")
     return {"slide_count": 18, "deck_slide_index": 18, "added_slide_number": 37,
             "prior_slide_xml_preserved": 17, "shape_bounds_checks": len(reopened.slides[17].shapes),
@@ -621,7 +622,8 @@ def build(deck: str | Path, source_deck: str | Path = SOURCE_DECK,
                   "testsetb_official_full_coverage_identities": 7,
                   "rfam_temporal_novel_supported": 269, "rfam_temporal_unchecked": 110,
                   "rfam_temporal_blanket_qualified": False,
-                  "pretrain_exposure_ranking_veto": False, "four_arm_converged": False,
+                  "pretrain_exposure_ranking_veto": False, "four_arm_converged": True,
+                  "four_arm_scientific_pass": False,
                   "complete_sota_closed": False, "model_selection": False},
         "atomic_replace": True, "temporary_copy_only": True, "real_ppt_modified": False,
         **layout, "render_visual_check": "PENDING_SEPARATE_RENDER_AND_OCR",

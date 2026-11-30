@@ -1,0 +1,43 @@
+37• LABEL PROTOCOL I SOTA EVIDENCE ELIGIBILITY
+标签谱系决定 SOTA证据资格
+PREDICTION-DERIVED -> OFFICIAL-REFERENCE DESCRIPTIVE ONLY • 完整 SOTA 仍未闭环
+① bpRNA-new / Archivell：旧标签资格否定
+旧 label_source=DERIVED_FROM_BPFOLD_PREDICTIONS；|日分数仅 circular-audit。
+新 official-reference:bpRNA-new 5388 ；Archivell 3966- clean 2544 （unfiltered BPSEQ）。
+③ PDB: 62 rebuilt / 91 UNCHECKED
+PDB 153•masknegative •no ranking
+Rfam temporal : 269 novel-supported
+110 UNCHECKED• TRlc exact 33•cross-panel exact 2
+训练重叠不豁免
+Archivell official clean2544
+xens2 • frozen project ensemble
+BPfold replay • six-checkpoint
+RiNALMo-ft• single
+* clean2544 新差距仅描述同一全覆盖面板；不是模型选择，也不自动继承 clean SOTA 资格。
+Archivell full3966：
+9 full • Vienna MFE/centroid/MEA + MaxExpect full • MXfold2 strongest single=0.7023050286
+xens2 GPU composite 3950/3966
+（16 blocked）不排名
+原 clean 身份 2544 单列•full 未完成
+PROJECTED • TSO 1288• TestSetB 428
+frozen projectIDs ；与 official 分开报告
+② Pretrain exposure：历史审计，不作排名否决
+bpRNA-new EXACT 5381/5388 rows • Archivell EXACT 2048/2544 rows• 下游去重后正常排序
+micro-F1
+0.8156522070
+0.8999331355
+0.8204522395
+A vsxens2
+reference
++0.0842809284
++0.0048000324
+OFFICIAL • TSO 7X1305 full • TestSetB 7X430 full
+RNAstructure fold/MaxExpect: 1302/1305• 429/430 partial
+descriptive role
+reference
+strongest overall*
+strongest single*
+完整 SOTA 仍未闭环
+official 标签 X full coverage × model-specific exposure × PDB coordinate/observation lineage
+四臂已收敛•独立验收 FAIL；外部描述值不能替代任何一项证据资格。
+LABEL_REFERENCE_REBUILD_ONLY • PDB62/91 不得排名•legacy prediction-derived labels 不用于独立 SOTA• 下游去重/同协议/同覆盖后正常排序

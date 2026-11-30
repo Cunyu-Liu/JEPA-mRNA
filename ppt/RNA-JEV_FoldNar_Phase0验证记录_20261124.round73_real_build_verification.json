@@ -1,0 +1,160 @@
+{
+  "status": "PASS_BUILD_REOPEN_17_PRIOR_XML_ATOMIC_REPLACE_HASH_GATE",
+  "deck": "/home/foldnar_incident_publication/round73_real_work/round73_real_copy.pptx",
+  "deck_sha256": "0db4f6691db6d89b8eccb47ff45c0ae6e0f9500d4b2dd8389b77bcf4787fe8da",
+  "deck_bytes": 87636,
+  "prior_deck_sha256": "592d3b15c2ab460efbc8e7f2e350986712696b8558e3c97f661d090857877380",
+  "backup": "/home/foldnar_incident_publication/round73_real_work/round73_real_copy.pre_round73.pptx",
+  "backup_sha256": "592d3b15c2ab460efbc8e7f2e350986712696b8558e3c97f661d090857877380",
+  "source_delivery": {
+    "path": "/home/rna_jev_external_result_ppt/ppt/RNA-JEV_FoldNar_Phase0验证记录_20261124.round72_delivery.pptx",
+    "bytes": 83874,
+    "sha256": "592d3b15c2ab460efbc8e7f2e350986712696b8558e3c97f661d090857877380"
+  },
+  "source_verification": {
+    "path": "/home/rna_jev_external_result_ppt/ppt/round72_real_publication_success.json",
+    "bytes": 88310,
+    "sha256": "6534711a822708c565bd863a8c1ccf56fcbda0d4a1b3bb11400a1139fb03bf98"
+  },
+  "source_delivery_unchanged": true,
+  "builder": "/home/rna_jev_label_protocol_ppt/ppt/add_label_protocol_round73.py",
+  "builder_sha256": "0b5163d45a9290dcd1828ab8ffe1af133e877e5aecd84153ef1617dc5739f447",
+  "evidence_artifacts": [
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/manifests/foldnar_v1/data_registry.json",
+      "bytes": 118957,
+      "sha256": "6cfcaa01534b870a7ea6fcbd44b4d90ea4362bbdd9c7cf1b35a4d7649579219a"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/archive_label_lineage_audit_20261127/summary.json",
+      "bytes": 58521,
+      "sha256": "4ccff4945929e6918a74c797101bcf1e1ff7a097ec9f2462c24d0f6b49ae36e4"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/archiveii_official_reference_20261127/system_metrics.json",
+      "bytes": 1609622,
+      "sha256": "01de9163a6ced10c1a968b0396c60fd68dca6d5ab5b8d80511603628f7155d83"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/archiveii_official_reference_20261127/registry_recommendation.json",
+      "bytes": 1598409,
+      "sha256": "16a650d171e16cc01bb0be051f679faa4382b185b81a55b8507293932183c4e3"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/archiveii_full3966_cpu_recovery_20261127/system_metrics.json",
+      "bytes": 2227368,
+      "sha256": "e5adc6b13234965471b2c0c38466151440be8f7c3074d410417973dcd5498358"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/archiveii_full3966_cpu_recovery_20261127/verification_round3.json",
+      "bytes": 6125,
+      "sha256": "dffc27bfa903f4fb8aa21a4b263e1cbf8f494789a02fa21a4663ad1ddb686689"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/source_data/archiveii_vienna_full3966_cpu_20261127/xens2_queue_evidence.json",
+      "bytes": 3171,
+      "sha256": "bcad99ef16497f8bcb418b4ddbfb39db29de6a5bcf5310c594b3cb0d754ff116"
+    },
+    {
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna_ssp_20261024/recovery/archiveii_xens2_gpu_queue_20261127/queue_status.json",
+      "bytes": 853,
+      "sha256": "db8c467edf8ee024b41ab85b919967e366a87a733046d3bf46d91504a5572595"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/source_data/bprna_official_reference_5388/system_metrics.json",
+      "bytes": 78122,
+      "sha256": "641048b3df85c16801c844a77ce18544cfdc0ef6806562400a25961dc0fc6814"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/manifests/pretrain_exposure_v1/summary.json",
+      "bytes": 20746,
+      "sha256": "af39cd32a42344340f7d083b606e9d79208414d15b0e47d0690c40bfb28f4866"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/source_data/pdb_rfam_label_lineage_audit_20261127/panel_summary.json",
+      "bytes": 145592,
+      "sha256": "6110f4c7ebd6d8c85797a49268894ec17c645acebe4af416f9ad97f45fa4a6d2"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/source_data/pdb_rcsb_rebuild_20261127/round6_combined/rebuild_summary.json",
+      "bytes": 587,
+      "sha256": "c73fcff13fc501604c2f5ed902277ec75b24567306dd0868af121dd0b80d9377"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/source_data/pdb_rcsb_rebuild_20261127/round6_combined_verification.json",
+      "bytes": 389,
+      "sha256": "7ace4b804fdc8dd025b02965a0a53f848883b40f46466857ff20f9b721c11930"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/ts0_testsetb_official_reference_20261127/official_coverage_gaps.json",
+      "bytes": 45494,
+      "sha256": "bc44577f8b9b22ce05353e064f2479e2c8e0f00407f79b141b8ef52b80c7fbaf"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/ts0_testsetb_official_reference_20261127/verification_round3.json",
+      "bytes": 3579,
+      "sha256": "68031451cdfd4725f139449d47726bc23327912be0f1008a5de974e574496986"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/ts0_official_coverage_recovery_20261127/recovery_audit.json",
+      "bytes": 29319,
+      "sha256": "8d46957d83104cf5a574968230d75ef5f29ff08e551e84d63994da0de702bc77"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/ts0_official_coverage_recovery_20261127/verification_round2.json",
+      "bytes": 4270,
+      "sha256": "b1a1688033a2e1b31850f972cbee4978542ddf71e1ef8ba223b8622623b0ee05"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/testsetb_official_coverage_recovery_20261127/recovery_audit.json",
+      "bytes": 8913,
+      "sha256": "81b6d5178830381ec1143aecd83f8ba02475da05555fe60377a23c13ada3e13e"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/artifacts/testsetb_official_coverage_recovery_20261127/verification_round3.json",
+      "bytes": 1388,
+      "sha256": "295acfdec61bb24a84a1c10daa8ac5d38a1171acc1381bc2f80a056a665e6906"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/source_data/rfam_release_lineage_20261127/final_registry_proposal/registry_recommendation.json",
+      "bytes": 1400,
+      "sha256": "b3b7a2c53ab978f04fe246cc4bad5f50c07caa3f3fc17c0b3c50376fee12a6a1"
+    },
+    {
+      "path": "/home/rna_jev_label_protocol_ppt/source_data/rfam_release_lineage_20261127/final_registry_verification.json",
+      "bytes": 611,
+      "sha256": "df936f76fcfd2e05e088219601654f2b54c76057755c66e4bec1e8887276c36a"
+    }
+  ],
+  "scope": {
+    "legacy_prediction_derived_labels_sota_eligible": false,
+    "official_reference_descriptive_only": true,
+    "pdb62_91_ranking_allowed": false,
+    "archiveii_full3966_full_coverage_identities": 9,
+    "archiveii_full3966_xens2_ranking_allowed": false,
+    "archiveii_full3966_xens2_gpu_recovery_complete": true,
+    "archiveii_full3966_xens2_composite_coverage": 3950,
+    "archiveii_full3966_xens2_original_clean_coverage": 2544,
+    "ts0_testsetb_official_full_ranking_allowed": false,
+    "ts0_official_full_coverage_identities": 7,
+    "testsetb_official_full_coverage_identities": 7,
+    "rfam_temporal_novel_supported": 269,
+    "rfam_temporal_unchecked": 110,
+    "rfam_temporal_blanket_qualified": false,
+    "pretrain_exposure_ranking_veto": false,
+    "four_arm_converged": true,
+    "four_arm_scientific_pass": false,
+    "complete_sota_closed": false,
+    "model_selection": false
+  },
+  "atomic_replace": true,
+  "temporary_copy_only": true,
+  "real_ppt_modified": false,
+  "slide_count": 18,
+  "deck_slide_index": 18,
+  "added_slide_number": 37,
+  "prior_slide_xml_preserved": 17,
+  "shape_bounds_checks": 22,
+  "new_slide_text_chars": 1524,
+  "render_visual_check": "PENDING_SEPARATE_RENDER_AND_OCR"
+}
