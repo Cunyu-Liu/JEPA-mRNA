@@ -323,8 +323,14 @@ def validate_final_evaluation(root: str | Path) -> dict:
             "final raw predictions do not cover four arms")
     for arm in ARMS:
         expected = (root / "predictions" / arm / "dev_predictions.jsonl").resolve()
-        require(Path(evaluation["margin_prediction_identities"][arm].get("path", "")).resolve() == expected,
+        source = (Path("/home/foldnar_incident_eval") / "predictions" / arm / "dev_predictions.jsonl").resolve()
+        prediction_identity = evaluation["margin_prediction_identities"][arm]
+        require(Path(prediction_identity.get("path", "")).resolve() in {expected, source},
                 f"unexpected final prediction path: {arm}")
+        mirrored = identity(expected)
+        require(mirrored["bytes"] == prediction_identity.get("bytes")
+                and mirrored["sha256"] == prediction_identity.get("sha256"),
+                f"mirrored prediction identity differs from final evaluation: {arm}")
     require(set(evaluation.get("comparisons", {})) == set(CONTROLS),
             "ensemble comparisons do not cover all three controls")
     require(set(evaluation.get("margin_vs_qualified_nll_same_arm", {})) == set(ARMS),
