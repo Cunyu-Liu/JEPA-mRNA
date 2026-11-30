@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "OFFICIAL_TR0_TRAIN_VS_BPRNANEW_TEST_DISJOINTNESS",
+  "tr0_n": 10814,
+  "tr0_unique_seqs": 10814,
+  "bprnanew_n": 5388,
+  "bprnanew_unique_seqs": 5388,
+  "name_overlap": 0,
+  "exact_sequence_overlap": 0,
+  "test_seqs_present_in_train": 0,
+  "exact_disjoint": true,
+  "note": "exact-level disjoint; homology (MMseqs2 80%) check still required before training claim",
+  "scope": {
+    "model_selection": false,
+    "gpu_used": false,
+    "training": false
+  }
+}
