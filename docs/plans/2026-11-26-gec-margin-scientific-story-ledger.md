@@ -403,6 +403,20 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 - **Limitation**：单 seed0、TR1c cluster80 dev 9,143 条 model-dev 面板；不是外部测试、严格 OOD 或 SOTA。FAIL 只否定当前 pair-Hamming structured margin 形式，不否定所有可能的 margin/损失设计；precision 门通过说明输出更保守，不能解释为“接近成功”。
 - **Next**：回到错误分解，提出不同数学机制的候选并先过四问（失效点/问题独立性/机制解释/可预测性）；不调门救援、不堆模块、不启动 seeds 1/2。完整 SOTA 仍未闭环：official 标签 × full coverage × 下游去重 × PDB/Rfam 谱系缺一不可。
 
+## 31. 官方面板差距错误分解：recall 缺口集中于孤立对与 GU wobble，先验整合候选过四问
+
+- **Claim（差距机制）**：在官方参考 bpRNA-new 5388 上，xens2 对 BPfold replay 的 micro-F1 差距 0.2855 主要由 recall 缺口（0.4254）而非 precision（0.1434）构成；缺口集中于热力学边缘对——孤立对与 GU wobble。这是描述性机制审计，不是排名或选模。
+- **Phenomenon**：margin 四臂 FAIL 表现为 precision 升、recall 崩塌；需要外部独立证据定位“recall 不足”究竟漏在哪类结构上下文，才能提出不同数学机制的候选。
+- **Intervention**：纯 CPU 独立分解 `/home/rna_jev_official_gap_decomposition`@`bacf6fd`，读冻结预测与官方参考，独立复算 micro TP/FP/FN 并与 prediction registry 六项对账全一致，再按 span/孤立-堆叠/化学类型/长度分层。不训练、不推理、不用 GPU、不选模。
+- **Expected observation**：若瓶颈是边缘对召回，则孤立对/wobble/长序列的 recall 缺口应显著大于 stacked/canonical/短序列；且 margin 式锐化应进一步压低这些对的 recall。
+- **Actual（总量）**：真实 pair 127,660；xens2 tp=55,220/fp=42,961/fn=72,440（P=0.5624/R=0.4326/F1=0.4890）；BPfold tp=109,530/fp=45,644/fn=18,130（P=0.7059/R=0.8580/F1=0.7745）。FP 量相近，差距在漏检。BPfold 在 5,043/5,388 序列 recall 更高，仅 82 更低。
+- **Actual（分层 recall，xens2 vs BPfold）**：孤立对 0.2668 vs 0.7451（缺口 0.4784）；stacked 0.4832 vs 0.8925；GU wobble 0.2760 vs 0.7562（缺口 0.4802）；canonical 0.4507 vs 0.8698；长度 le100 0.5081、201_400 0.2754、gt400 0.1810（BPfold 对应 0.8962/0.7193/0.3118）。长跨距 ge128 xens2 0.2458 vs 0.6533。
+- **Actual（预测印证）**：margin 评估中 ensemble 孤立对 F1 从 NLL 0.0843 跌到 0.0004、isolated recall Δ -0.0723——锐化确实最先牺牲边缘对，与分解预测一致。
+- **Artifact / links**：[差距分解](/teams/HoulabData_1788502323/liucunyu/foldnar/official_gap_decomposition_v1/gap_decomposition.json)（工具 `/home/rna_jev_official_gap_decomposition/tools/decompose_official_gap.py`，提交 `bacf6fd`）；输入 xens2 SHA `22287fe8…`、官方面板 SHA `4924e351…`。
+- **下一候选四问审查（先验整合）**：① 失效点=xens2 漏检 73% 孤立对、72% wobble（已量化）；② 问题独立性=学习势能与物理/热力学先验结合是 CONTRAfold/BPfold/EternaFold 共同面对的独立问题；③ 机制=纯数据驱动分数对稀有/低稳定边缘对欠拟合，物理先验补 loop/stacking 能量与 GU 相容性归纳偏置；④ 可预测性=改善应集中于孤立/wobble/长跨距，去掉先验差距应重现，margin 式锐化应恶化（已证实）。四问全过。
+- **Limitation**：单面板描述性审计；BPfold replay 是项目六 checkpoint 集成而非作者 release；先验整合候选尚未实现/训练，无任何正结果宣称；不是 clean-OOD 或 SOTA。
+- **Next**：实现先验整合候选的最小可证版本（在 NLL 势能上叠加可微热力学先验项），先小规模验证孤立/wobble recall 是否按预测回升，再决定是否全量训练；不调 margin 门、不堆模块。
+
 ## Claim → evidence 索引（审稿时逐项回溯）
 
 | Claim | Phenomenon | Intervention | Expected observation | Artifact | Limitation |
@@ -415,6 +429,7 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 | 上下文有因果作用；真实 ensemble 非一致最优 | 不同训练臂无法分离输入作用 | 4 模型 × 4 输入 frozen crossover | 换输入可改变预测，但 native ensemble 应胜过替代输入才支持一致有益 | `gec_frozen_context_crossover_v1/full/summary.json` | 支持前一命题，不支持后一命题；seed0/model-dev |
 | NLL 仅恢复结构参照 | 收敛元数据缺陷 | raw ledger/checkpoint 双实现复核 | 唯一资格缺陷解除且科学门不动 | `qualification_summary.json` | 不是科学 PASS 或 margin 参照 checkpoint |
 | margin 四臂独立验收 FAIL | 98.31% FN 定位仅为分类描述 | 四臂自然收敛+冻结 MEA 独立原始 pair 重算 | 16 门 5 过 11 失败；ensemble 全对照劣势；margin−NLL 显著为负 | `independent_evaluation.json`（teams 镜像 SHA 2f2159b2） | 单 seed0/model-dev；禁止 seeds 1/2 与阳性宣称 |
+| 官方面板 recall 缺口机制 | margin FAIL 后需外部定位漏检 | xens2 vs BPfold 冻结预测分层分解+registry 对账 | recall 缺口 0.4254 主导；孤立对 0.267/0.745、wobble 0.276/0.756 | `official_gap_decomposition_v1/gap_decomposition.json`（bacf6fd） | 描述性审计；先验整合候选过四问但未实现；不选模 |
 | structRFM 旧派生标签审计 | 历史预测无法绑定官方权重 | 官方 v0.0.8 全量新推理+独立评分 | 5,388 条身份/coverage/raw 指标完整 | `structrfm_official_bprna_new_metrics_20261126.json` | 标签来自 BPfold 预测；仅 circular-audit-only；不是独立 SOTA |
 | Official-reference 下 BPfold/CONTRAfold 相对 xens2 的差值 | 旧 raw 标签循环且预测身份不同 | 同 5,388 官方参考 strict micro-F1 相减 | 身份/coverage 一致且差值可复算 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；不是候选提升、clean-OOD 或选模 |
 | BPfold 官方参考 5,388 面板 | 项目旧标签与官方参考不同 | 官方参考重建+第二实现复算 | 同面板/同协议/全覆盖描述比较 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；0.9617 禁排名；不选模 |

@@ -481,3 +481,18 @@ def test_margin_final_four_arm_fail_verdict_record():
 @pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
 def test_margin_final_verdict_artifact_contract():
     assert ledger.verify_margin_final_verdict_contract() == []
+
+
+def test_official_gap_decomposition_record():
+    text = ledger.DOC.read_text()
+    assert "recall 缺口（0.4254）而非 precision（0.1434）" in text
+    assert "孤立对 0.2668 vs 0.7451" in text
+    assert "GU wobble 0.2760 vs 0.7562" in text
+    assert "四问全过" in text
+    assert "bacf6fd" in text
+    assert "先验整合候选尚未实现/训练，无任何正结果宣称" in text
+
+
+@pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
+def test_official_gap_decomposition_artifact_contract():
+    assert ledger.verify_official_gap_decomposition_contract() == []
