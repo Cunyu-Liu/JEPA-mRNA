@@ -9,7 +9,7 @@
 
 ## 当前一句话
 
-已完成证据支持的是“容量、SRD、stacking closure 按预注册门停止；GEC seed0 科学 FAIL；残差主要定位于非正 score-margin FN；crossover 证明上下文输入有因果作用，但真实 ensemble 并非一致有益；NLL 四臂恢复为结构参照”；项目旧 bpRNA-new 标签已证实为 `DERIVED_FROM_BPFOLD_PREDICTIONS`，structRFM/BPfold/CONTRAfold 旧 raw 结果仅作 circular-audit-only；新的同官方参考面板只支持描述性冻结协议比较；LinearPartition 19,000 nt 只有 baseline 运行回答而 GEC unsupported；**structured margin 四臂已全部自然收敛并完成独立结构验收：`FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL`（16 门仅 5 过 / 11 失败），ensemble 在全部 pair/stem 对照上劣于 matched/destroy/independent，同臂 margin−NLL 的 micro pair-F1 差值全部显著为负；不得启动 seeds 1/2，不得宣称 margin 有效。**
+已完成证据支持的是“容量、SRD、stacking closure 按预注册门停止；GEC seed0 科学 FAIL；残差主要定位于非正 score-margin FN；crossover 证明上下文输入有因果作用，但真实 ensemble 并非一致有益；NLL 四臂恢复为结构参照”；项目旧 bpRNA-new 标签已证实为 `DERIVED_FROM_BPFOLD_PREDICTIONS`，structRFM/BPfold/CONTRAfold 旧 raw 结果仅作 circular-audit-only；新的同官方参考面板只支持描述性冻结协议比较；LinearPartition 19,000 nt 只有 baseline 运行回答而 GEC unsupported；**structured margin 四臂已全部自然收敛并完成独立结构验收：`FAIL_STRUCTURED_MARGIN_INDEPENDENT_EVAL`（16 门仅 5 过 / 11 失败），ensemble 在全部 pair/stem 对照上劣于 matched/destroy/independent，同臂 margin−NLL 的 micro pair-F1 差值全部显著为负；不得启动 seeds 1/2，不得宣称 margin 有效。** margin FAIL 后的机制链已闭合：官方面板差距分解定位 recall 缺口集中于孤立对/GU wobble（p38）→ 纯热力学先验携带该信号、神经+先验混合逐层最优（p39）→ 先验权重零训练扫描否定“先验强度失配”、标签口径错配为主因（p40）→ tr1c 多数据优于 tr0（否定官方-tr0-训练假设）、MEA 解码官方 held-out 不优于 nussinov（推理期杠杆均否定）。**当前正结果候选转向集成扩展（更多种子）与 BPfold 先验收敛训练（实质改进），均 GPU 空余自动启动；所有内部负结果完整留痕，不作正结果交付。**
 
 ## 时间、提交与运行快照
 
