@@ -509,3 +509,20 @@ def test_thermo_prior_signal_record():
 @pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
 def test_thermo_prior_signal_artifact_contract():
     assert ledger.verify_thermo_prior_signal_contract() == []
+
+
+def test_label_shift_and_prior_sweep_record():
+    text = ledger.DOC.read_text()
+    assert "106/5388（2%）" in text
+    assert "xens2 项目标签 F1 0.5531 → 官方 0.4890" in text
+    assert "BPfold replay 0.7370 → 0.7745" in text
+    assert "否定“先验强度失配”假设" in text
+    assert "Δ=**-0.0859**" in text
+    assert "[-0.1006,-0.0929]" in text
+    assert "精确不相交" in text
+    assert "内部负结果，不作正结果交付" in text
+
+
+@pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
+def test_label_shift_and_prior_sweep_artifact_contract():
+    assert ledger.verify_label_shift_and_prior_sweep_contract() == []
