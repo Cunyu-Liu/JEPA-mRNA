@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_TRAINING_DATA_CONTRAST_NOT_MODEL_SELECTION",
+  "panel": "bprna_new_official_5388",
+  "tr0_s1": {
+    "micro_f1": 0.33996563461054385,
+    "micro_recall": 0.2433260222465925,
+    "n_train": 10682
+  },
+  "tr1c_s0": {
+    "micro_f1": 0.4198690191415557,
+    "micro_recall": 0.35129249569168103,
+    "n_train": 42564
+  },
+  "xens2_ensemble_official_f1": 0.48901660903024696,
+  "finding": "tr1c (more data) beats tr0 on official panel; official-tr0-training hypothesis refuted; data quantity and ensemble help",
+  "scope": {
+    "model_selection": false,
+    "gpu_used": true
+  }
+}
