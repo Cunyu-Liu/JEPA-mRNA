@@ -110,6 +110,7 @@ SOURCES = {
     "label_provenance_shift": F / "official_gap_decomposition_v1/label_provenance_shift.json",
     "prior_weight_sweep": F / "prior_weight_sweep_v1/sweep.json",
     "tr0_test_disjointness": F / "prior_weight_sweep_v1/tr0_test_disjointness.json",
+    "training_data_contrast": F / "official_label_training_v1/training_data_contrast.json",
     "adopted_scheduler_state": INCIDENT_EVIDENCE_ROOT / "adopted_scheduler_state.json",
     "linearpartition_run": LINEARPARTITION_RUN / "run_report.json",
     "linearpartition_metrics": LINEARPARTITION_RUN / "metrics.json",
@@ -1407,6 +1408,11 @@ def verify_label_shift_and_prior_sweep_contract() -> list[str]:
         errors.append("TR0/test disjointness not verified")
     if disj["tr0_n"] != 10814 or disj["bprnanew_n"] != 5388:
         errors.append("TR0/test counts mismatch")
+    contrast = json.loads(SOURCES["training_data_contrast"].read_text())
+    if round(contrast["tr1c_s0"]["micro_f1"], 4) != 0.4199 or round(contrast["tr0_s1"]["micro_f1"], 4) != 0.3400:
+        errors.append("training-data contrast F1 mismatch")
+    if contrast["tr1c_s0"]["micro_f1"] <= contrast["tr0_s1"]["micro_f1"]:
+        errors.append("training-data contrast ordering (tr1c>tr0) not satisfied")
     return errors
 
 
@@ -1614,6 +1620,10 @@ def verify_narrative_guards() -> list[str]:
         "[-0.1006,-0.0929]",
         "精确不相交",
         "内部负结果，不作正结果交付",
+        "tr1c 训练的单 plana（s0，42,564 行）micro-F1 **0.4199**",
+        "tr0 训练的单 plana（s1，10,682 行）**0.3400**",
+        "“官方 tr0 训练修复标签错配”假设被否定",
+        "MEA 解码杠杆",
     ]
     errors = [f"missing narrative guard: {item}" for item in required if item not in text]
     if OBSOLETE_MARGIN_EVALUATOR_COMMIT in text:

@@ -526,3 +526,11 @@ def test_label_shift_and_prior_sweep_record():
 @pytest.mark.skipif(ledger.missing_sources(), reason="host-specific frozen artifacts are unavailable")
 def test_label_shift_and_prior_sweep_artifact_contract():
     assert ledger.verify_label_shift_and_prior_sweep_contract() == []
+
+
+def test_training_data_contrast_record():
+    text = ledger.DOC.read_text()
+    assert "tr1c 训练的单 plana（s0，42,564 行）micro-F1 **0.4199**" in text
+    assert "tr0 训练的单 plana（s1，10,682 行）**0.3400**" in text
+    assert "“官方 tr0 训练修复标签错配”假设被否定" in text
+    assert "MEA 解码杠杆" in text
