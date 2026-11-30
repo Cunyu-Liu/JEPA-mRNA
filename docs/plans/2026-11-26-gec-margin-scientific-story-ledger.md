@@ -451,6 +451,17 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 - **Limitation**：VL0 单面板选权重；内部负结果。
 - **Next（正结果转向）**：官方标签训练——TR0 10,814 与 bpRNAnew 5,388 **精确不相交**（0 名称/0 序列重叠，`00404a2`）；TR0 训练 jsonl 已就绪（结构一致性 0 错误，`192f818`）。需补同源性检查后 GPU 训练到收敛。
 
+## 35. 训练数据对照：tr1c（多数据）优于 tr0，官方-tr0-训练假设被否定
+
+- **Claim（数据量效应）**：在官方 bpRNA-new 5388 上，tr1c 训练的单 plana（s0，42,564 行）micro-F1 **0.4199** 优于 tr0 训练的单 plana（s1，10,682 行）**0.3400**（+0.0799）。**“官方 tr0 训练修复标签错配”假设被否定**；数据量与集成有帮助。内部负结果，不作正结果交付。
+- **Phenomenon**：第 33 节标签口径错配提示“官方标签训练”候选；需用已有 tr0/tr1c 训练模型直接对照，避免盲目新训练。
+- **Intervention**：GPU 推理（CUDA 强制，5090）分别评估 plana_giga_s1（tr0）与 plana_giga_tr1c_s0（tr1c）于官方 5388，官方标签、nussinov 解码、分层 recall（`/home/rna_jev_prior_integration`@`3b6080b`）。
+- **Actual**：tr0_s1 F1 0.3400（R0.2433/iso0.1349/wob0.1832）；tr1c_s0 F1 0.4199（R0.3513/iso0.1911/wob0.2248）；xens2 集成 0.4890。单模型均弱于集成；tr1c 多数据反而更好。
+- **结论**：标签错配真实存在（第 33 节），但修复路径不是简单换 tr0 官方标签——更多 clean 数据（tr1c）泛化更好。距 BPfold（0.7745）/Vienna（0.6157）仍大，瓶颈在架构/先验/解码质量。
+- **Artifact / links**：[训练数据对照](/teams/HoulabData_1788502323/liucunyu/foldnar/official_label_training_v1/training_data_contrast.json)（`03bb70b`）。
+- **Limitation**：单 seed 单模型对照（tr0_s1 vs tr1c_s0 含 seed 差异）；描述性，不选模。
+- **Next（MEA 解码杠杆）**：xens2 当前 nussinov 解码 recall 仅 0.43；改用 MEA（inside-outside 边际+阈值，margin 实验同款）可能提升 recall。脚本就绪（`xens2_mea_sweep.py`，VL0 选 gamma→官方 held-out 配对 CI），GPU 空余自动启动（守护 `run_mea_when_free.sh`）。
+
 ## Claim → evidence 索引（审稿时逐项回溯）
 
 | Claim | Phenomenon | Intervention | Expected observation | Artifact | Limitation |
@@ -467,6 +478,7 @@ Artifact 根以下统一缩写：`F=/teams/HoulabData_1788502323/liucunyu/foldna
 | 热力学先验信号与混合协同 | 需验证先验携带边缘对信号 | 六冻结系统统一分层分解+system_metrics 对账 | 纯先验孤立/wobble≈0.60（xens2≈0.27 两倍）；BPfold 混合逐层最优 | `official_gap_decomposition_v1/thermo_prior_signal.json`（60e59a8） | 观察性协同证据；自有混合候选未实现；不选模 |
 | 标签口径错配 | 需区分能力不足与口径错配 | 冻结预测在项目/官方标签下分别重算 | 仅 2% 标签一致；xens2 -0.0641、BPfold +0.0375 | `label_provenance_shift.json`（755e06c） | 描述性；annotation-style 错配；不选模 |
 | 先验强度杠杆被否定 | 边缘对漏检需分离先验强弱 | 零训练仿射扫描 VL0 选权重+官方 held-out 配对 CI | 训练值近最优；降权重官方 Δ-0.0859 CI 负 | `prior_weight_sweep_v1/sweep.json`（c4b14b0） | 内部负结果；先验强度非瓶颈；转向官方标签训练 |
+| 训练数据对照否定 tr0 假设 | 标签错配需验证修复路径 | tr0/tr1c 单 plana 官方 5388 对照 | tr1c 0.4199 > tr0 0.3400（+0.0799） | `official_label_training_v1/training_data_contrast.json`（03bb70b） | 内部负结果；数据量有帮助；转向 MEA 解码 |
 | structRFM 旧派生标签审计 | 历史预测无法绑定官方权重 | 官方 v0.0.8 全量新推理+独立评分 | 5,388 条身份/coverage/raw 指标完整 | `structrfm_official_bprna_new_metrics_20261126.json` | 标签来自 BPfold 预测；仅 circular-audit-only；不是独立 SOTA |
 | Official-reference 下 BPfold/CONTRAfold 相对 xens2 的差值 | 旧 raw 标签循环且预测身份不同 | 同 5,388 官方参考 strict micro-F1 相减 | 身份/coverage 一致且差值可复算 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；不是候选提升、clean-OOD 或选模 |
 | BPfold 官方参考 5,388 面板 | 项目旧标签与官方参考不同 | 官方参考重建+第二实现复算 | 同面板/同协议/全覆盖描述比较 | `bprna_new_official_reference_5388_prediction_registry.json` | 描述性协议审计；0.9617 禁排名；不选模 |
