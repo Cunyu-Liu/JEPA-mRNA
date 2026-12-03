@@ -41,6 +41,11 @@ def main():
         if not gate['passed'] or gate['seed']!=seed:raise ValueError('external unblinding requires both internal gates')
     selected=locked_selection(json.loads((FOLDNAR/'official_label_training_v1/ensemble_sweep.json').read_text()))
     baselines=list(dict.fromkeys([BASELINE,selected,'bpfold_six','contrafold_mea','eternafold_mea','rnafold_mfe']))
+    original_baselines = list(baselines)
+    extra_name = 'mxfold2_trainsetab'
+    extra_path = args.panel / 'frozen_predictions' / (extra_name + '.json.gz')
+    if extra_path.is_file():
+        baselines.append(extra_name)
     methods=[f'resnet_s{s}_{k}' for s in (0,1) for k in ARMS]+baselines
     lock=json.loads((args.panel/'panel_lock.json').read_text());preds={}
     external_input=Path(lock['panels']['sensitivity']['inputs'])
@@ -50,7 +55,8 @@ def main():
         if record['method']!=system or set(record['pairs'])!=ids or Path(record['inputs'])!=external_input:
             raise ValueError('prediction identity or locked coverage mismatch: '+system)
         preds[system]=record['pairs']
-    report={'status':'joint_external_evaluation','panels':{},'primary_seed':0,'registered_baselines':baselines}
+    report={'status':'joint_external_evaluation','panels':{},'primary_seed':0,'registered_baselines':original_baselines,
+            'additional_prespecified_baselines':{extra_name:'full_coverage' if extra_path.is_file() else 'incomplete_see_native_log'}}
     for name,spec in lock['panels'].items():
         with Path(spec['reference']).open() as f:rows=list(map(json.loads,f))
         report['panels'][name]={}

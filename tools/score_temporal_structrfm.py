@@ -32,6 +32,7 @@ def run(panel):
         raise ValueError('the prespecified two-seed primary evaluation must be complete')
     methods = list(joint['panels']['primary']['pairs']['methods'])
     lock = json.loads((panel / 'panel_lock.json').read_text())
+    exposure = json.loads((panel / 'additional_exposure/exposure_groups.json').read_text())
     input_path = Path(lock['panels']['sensitivity']['inputs'])
     inputs = read_inputs(input_path)
     supported = {r['name'] for r in inputs if r['length'] <= MAX_NT}
@@ -54,8 +55,15 @@ def run(panel):
             rows = [json.loads(line) for line in handle]
         common = [r for r in rows if r['name'] in supported]
         later = [r for r in common if r['release_date'][:10] > WEIGHT_RELEASE_DAY]
-        result['panels'][name] = {'registered_n': len(rows)}
-        for label, subset in [('full_length', common), ('full_length_after_checkpoint_upload', later)]:
+        audited_names = set(exposure['panels'][name]['modern_common_undetected_names'])
+        undetected = [r for r in common if r['name'] in audited_names]
+        if {r['name'] for r in undetected} != audited_names:
+            raise ValueError('exposure-restricted inputs lie outside common full-length coverage')
+        result['panels'][name] = {'registered_n': len(rows),
+            'historical_undetected_n': len(exposure['panels'][name]['historical_undetected_names']),
+            'historical_undetected_groups': exposure['panels'][name]['historical_undetected_groups']}
+        for label, subset in [('full_length', common), ('full_length_after_checkpoint_upload', later),
+                              ('full_length_groups_without_detected_exposure', undetected)]:
             result['panels'][name][label] = {
                 ref: compare(subset, predictions, ref) for ref in ('pairs', 'raw_chemical_pairs')
             }

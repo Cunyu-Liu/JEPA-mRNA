@@ -62,15 +62,62 @@ def bpfold(rows):
     return values,{"weights":str(WEIGHTS),"members":6,"device":torch.cuda.get_device_name(0)}
 
 
+def native_mxfold_pairs(path, row):
+    lines = path.read_text().splitlines()
+    if not lines or lines[0].split()[:2] != ['#', row['name']] or len(lines) != row['length'] + 1:
+        raise ValueError('incomplete MXfold2 record for ' + row['name'])
+    partners = []
+    for i, (line, base) in enumerate(zip(lines[1:], row['seq']), 1):
+        fields = line.split()
+        if len(fields) != 3 or int(fields[0]) != i or fields[1].replace('T', 'U') != base:
+            raise ValueError('MXfold2 sequence identity mismatch in ' + row['name'])
+        partners.append(int(fields[2]))
+    for i, k in enumerate(partners, 1):
+        if k and (k < 1 or k > len(partners) or k == i or partners[k - 1] != i):
+            raise ValueError('invalid reciprocal MXfold2 partner in ' + row['name'])
+    return [(i, k - 1) for i, k in enumerate(partners) if k > i + 1]
+
+
+def mxfold2_native(rows, raw):
+    import importlib.metadata
+    import mxfold2
+    raw.mkdir(parents=True, exist_ok=True)
+    paths = {r['name']: raw / (r['name'] + '.bpseq') for r in rows}
+    pending = []
+    for r in rows:
+        try:
+            native_mxfold_pairs(paths[r['name']], r)
+        except (FileNotFoundError, ValueError):
+            pending.append(r)
+    if pending:
+        pending.sort(key=lambda r: (r['length'], r['name']))
+        with tempfile.TemporaryDirectory(prefix='rna_temporal_mxfold2_') as work:
+            fasta = Path(work) / 'inputs.fasta'
+            fasta.write_text(''.join(f">{r['name']}\n{r['seq']}\n" for r in pending))
+            # The native --gpu path explicitly places the learned model on CUDA.
+            subprocess.run([sys.executable, '-m', 'mxfold2', 'predict', str(fasta), '--gpu', '0',
+                            '--bpseq', str(raw)], check=True)
+    values = [native_mxfold_pairs(paths[r['name']], r) for r in rows]
+    model_dir = Path(mxfold2.__file__).parent / 'models'
+    return values, {'software': 'MXfold2', 'version': importlib.metadata.version('mxfold2'),
+                    'config': str(model_dir / 'TrainSetAB.conf'), 'weight': str(model_dir / 'TrainSetAB.pth'),
+                    'learned_device': 'cuda:0', 'decoder': 'native MixedFold', 'raw_bpseq': str(raw)}
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--inputs',type=Path,required=True);ap.add_argument('--out',type=Path,required=True)
-    ap.add_argument('--method',choices=['contrafold_mea','eternafold_mea','rnafold_mfe','bpfold_six'],required=True)
+    ap.add_argument('--method',choices=['contrafold_mea','eternafold_mea','rnafold_mfe','bpfold_six','mxfold2_trainsetab'],required=True)
     args=ap.parse_args()
     with args.inputs.open() as f:rows=list(map(json.loads,f))
     if len({r['name'] for r in rows})!=len(rows) or any(set(r)!={'name','seq','length'} for r in rows):
         raise ValueError("requires unique, sequence-only records")
-    values,identity=bpfold(rows) if args.method=='bpfold_six' else classical(rows,args.method)
+    if args.method == 'mxfold2_trainsetab':
+        values,identity=mxfold2_native(rows,args.out.parent/'mxfold2_native_bpseq')
+    elif args.method == 'bpfold_six':
+        values,identity=bpfold(rows)
+    else:
+        values,identity=classical(rows,args.method)
     out={'method':args.method,'inputs':str(args.inputs),'identity':identity,'n':len(rows),
          'pairs':{r['name']:sorted(v) for r,v in zip(rows,values)}}
     args.out.parent.mkdir(parents=True,exist_ok=True)
