@@ -19,6 +19,7 @@ fam=load("ensemble_family_effect.json")["equal_family"]
 eligible=load("temporal_eligibility.json")
 coord=load("temporal_coordinates_and_groups.json")
 parity=load("ensemble_path_parity.json")
+structrfm=load("structrfm_fixed_comparators.json")
 def ci(d):return f"[{d['ci95'][0]:.4f}, {d['ci95'][1]:.4f}]"
 def fx(d):return f"{d['delta_macro']:+.4f} {ci(d)}"
 def row(label,a,b):return f"| {label} | {a['macro_f1']:.4f} | {a['micro_f1']:.4f} | {b['macro_f1']:.4f} | {b['micro_f1']:.4f} |"
@@ -44,7 +45,7 @@ A second problem is the interpretation of public benchmarks. Comparative annotat
 
 ### Reference provenance changes the apparent model deficit
 
-We aligned 5,388 sequences by name and full normalized sequence. These are the supported-alphabet intersection of the 5,401 published bpRNA-new records. Historical project labels were projected from structures released by BPfold. Only 106 complete pair sets agree between that reference and the official annotations. With predictions frozen, historical xens2 micro-F1 changed from 0.5531 to 0.4890 when the official reference was used. The project six-checkpoint BPfold replay changed from 0.7370 to 0.7745. The corresponding authors’ released BPfold predictions yielded 0.6340 and the registered single CONTRAfold baseline yielded 0.6297.
+Of 5,401 published bpRNA-new records, 5,388 had a supported alphabet and matched by ID and sequence. Historical project labels were projected from released BPfold structures. Only 106 records retained identical pair sets under official annotations. Switching from historical to official labels moved pooled F1 from 0.5531 to 0.4890 for xens2, from 0.7370 to 0.7745 for the six-checkpoint BPfold replay, and from {structrfm['historical']['micro_f1']:.4f} to {structrfm['official']['micro_f1']:.4f} for released structRFM. On official annotations, the authors’ released BPfold predictions scored 0.6340 and CONTRAfold scored 0.6297. [structRFM checkpoint](https://github.com/heqin-zhu/structRFM/releases/tag/v0.0.8)
 
 The two references shared 84,640 pairs. xens2 recovered 49,969 and the BPfold replay recovered 82,928. This difference accounted for 32,959 of the 54,310 net true-positive advantage on the official reference. Among the 43,020 official-only pairs, the corresponding counts were 5,251 and 26,602. The shared stratum is partly defined by previously released BPfold predictions, which favors that model family. For the official reference, an exact feasibility calculation under the tested decoding rules retained 127,582 of 127,660 pairs. Only 78 pairs were collectively unreachable. This bound permits a large improvement through scoring without relaxing the allowed structures. [Label audit and figure](../records/2026-12-03_bprna_review/figure_label_agreement.pdf)
 

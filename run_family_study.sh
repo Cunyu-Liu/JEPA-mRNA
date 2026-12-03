@@ -42,3 +42,8 @@ for seed in 0 1; do
   "$PY" -u tools/predict_temporal_neural.py --inputs "$INPUTS" --out "$PRED" --mode heads --seed "$seed"
 done
 "$PY" -u tools/score_temporal_frozen.py --panel "$PANEL"
+modern="$PRED/structrfm_bprna1m_v008.json.gz"
+if [[ ! -s "$modern" ]]; then
+  "$PY" -u tools/predict_temporal_structrfm.py --inputs "$INPUTS" --out "$modern" >> "$PRED/structrfm_bprna1m_v008.log" 2>&1
+fi
+"$PY" -u tools/score_temporal_structrfm.py --panel "$PANEL"
