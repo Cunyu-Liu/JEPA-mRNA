@@ -30,8 +30,8 @@ def main():
     ]
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype": 42,
                          "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False})
-    fig, axs = plt.subplots(1, 2, figsize=(8.1, 3.15), sharey=True, sharex=True)
-    fig.subplots_adjust(left=.18, right=.98, bottom=.31, top=.79, wspace=.25)
+    fig, axs = plt.subplots(1, 2, figsize=(8.1, 3.38), sharey=True, sharex=True)
+    fig.subplots_adjust(left=.18, right=.98, bottom=.34, top=.79, wspace=.25)
     controls = [("No energy", "#17667D", "o", .11), ("Shuffled energy", "#A54A22", "s", -.11)]
     all_intervals = [v["ci95"] for _, sets, _ in panels for d in sets for v in d["paired"].values()]
     lower = min(-.015, min(ci[0] for ci in all_intervals) - .006)
@@ -50,12 +50,13 @@ def main():
         ax.set_ylim(-.47,1.47)
         ax.set_axisbelow(True)
         ax.grid(axis="x", color="#E4E9EA", lw=.6)
-        ax.set_xlabel("Paired change in family-mean F1")
+        ax.set_xlabel("Aligned − control (family-mean F1)")
         ax.tick_params(axis="y", length=0)
         ax.set_yticks([1,0], ["First group\n192 families", "Remaining group\n154 families"])
     handles = [Line2D([0],[0], color=c, marker=m, lw=1.5, label=n) for n,c,m,_ in controls]
     handles.append(Line2D([0],[0], color="#849197", ls=":", lw=1.2, label="Registered effect threshold (+0.02)"))
-    fig.legend(handles=handles, ncol=3, loc="lower center", bbox_to_anchor=(.53,.008), frameon=False, fontsize=8.3)
+    fig.legend(handles=handles, ncol=3, loc="lower center", bbox_to_anchor=(.53,.008), frameon=False, fontsize=8.3,
+               title="Bars show paired 95% bootstrap intervals", title_fontsize=8.3)
     for ext in ("pdf","png"):
         fig.savefig(args.output_stem.with_suffix("." + ext), dpi=260)
     plt.close(fig)
