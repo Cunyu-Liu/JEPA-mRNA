@@ -119,24 +119,53 @@ const ri='https://www.nature.com/articles/s41467-025-60872-5';
  notes(s,['首批 192 家族用于已登记的首轮；在结果出来后才登记对剩余 154 家族的锁定系数确认。固定表征比较沿用两组家族。','表中为两两配对区间，判据要求真实能量同时超过两项对照。','同一固定表征下，两批分别新增 524 和 376 个正确配对，误报减少 489 和 369 个，总预测数只增加 35 和 7。茎内部相对其他配对的额外召回增益只有第二批的区间排除零。'],[base+'family_probe.json.gz',base+'family_confirmation.json.gz',base+'family_embedding.json.gz',base+'figure_family_effects.pdf',base+'stem_context.json.gz']);
 }
 {
+ const s=page('全维度监督预测头上的位置增益降至 0.0072');
+ const deep=await read('supervised_seed0/development_gate.json');
+ const classic=await read('development_contrafold/summary.json');
+ const native=await read('development_contrafold/comparison_seed0.json');
+ const show=(label,arm)=>{const h=deep.arms[arm],v=native.heads[arm];return [label,h.family_mean.toFixed(4),h.micro_f1.toFixed(4),v.micro_precision.toFixed(4),v.micro_recall.toFixed(4)];};
+ tab(s,[['模型或能量条件','家族平均 F1','池化 F1','池化精确率','池化召回率'],show('无额外能量','no_energy'),show('真实位置能量','aligned'),show('位置置乱能量','shuffled'),['CONTRAfold MEA',classic.family_group_mean.toFixed(4),classic.micro_f1.toFixed(4),classic.micro_precision.toFixed(4),classic.micro_recall.toFixed(4)]],64,147,[350,201,201,201,201],57,15);
+ tx(s,'Matched contrasts','真实位置相对无能量为 −0.00404 [−0.00781, −0.00002]，相对置乱为 +0.00723 [+0.00195, +0.01283]。',66,464,1140,88,17,teal);
+ foot(s,'种子 0，4,846 条分子、346 个开发家族。区间为整家族配对 95% 区间。两项均须达到 +0.02 的验收条件未满足。');
+ notes(s,['完整冻结 RiNALMo 嵌入与四块 ResNet2D 头。拟合 17,866 条／1,247 家族，早停 1,653 条／139 家族。三臂共六轮，均选第一轮。','真实位置相对无能量多命中 545 对，同时多报 3,032 对。相对 CONTRAfold 的家族配对差为 +0.00673，区间跨零。'],[base+'supervised_seed0/development_gate.json',base+'supervised_seed0/convergence.json',base+'development_contrafold/comparison_seed0.json']);
+}
+{
+ const s=page('固定深度预测头后，还剩多少位置信息');
+ const cal=await read('conditional_seed0/development_gate.json');
+ const show=(name,key)=>{const h=cal.arms[key];return [name,h.family_mean.toFixed(4),h.micro_f1.toFixed(4)];};
+ tab(s,[['同一深度头上的读出','家族平均 F1','池化 F1'],show('只校准原配对分数','no_energy'),show('校准分数＋真实位置能量','aligned'),show('校准分数＋置乱位置能量','shuffled')],64,154,[554,302,298],63,17);
+ tx(s,'Conditional contrasts','真实位置相对无能量 +0.0067 [0.0043, 0.0092]，相对置乱 +0.0048 [0.0026, 0.0071]。两个区间的上界都低于 0.02。',66,456,1138,100,18,teal);
+ foot(s,'校准使用 139 个训练侧家族，冻结系数后评估 346 个开发家族。这一结果结束了简单能量读出的实验。');
+ notes(s,['三臂共享同一无能量监督头，均拟合截距和深度分数的尺度，另外两臂各拟合两个能量系数。','对同样校准的无能量模型，真实位置多找回 762 对，同时少报 2,024 对。'],[base+'conditional_seed0/development_gate.json',base+'conditional_seed0/calibration_fit.json',base+'conditional_seed0/independent_readback.json']);
+}
+{
+ const s=page('家族划分保留了多少有实验来源标记的样本');
+ const counts=(await read('training_annotations/lineage_summary.json')).counts;
+ const display=(key,title)=>{const v=Object.values(counts[key]);return [title,v.reduce((n,t)=>n+t.sequences,0).toLocaleString('en-US'),v.reduce((n,t)=>n+(t.source_marks_is_pdb??0),0).toLocaleString('en-US')];};
+ tab(s,[['数据位置','全部序列','作者表标记为 PDB 来源'],display('fit','拟合'),display('early_stop','选 checkpoint'),display('development','开发评估'),display('outside_family_split','未获唯一家族归属')],64,155,[376,326,452],58,16);
+ tx(s,'PDB provenance','2,888 条划分外记录中，2,391 条属于现行三组都未覆盖的 1,575 个序列簇。',66,482,1140,73,18,teal);
+ foot(s,'按 80% 序列同源阈值统计簇数。TR0 的 9,703 条采用另一种来源格式，表中只计可以核对的作者标记。');
+ notes(s,['32,861 条数字编号记录均能从 RNAformer 作者原始表重建出相同的投影配对。2,957 条有 PDB 来源标记，55 条进入拟合。','2,391 条候选尚未确认所在家族，不能把 1,575 个序列簇计为新家族。'],[base+'training_annotations/lineage_summary.json',base+'training_annotations/pdb_candidate_coverage.json','https://github.com/automl/RNAformer']);
+}
+{
  const s=page('时间外 PDB 样本经坐标核对后有多大');
  tab(s,[['筛选口径','唯一序列数','按共享条目及同源合并后的组数'],['成功提取标签的实验链','731','—'],['已审计来源未检出命中，且模型可输入','183',String(temporal.unfiltered.groups)],['至少一条链的残基坐标覆盖达 90%',String(temporal.minimum_90pct.sequences),String(temporal.minimum_90pct.groups)],['至少一条链的残基坐标完全覆盖',String(temporal.complete.sequences),String(temporal.complete.groups)]],64,164,[554,214,386],61,16,4);
  tx(s,'Coordinate definition','覆盖按首个模型逐残基计算，要求正占有率的糖 C1′ 原子及至少三个碱基环原子。',67,488,1137,84,18,slate);
  foot(s,'已锁定完全覆盖的 46 条、33 组作主评测，覆盖达 90% 的 86 条、67 组作敏感性分析。两组尚未评分。');
- notes(s,['2,930 条有标签链折合 731 条序列。去除三份已知预训练来源的已检出精确或双向 80% 同源命中后剩 210 条，追加下游后剩 204 条，限制字母和长度后剩 183 条。','同一阈值合并候选间同源及共同 PDB 条目。未知来源的预训练和更远同源仍可能存在。'],[base+'temporal_eligibility.json',base+'temporal_coordinates_and_groups.json']);
+ notes(s,['2,930 条有标签链折合 731 条序列。去除三份已知预训练来源的已检出精确或双向 80% 同源命中后剩 210 条，追加下游后剩 204 条，限制字母和长度后剩 183 条。','同一阈值合并候选间同源及共同 PDB 条目。未知来源的预训练和更远同源仍可能存在。','五种对照有 86 条纯序列预测。structRFM 原生支持其中 84 条。所有 PDB 分数仍封存。'],[base+'temporal_eligibility.json',base+'temporal_coordinates_and_groups.json',base+'temporal_baselines/coverage.json']);
 }
 {
  const s=page('从同一标签下的漏配，走向独立结构验证');
  line(s,'已定位的失效','两套标签共有的 84,640 个参考配对里，历史 xens2 只找回 59.0%。解码可行性解释不了大部分漏配。',150);
  line(s,'可复核的信号','在两个家族组上，能量保留真实位置时都提高了配对 F1。这一现象在固定表征线性读出中仍可见。',279);
- line(s,'决定论文主张的证据','同起点、同预算训练全维度二维预测头。内部比较通过后，在锁定的 PDB 实验结构面板一次评分。',411);
- foot(s,'组会讨论：主评测有 33 个时间外实验结构组。若效果较小，完全覆盖组与放宽至 90% 覆盖后的 67 组能否给出一致方向？');
+ line(s,'深度模型的边界','联合训练的真实位置头低于无能量头。固定深度分数后仍有增益，两项配对增益均小于 0.01。',411);
+ foot(s,'主 PDB 面板有 33 个实验结构组。当前家族划分只保留 55 条带 PDB 来源标记的拟合分子，补充监督的作用需单独检验。');
  notes(s,['已有 5,381/5,388 条 bpRNA-new 序列在已审计预训练来源中有精确匹配，其余 7 条有同源命中。','正式论文仍需要端到端同骨干公平对照、足够独立的评测单位及现代强基线。'],[base+'ensemble_family_effect.json',base+'family_embedding.json.gz','https://arxiv.org/abs/2603.22330','https://zenodo.org/records/21752928']);
 }
 const candidate=path.join(dir,'candidate.pptx');
 await (await PresentationFile.exportPptx(p)).save(candidate);
 if(!process.argv.includes('--draft')){
- const owners=[3,4,5,7,8];
+ const owners=[3,4,5,7,8,9,10,11];
  await util.finalizePresentation({workspaceDir:root,candidatePath:candidate,
   finalPath:path.join(root,'ppt','RNA-JEV_组会_家族隔离与结构预测_20261204.pptx'),
   pythonExecutable:process.env.CODEX_DEPS_PYTHON,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),

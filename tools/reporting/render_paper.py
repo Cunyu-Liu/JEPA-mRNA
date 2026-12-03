@@ -1,4 +1,4 @@
-"""Typeset the local Markdown working manuscript and its two registered figures."""
+"""Typeset the local Markdown working manuscript and its scientific figures."""
 from pathlib import Path
 import os
 import re
@@ -93,5 +93,7 @@ while i<len(lines):
         flow.append(figure('figure_label_agreement','Figure 1.','Frozen predictions under two reference versions. Panel A reports pooled F1 and panel B reports the fraction of each reference-pair subset recovered. The project-derived reference inherits information from released BPfold predictions.'))
     if '[Pairwise effects with intervals]' in ln:
         flow.append(figure('figure_family_effects','Figure 2.','Difference in family-mean F1 for aligned energy compared with the indicated control. Each point summarizes one representative per held-out family. Intervals use paired family resampling.'))
+    if '[Deep family comparison]' in ln:
+        flow.append(figure('figure_supervised_families','Figure 3.','Results from 4,846 molecules in 346 development families. Panel A shows three jointly fitted heads and CONTRAfold. Panel B compares aligned energy with the indicated control, either during joint training or after fixing the same deep pair score. Intervals resample families.'))
 doc.build(flow,onFirstPage=page,onLaterPages=page)
 print(out)
