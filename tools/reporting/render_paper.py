@@ -40,7 +40,7 @@ styles={'title':sty('Title','Sans-B',26,30,spaceAfter=14),'h2':sty('H2','Sans-B'
         'td':sty('TableBody','Sans',8.6,11),'num':sty('TableNumber','Sans',8.6,11,alignment=TA_RIGHT)}
 styles['th'].textColor=colors.white
 doc=SimpleDocTemplate(str(out),pagesize=A4,leftMargin=52,rightMargin=52,topMargin=54,bottomMargin=51,
-                      title='Position-specific motif energy in held-out RNA families',author='RNA-JEV research project')
+                      title=src.read_text().splitlines()[0].removeprefix('# ').strip(),author='RNA-JEV research project')
 W=A4[0]-104
 def markup(s):
     s=escape(s)
