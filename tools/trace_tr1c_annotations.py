@@ -211,15 +211,71 @@ def catalog(molecules, archive, out):
     print(json.dumps({'official_records': files, 'results': counts['all']}))
 
 
+def missing_pairs(molecules, archive, out):
+    """Classify individually addable source pairs while fixing all existing training pairs."""
+    with gzip.open(out / 'catalog_rows.jsonl.gz', 'rt') as stream:
+        unique = {r['row']: (r['source'], r['references'][0]['id']) for r in map(json.loads, stream)
+                  if r['distinct_eligible_structures'] == 1}
+    counts = defaultdict(lambda: defaultdict(Counter))
+    chemicals = {'AU', 'UA', 'GC', 'CG', 'GU', 'UG'}
+    with zipfile.ZipFile(archive) as z, gzip.open(out / 'missing_legal_pairs.jsonl.gz', 'wt') as stream:
+        for sequence, row in molecules.items():
+            if row['index'] not in unique:
+                continue
+            source, name = unique[row['index']]
+            seq, raw = bpseq(z.read('bpseqFiles/' + name + '.bpseq'))
+            if seq != sequence:
+                raise ValueError('official sequence mismatch for ' + name)
+            retained = row['pairs']
+            occupied = {i for edge in retained for i in edge}
+            reasons = Counter()
+            addable = []
+            for i, j in sorted(raw - retained):
+                if seq[i] + seq[j] not in chemicals:
+                    reasons['unsupported_chemistry'] += 1
+                elif j - i <= 3:
+                    reasons['insufficient_loop_length'] += 1
+                elif i in occupied or j in occupied:
+                    reasons['occupied_endpoint'] += 1
+                elif any(a < i < b < j or i < a < j < b for a, b in retained):
+                    reasons['crosses_current_pair'] += 1
+                else:
+                    addable.append((i, j))
+            reasons['individually_addable'] = len(addable)
+            if sum(reasons.values()) != len(raw - retained):
+                raise ValueError('missing source pairs did not partition')
+            for cohort in ('all', row['cohort']):
+                tally = counts[cohort][source]
+                tally['molecules'] += 1
+                tally['raw_pairs'] += len(raw)
+                tally['project_pairs'] += len(retained)
+                tally['shared_pairs'] += len(raw & retained)
+                tally['molecules_with_addable_pairs'] += bool(addable)
+                tally.update(reasons)
+            stream.write(json.dumps({'row': row['index'], 'source_id': name, 'group': row['cohort'],
+                                     'reasons': reasons, 'addable': addable}, separators=(',', ':')) + '\n')
+    result = {'scope': 'one distinct official structure conditional on the registered identity rule',
+              'rule': 'classify raw-only pairs in chemistry, span, occupied endpoint, crossing order; all model target pairs held fixed',
+              'counts': counts}
+    (out / 'missing_legal_summary.json').write_text(json.dumps(result, indent=2) + '\n')
+    for cohort, sources in counts.items():
+        total = Counter()
+        for tally in sources.values():
+            total.update(tally)
+        print(cohort, dict(total), flush=True)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--phase', choices=('lineage', 'coverage', 'catalog'), required=True)
+    parser.add_argument('--phase', choices=('lineage', 'coverage', 'catalog', 'missing'), required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.phase == 'lineage':
         lineage(corpus(), args.out)
     elif args.phase == 'coverage':
         coverage(args.out)
-    else:
+    elif args.phase == 'catalog':
         catalog(corpus(), args.out / 'bpseqFiles.zip', args.out)
+    else:
+        missing_pairs(corpus(), args.out / 'bpseqFiles.zip', args.out)
