@@ -184,15 +184,18 @@ const ri='https://www.nature.com/articles/s41467-025-60872-5';
  tab(s,[['筛选口径','唯一序列数','按共享条目及同源合并后的组数'],['成功提取标签的实验链','731','—'],['已审计来源未检出命中，且模型可输入','183',String(temporal.unfiltered.groups)],['至少一条链的残基坐标覆盖达 90%',String(temporal.minimum_90pct.sequences),String(temporal.minimum_90pct.groups)],['至少一条链的残基坐标完全覆盖',String(temporal.complete.sequences),String(temporal.complete.groups)]],64,164,[554,214,386],61,16,4);
  tx(s,'Coordinate definition','覆盖按首个模型逐残基计算，要求正占有率的糖 C1′ 原子及至少三个碱基环原子。',67,488,1137,84,18,slate);
  foot(s,'已锁定完全覆盖的 46 条、33 组作主评测，覆盖达 90% 的 86 条、67 组作敏感性分析。两组尚未评分。');
- notes(s,['2,930 条有标签链折合 731 条序列。去除三份已知预训练来源的已检出精确或双向 80% 同源命中后剩 210 条，追加下游后剩 204 条，限制字母和长度后剩 183 条。','同一阈值合并候选间同源及共同 PDB 条目。未知来源的预训练和更远同源仍可能存在。','五种对照有 86 条纯序列预测。structRFM 原生支持其中 84 条。所有 PDB 分数仍封存。'],[base+'temporal_eligibility.json',base+'temporal_coordinates_and_groups.json',base+'temporal_baselines/coverage.json']);
+ notes(s,['2,930 条有标签链折合 731 条序列。去除三份已知预训练来源的已检出精确或双向 80% 同源命中后剩 210 条，追加下游后剩 204 条，限制字母和长度后剩 183 条。','同一阈值合并候选间同源及共同 PDB 条目。未知来源的预训练和更远同源仍可能存在。','五种对照有 86 条纯序列预测。structRFM 原生支持其中 84 条。后期 PDB 的预测准确率仍封存。'],[base+'temporal_eligibility.json',base+'temporal_coordinates_and_groups.json',base+'temporal_baselines/coverage.json']);
 }
 {
  const s=page('从同一标签下的漏配，走向独立结构验证');
  line(s,'已定位的失效','两套标签共有的 84,640 个参考配对里，历史 xens2 只找回 59.0%。解码可行性解释不了大部分漏配。',150);
  line(s,'跨来源的位置效应','冻结读出的真实位置增益先后见于两批家族和较早的 PDB 实验链。实验窗口中相对置乱的组平均 F1 提高 0.080。',279);
  line(s,'绝对预测性能','同批实验结构上，冻结读出为 0.378，CONTRAfold 为 0.633。更换深度头的监督来源也没有通过两项对照。',411);
- foot(s,'后期 PDB 主测试保留 46 条链、33 个结构组。早期窗口中近半链的参考为空，后期主面板只有 1 条空参考。');
- notes(s,['已有 5,381/5,388 条 bpRNA-new 序列在已审计预训练来源中有精确匹配，其余 7 条有同源命中。','正式论文仍需要端到端同骨干公平对照、足够独立的评测单位及现代强基线。'],[base+'ensemble_family_effect.json',base+'family_embedding.json.gz','https://arxiv.org/abs/2603.22330','https://zenodo.org/records/21752928']);
+ const dispersion=(await read('earlier_pdb/readout_design_precision.json')).dispersion_sources;
+ const pass=(source,effect)=>100*source.scenarios.find(item=>item.common_true_effect===effect).fraction;
+ const broad=dispersion.all_earlier, matched=dispersion.historical_extractor;
+ foot(s,`后期 33 组仍封存。假定两项增益均为 0.08，沿用两套早期样本的组间波动，模拟达标率分别为 ${pass(broad,0.08).toFixed(0)}% 和 ${pass(matched,0.08).toFixed(0)}%。`);
+ notes(s,['早期窗口中 87/181 条链的参考为空，后期主面板为 1/46。',`每种情景均模拟 5,000 次，每次抽 33 个组。沿用全部较早 86 组与符合历史提取条件的 35 组，两种情景中，若真实差为 0.02，同时通过两项对照的比例分别为 ${pass(broad,0.02).toFixed(2)}% 和 ${pass(matched,0.02).toFixed(2)}%。`,'模拟只使用较早结构的逐组 F1 差和后期的组数。是否以冻结模型的位置效应使用这次后期验证，仍需决定。'],[base+'earlier_pdb/readout_design_precision.json',base+'earlier_pdb/independent_scores.json',base+'temporal_coordinates_and_groups.json']);
 }
 const candidate=path.join(dir,'candidate.pptx');
 await (await PresentationFile.exportPptx(p)).save(candidate);
