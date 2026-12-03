@@ -1,0 +1,146 @@
+import fs from 'node:fs/promises';
+import zlib from 'node:zlib';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const root=path.resolve(process.env.RNA_JEV_WORKSPACE ?? process.cwd());
+const dir=path.join(root,'.gap_work','meeting_20261203');
+await fs.mkdir(dir,{recursive:true});
+const evidence=path.join(root,'交接文档/records/2026-12-03_bprna_review');
+const skill=process.env.PRESENTATIONS_SKILL;
+const {importRuntimeModule}=await import(pathToFileURL(path.join(skill,'container_tools/runtime_helpers.mjs')));
+const {Presentation,PresentationFile}=await importRuntimeModule('@oai/artifact-tool');
+const util=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')));
+const slots=await import(pathToFileURL(path.join(skill,'container_tools/native_layout_slots.mjs')));
+const read=async f=>{let b=await fs.readFile(path.join(evidence,f));return JSON.parse((f.endsWith('.gz')?zlib.gunzipSync(b):b).toString());};
+const rich=await read('family_embedding.json.gz');
+const temporal=(await read('temporal_coordinates_and_groups.json')).coverage;
+const pilot=await read('family_probe.json.gz');
+const hold=await read('family_confirmation.json.gz');
+let ens=null, family=null;
+try {ens=(await read('ensemble_sweep.json')).official_panel_heldout;family=(await read('ensemble_family_effect.json')).equal_family;} catch(e){if(!process.argv.includes('--draft')) throw e;}
+const p=Presentation.create({slideSize:{width:1280,height:720}});
+const F='Microsoft YaHei';
+p.theme.defaultFont=F;
+const white='#FFFFFF',ink='#163044',dark='#133B4A',teal='#14677A',slate='#456173',pale='#EAF3F3',light='#F4F7F8',rust='#984821';
+const master=p.masters.add('Research'); const content=p.layouts.add('Research content');content.setParentLayoutId(master.id);
+const cover=p.layouts.add('Research cover');cover.setParentLayoutId(master.id);
+const zero={fill:'none',width:0};
+const style=(size, color=ink, bold=false, align='left')=>({typeface:F,fontSize:size+'pt',color,bold,alignment:align,verticalAlignment:'middle',lineSpacing:1.5,insets:{left:0,right:0,top:0,bottom:0},wrap:'square'});
+const pos=(left,top,width,height)=>({left,top,width,height});
+const slot=(layout,type,index,name,position,sty)=>slots.defineLayoutSlot(layout,{name,type,index,position,style:sty});
+const CTitle=slot(cover,'title',1,'Title',pos(78,176,1124,108),style(40,white,true));
+const CSub=slot(cover,'subtitle',2,'Subtitle',pos(80,313,1110,98),style(22,'#D6E9E9'));
+const STitle=slot(content,'title',1,'Title',pos(62,41,1164,76),style(30,dark,true));
+function tx(s,name,text,x,y,w,h,n=20,color=ink,bold=false,alignment='left'){
+ const o=s.shapes.add({name,geometry:'textbox',position:pos(x,y,w,h),fill:'none',line:zero});o.text=text;o.text.style=style(n,color,bold,alignment);return o;
+}
+function rect(s,name,x,y,w,h,fill){return s.shapes.add({name,geometry:'rect',position:pos(x,y,w,h),fill,line:zero});}
+function page(title){
+ const s=p.slides.add({layout:'Research content'});s.background.fill=white;slots.fillLayoutSlot(s,STitle,title);rect(s,'Header rule',62,125,1156,2,'#D4E2E4');return s;
+}
+function notes(s,cues,sources){s.speakerNotes.text=util.makeSpeakerNotesParagraphs({cues,sources});}
+function tab(s,vals,x,y,widths,rowH=49,fs=17,accentRow=-1){
+ const w=widths.reduce((a,b)=>a+b,0);
+ const t=s.tables.add({rows:vals.length,columns:vals[0].length,left:x,top:y,width:w,height:rowH*vals.length,columnWidths:widths,values:vals});
+ t.styleOptions={headerRow:false,bandedRows:false,firstColumn:false};
+ t.borders.assign({style:'solid',fill:'#D0DDDF',width:.65});
+ for(let i=0;i<vals.length;i++){
+  t.rows[i].height=rowH;
+  for(let j=0;j<vals[0].length;j++){
+   const cell=t.getCell(i,j);cell.fill=i===0?dark:i===accentRow?pale:i%2===0?light:white;
+   cell.text.style={...style(fs,i===0?white:ink,i===0||i===accentRow,j>0?'center':'left'),verticalAlignment:'middle'};
+  }
+ }
+ return t;
+}
+function line(s,title,body,at){
+ tx(s,'Finding '+title,title,65,at,288,62,20,teal,true);
+ tx(s,'Explanation '+title,body,357,at,848,75,20);
+}
+function foot(s,t){tx(s,'Interpretation',t,66,590,1148,92,17,slate);}
+const f=n=>typeof n==='number'?n.toFixed(3):'待核对';
+const delta=n=>typeof n==='number'?(n>=0?'+':'')+n.toFixed(3):'待核对';
+const interval=v=>v?'['+v.ci95[0].toFixed(3)+', '+v.ci95[1].toFixed(3)+']':'待核对';
+const pair=(v)=>delta(v.delta_macro)+'   '+interval(v);
+const base='交接文档/records/2026-12-03_bprna_review/';
+const lab='https://www.nature.com/articles/s41467-025-60048-1';
+const ri='https://www.nature.com/articles/s41467-025-60872-5';
+{
+ const s=p.slides.add({layout:'Research cover'});s.background.fill=dark;
+ rect(s,'Cover accent',80,142,94,5,'#80C4C4');slots.fillLayoutSlot(s,CTitle,'RNA 二级结构中的局部能量信号');
+ slots.fillLayoutSlot(s,CSub,'RiNALMo-giga、xens2 与 BPfold 基序能量的家族隔离对照');
+ tx(s,'Meeting date','RNA-JEV 课题组会     2026 年 12 月 4 日',80,548,1120,58,17,'#BED5D9');
+ notes(s,['本报告讨论从序列预测分子内部的碱基配对。xens2 是既有集成，局部能量使用 BPfold 已公开的表。'],[lab,ri]);
+}
+{
+ const s=page('为何换一类 RNA 后，配对更难预测');
+ line(s,'预测对象','从一条 RNA 序列预测成对的核苷酸。新家族的茎和环可能与训练样本不同。',159);
+ line(s,'现有模型','xens2 汇合两套微调 RiNALMo 的配对分数和一套冻结表征预测头，再求解嵌套结构。',280);
+ line(s,'待检验原因','在配对类型和跨度相同的位置，内外邻近碱基的能量能否帮助识别真实配对？',403);
+ foot(s,'配对 F1 同时惩罚漏配与错配。跨分子汇总计数得到 micro-F1；各分子先算 F1 再取均值得到 macro-F1。');
+ notes(s,['现行解码约束包括单伙伴、非交叉、允许六种有向规范或摇摆配对，以及 j−i>3。'],[ri,lab,base+'ensemble_sweep.json']);
+}
+{
+ const s=page('家族、序列和参考标签决定评测能回答什么');
+ tab(s,[['数据','规模与划分','本次用途'],['TR1c','42,564 条数据库结构','用于训练与家族内外的对照'],['家族隔离子集','384 训练家族；192 与 154 开发家族','每家族一条；三组间无共同 80% 序列簇'],['VL0','196 条开发序列','在五个已有配置中选择集成'],['bpRNA-new 官方交集','5,388 / 5,401 条','固定历史面板，描述模型差距']],64,164,[235,417,502],60,16);
+ foot(s,'旧 500 条验证序列中有 376 条与训练集同簇。可唯一映射家族的 291 条中，290 条的家族已进入训练。');
+ notes(s,['TR1c 底层来源为 ref_plk 32,861 条与 bpseq 9,703 条。项目标准化序列在 TR1c、VL0 与官方交集之间两两没有精确重复。家族子集要求唯一家族标注。','bpRNA-new 额外 13 条含当前接口不支持的字母，评分面板不含这些记录。'],[base+'validation_unit_overlap.json',base+'family_probe.json.gz',base+'family_confirmation.json.gz']);
+}
+{
+ const s=page('同一批序列上，参考标签和集成规模都会改变分数');
+ tab(s,[['方法与身份','VL0 micro-F1','官方交集 micro-F1'],['历史 xens2（三个成员）','0.8792','0.4890'],['本次同卡三成员重放','0.8792',ens?ens.baseline.micro_f1.toFixed(4):'待核对'],['开发集选出的七成员集成','0.8861',ens?ens.selected.micro_f1.toFixed(4):'待核对'],['CONTRAfold（单方法）','—','0.6297'],['BPfold（作者发布预测）','—','0.6340'],['BPfold（项目六模型重放）','—','0.7745']],64,145,[579,273,302],51,16,3);
+ const d=ens?('七成员比同卡三成员的 micro-F1 '+delta(ens.micro_f1_delta)+'。本次三成员与历史存档有 '+ens.historical_baseline_different_ids.length+' 条预测结构不同。'):'七成员已完成首次推理；正在核对同卡与历史存档的逐序列差异。';
+ tx(s,'Family-weighted result',family?('按 '+family.n_families+' 个可映射家族等权，平均 F1 差 '+delta(family.macro_delta)+'，95% 区间 '+interval(family)+'。'):'家族等权口径正在核对。',66,508,1140,65,17,teal);
+ foot(s,d+' 官方交集已多次查看。');
+ notes(s,['VL0 的五个配置按 micro-F1 选优，其开发集区间受选择影响。官方比较同时保留当前运行环境和历史基线身份。','BPfold 的作者发布预测与项目六 checkpoint 重放属于不同系统。横线表示本表未比较该方法的 VL0。'],[base+'ensemble_sweep.json',base+'ensemble_family_effect.json',base+'label_agreement_and_reachability.json',lab]);
+}
+{
+ const s=page('共同参考配对上，xens2 仍漏掉四成');
+ tab(s,[['参考配对集合','配对数','历史 xens2 命中','BPfold 六模型命中'],['两份参考都收录','84,640','49,969（59.0%）','82,928（98.0%）'],['仅官方参考收录','43,020','5,251（12.2%）','26,602（61.8%）'],['仅项目旧参考收录','50,544','14,573（28.8%）','24,070（47.6%）']],64,160,[330,185,320,319],61,16,1);
+ tx(s,'Ceiling numerator','127,582 / 127,660',66,433,490,66,33,teal,true);
+ tx(s,'Ceiling meaning','官方参考中，现有解码约束理论上能同时保留的配对。实际评分与排序仍是需要解释的环节。',570,424,642,102,19);
+ foot(s,'旧参考来自作者发布预测的投影，共同配对集合偏向 BPfold。上述分解定位差距；能量机制需要单独的对照。');
+ notes(s,['只有 106/5,388 条完整参考结构相同。现行输出约束用精确动态规划核对，68 条序列共 78 对无法同时表示。','共同配对贡献两个系统 54,310 净命中差中的 32,959 对。'],[base+'label_agreement_and_reachability.json',base+'figure_label_agreement.pdf']);
+}
+{
+ const s=page('把同一份能量放回原位置，再与置乱位置比较');
+ line(s,'保持一致','三臂共用序列、参考结构、六种有向配对类型、六档跨度及精确解码。',150);
+ line(s,'改变能量位置','分别不给能量、给出真实内外能量，或在同一分子、同一类型和跨度档内联合打乱两项能量。',248);
+ line(s,'加入预训练表征','第二组对照固定 RiNALMo-giga，用训练残基拟合 16 个主成分。每对位置提供逐维乘积和绝对差。',362);
+ foot(s,'训练损失为正例平均交叉熵和负例平均交叉熵各占一半，再加 0.0005‖w‖²。CUDA 优化至最大绝对梯度小于 0.0000001。');
+ notes(s,['几何基础为 36 个类型×跨度的截距。表征臂增加 32 项对称特征，真实或置乱能量再加两项。','收敛后的候选分数经过同一 Nussinov 动态规划。每条 RNA 用不同且固定的分层置乱；比较以家族配对重采样 10,000 次。'],[base+'family_probe.json.gz',base+'family_embedding.json.gz',lab,ri]);
+}
+{
+ const s=page('固定 RiNALMo 表征后，能量位置仍有增益');
+ tab(s,[['真实能量相对的对照','首批 192 家族','剩余 154 家族'],['几何，不加能量',pair(pilot.paired.geometry),pair(hold.paired.geometry)],['几何，能量置乱',pair(pilot.paired.shuffled),pair(hold.paired.shuffled)],['固定表征，不加能量',pair(rich.dev.paired.embedding),pair(rich.confirm.paired.embedding)],['固定表征，能量置乱',pair(rich.dev.paired.shuffled),pair(rich.confirm.paired.shuffled)]],64,164,[416,366,372],62,17,4);
+ tx(s,'Unit','每格为等家族权重的配对 F1 差及 95% 区间。每个家族一条代表，效果阈值预先设为 +0.02。',65,492,1142,88,18,slate);
+ foot(s,'固定表征与真实能量的绝对平均 F1 分别为 '+f(rich.dev.aligned.macro_f1)+' 和 '+f(rich.confirm.aligned.macro_f1)+'。两组共享 TR1c 来源。');
+ notes(s,['首批 192 家族用于已登记的首轮；在结果出来后才登记对剩余 154 家族的锁定系数确认。固定表征比较沿用两组家族。','表中为两两配对区间，判据要求真实能量同时超过两项对照。'],[base+'family_probe.json.gz',base+'family_confirmation.json.gz',base+'family_embedding.json.gz',base+'figure_family_effects.pdf']);
+}
+{
+ const s=page('时间外 PDB 样本经坐标核对后有多大');
+ tab(s,[['筛选口径','唯一序列数','按共享条目及同源合并后的组数'],['成功提取标签的实验链','731','—'],['已审计来源未检出命中，且模型可输入','183',String(temporal.unfiltered.groups)],['至少一条链的残基坐标覆盖达 90%',String(temporal.minimum_90pct.sequences),String(temporal.minimum_90pct.groups)],['至少一条链的残基坐标完全覆盖',String(temporal.complete.sequences),String(temporal.complete.groups)]],64,164,[554,214,386],61,16,4);
+ tx(s,'Coordinate definition','覆盖按首个模型逐残基计算，要求正占有率的糖 C1′ 原子及至少三个碱基环原子。',67,488,1137,84,18,slate);
+ foot(s,'已锁定完全覆盖的 46 条、33 组作主评测，覆盖达 90% 的 86 条、67 组作敏感性分析。两组尚未评分。');
+ notes(s,['2,930 条有标签链折合 731 条序列。去除三份已知预训练来源的已检出精确或双向 80% 同源命中后剩 210 条，追加下游后剩 204 条，限制字母和长度后剩 183 条。','同一阈值合并候选间同源及共同 PDB 条目。未知来源的预训练和更远同源仍可能存在。'],[base+'temporal_eligibility.json',base+'temporal_coordinates_and_groups.json']);
+}
+{
+ const s=page('从同一标签下的漏配，走向独立结构验证');
+ line(s,'已定位的失效','两套标签共有的 84,640 个参考配对里，历史 xens2 只找回 59.0%。解码可行性解释不了大部分漏配。',150);
+ line(s,'可复核的信号','在两个家族组上，能量保留真实位置时都提高了配对 F1。这一现象在固定表征线性读出中仍可见。',279);
+ line(s,'决定论文主张的证据','同起点、同预算训练全维度二维预测头。内部比较通过后，在锁定的 PDB 实验结构面板一次评分。',411);
+ foot(s,'组会讨论：主评测有 33 个时间外实验结构组。若效果较小，完全覆盖组与放宽至 90% 覆盖后的 67 组能否给出一致方向？');
+ notes(s,['已有 5,381/5,388 条 bpRNA-new 序列在已审计预训练来源中有精确匹配，其余 7 条有同源命中。','正式论文仍需要端到端同骨干公平对照、足够独立的评测单位及现代强基线。'],[base+'ensemble_family_effect.json',base+'family_embedding.json.gz','https://arxiv.org/abs/2603.22330','https://zenodo.org/records/21752928']);
+}
+const candidate=path.join(dir,'candidate.pptx');
+await (await PresentationFile.exportPptx(p)).save(candidate);
+if(!process.argv.includes('--draft')){
+ const owners=[3,4,5,7,8];
+ await util.finalizePresentation({workspaceDir:root,candidatePath:candidate,
+  finalPath:path.join(root,'ppt','RNA-JEV_组会_家族隔离与结构预测_20261204.pptx'),
+  pythonExecutable:process.env.CODEX_DEPS_PYTHON,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),
+  layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),
+  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--cover-role','cover','--validate-bullet-geometry',...owners.flatMap(k=>['--require-native-table-slide',String(k)])],
+  requiredNativeTableOwnerSlides:owners,fontPolicy:{basis:'user_request',families:[F]},verifyArtifactToolImport:true,receiptPath:path.join(dir,'final-validation.json')});
+}
