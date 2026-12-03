@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Continue the registered RNA family study from existing checkpoints and completed stages.
+set -euo pipefail
+cd /home/rna_jev_prior_integration
+export PYTHONPATH=/home/rna_jev_xens2_dualview_round56:/home/rna_jev_xens2_dualview_round56/src:/home/rna_jev_xens2_dualview_round56/tools
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=/root/miniconda3/envs/lucaone_cu128/bin/python
+BASE=/teams/HoulabData_1788502323/liucunyu/foldnar
+FIT="$BASE/family_supervised_heads_20261204"
+PANEL="$BASE/temporal_pdb_locked_20261204"
+INPUTS="$PANEL/sensitivity_inputs.jsonl"
+PRED="$PANEL/frozen_predictions"
+# A seed may already be running when this continuation is attached.
+if [[ -n "${1:-}" ]]; then
+  while kill -0 "$1" 2>/dev/null && [[ ! -s "$FIT/resnet_seed0/convergence.json" ]]; do sleep 60; done
+fi
+for seed in 0 1; do
+  dir="$FIT/resnet_seed$seed"
+  mkdir -p "$dir"
+  if [[ ! -s "$dir/convergence.json" ]]; then
+    "$PY" -u tools/train_family_resnet_energy.py --seed "$seed" >> "$dir/train.log" 2>&1
+  fi
+  if [[ ! -s "$dir/development_gate.json" ]]; then
+    "$PY" -u tools/evaluate_family_resnet_energy.py --seed "$seed" > "$dir/development.log" 2>&1
+  fi
+  passed=$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["passed"])' "$dir/development_gate.json")
+  if [[ "$passed" != True ]]; then
+    echo "Internal gate did not pass for seed $seed. External scores remain unopened."
+    exit 0
+  fi
+done
+mkdir -p "$PRED"
+for method in contrafold_mea eternafold_mea rnafold_mfe bpfold_six; do
+  if [[ ! -s "$PRED/$method.json.gz" ]]; then
+    "$PY" -u tools/predict_temporal_baselines.py --method "$method" --inputs "$INPUTS" --out "$PRED/$method.json.gz" >> "$PRED/$method.log" 2>&1
+  fi
+done
+"$PY" -u tools/predict_temporal_neural.py --inputs "$INPUTS" --out "$PRED" --mode embeddings
+"$PY" -u tools/predict_temporal_neural.py --inputs "$INPUTS" --out "$PRED" --mode ensembles
+for seed in 0 1; do
+  "$PY" -u tools/predict_temporal_neural.py --inputs "$INPUTS" --out "$PRED" --mode heads --seed "$seed"
+done
+"$PY" -u tools/score_temporal_frozen.py --panel "$PANEL"

@@ -60,10 +60,8 @@ def read_split():
     return train, dev
 
 
-def features(row, table, check_native=False):
-    seq = row["seq"]
+def position_features(seq, source_index, table, check_native=False):
     i, j = np.nonzero(np.triu(valid_pair_mask(seq), k=1))
-    obs = np.fromiter(((int(a), int(b)) in row["truth"] for a,b in zip(i,j)), dtype=np.bool_, count=len(i))
     oriented = np.fromiter((TYPES.index(seq[a] + seq[b]) for a,b in zip(i,j)), dtype=np.int64, count=len(i))
     group = 6 * oriented + np.searchsorted(EDGES, j-i, side="right")
     aligned = np.empty((len(i), 2), dtype=np.float32)
@@ -74,11 +72,19 @@ def features(row, table, check_native=False):
         reference = table.maps(seq).numpy()[:, i, j].T
         np.testing.assert_array_equal(aligned, reference)
     shuffled = aligned.copy()
-    rng = np.random.default_rng(SEED + row["source_row_index"])
+    rng = np.random.default_rng(SEED + source_index)
     for g in np.unique(group):
         loc = np.flatnonzero(group == g)
         shuffled[loc] = aligned[rng.permutation(loc)]
-    return {"i": i, "j": j, "group": group, "aligned": aligned, "shuffled": shuffled, "observed": obs}
+    return {"i": i, "j": j, "group": group, "aligned": aligned, "shuffled": shuffled}
+
+
+def features(row, table, check_native=False):
+    item = position_features(row["seq"], row["source_row_index"], table, check_native)
+    i, j = item["i"], item["j"]
+    item["observed"] = np.fromiter(((int(a), int(b)) in row["truth"] for a, b in zip(i, j)),
+                                   dtype=np.bool_, count=len(i))
+    return item
 
 
 def cuda(array, dtype=torch.float64):

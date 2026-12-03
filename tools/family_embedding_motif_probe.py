@@ -43,13 +43,13 @@ def load_rows(splits):
     return cohorts
 
 
-def read_embeddings(rows):
+def read_embeddings(rows, shard=SHARD):
     # Read only the registered molecules from the packed 13 GB residue array.
     wanted = {r["seq"] for r in rows}
-    with np.load(SHARD, allow_pickle=True) as data:
+    with np.load(shard, allow_pickle=True) as data:
         seqs, offsets = data["seqs"], data["offsets"]
     values = {}
-    with zipfile.ZipFile(SHARD) as z, z.open("h.npy") as raw:
+    with zipfile.ZipFile(shard) as z, z.open("h.npy") as raw:
         version = np.lib.format.read_magic(raw)
         reader = {(1, 0): np.lib.format.read_array_header_1_0,
                   (2, 0): np.lib.format.read_array_header_2_0}[version]
