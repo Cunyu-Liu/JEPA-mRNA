@@ -116,7 +116,7 @@ const ri='https://www.nature.com/articles/s41467-025-60872-5';
  tab(s,[['真实能量相对的对照','首批 192 家族','剩余 154 家族'],['几何，不加能量',pair(pilot.paired.geometry),pair(hold.paired.geometry)],['几何，能量置乱',pair(pilot.paired.shuffled),pair(hold.paired.shuffled)],['固定表征，不加能量',pair(rich.dev.paired.embedding),pair(rich.confirm.paired.embedding)],['固定表征，能量置乱',pair(rich.dev.paired.shuffled),pair(rich.confirm.paired.shuffled)]],64,164,[416,366,372],62,17,4);
  tx(s,'Unit','每格为等家族权重的配对 F1 差及 95% 区间。每个家族一条代表，效果阈值预先设为 +0.02。',65,492,1142,88,18,slate);
  foot(s,'固定表征与真实能量的绝对平均 F1 分别为 '+f(rich.dev.aligned.macro_f1)+' 和 '+f(rich.confirm.aligned.macro_f1)+'。两组共享 TR1c 来源。');
- notes(s,['首批 192 家族用于已登记的首轮；在结果出来后才登记对剩余 154 家族的锁定系数确认。固定表征比较沿用两组家族。','表中为两两配对区间，判据要求真实能量同时超过两项对照。'],[base+'family_probe.json.gz',base+'family_confirmation.json.gz',base+'family_embedding.json.gz',base+'figure_family_effects.pdf']);
+ notes(s,['首批 192 家族用于已登记的首轮；在结果出来后才登记对剩余 154 家族的锁定系数确认。固定表征比较沿用两组家族。','表中为两两配对区间，判据要求真实能量同时超过两项对照。','同一固定表征下，两批分别新增 524 和 376 个正确配对，误报减少 489 和 369 个，总预测数只增加 35 和 7。茎内部相对其他配对的额外召回增益只有第二批的区间排除零。'],[base+'family_probe.json.gz',base+'family_confirmation.json.gz',base+'family_embedding.json.gz',base+'figure_family_effects.pdf',base+'stem_context.json.gz']);
 }
 {
  const s=page('时间外 PDB 样本经坐标核对后有多大');

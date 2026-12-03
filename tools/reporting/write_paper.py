@@ -20,6 +20,14 @@ eligible=load("temporal_eligibility.json")
 coord=load("temporal_coordinates_and_groups.json")
 parity=load("ensemble_path_parity.json")
 structrfm=load("structrfm_fixed_comparators.json")
+stem=load("stem_context.json.gz")["panels"]
+def stem_changes(panel):
+    t=panel['totals']
+    gain=sum(t['aligned_'+k]-t['shuffled_'+k] for k in ('interior_hits','other_hits'))
+    fewer_fp=t['shuffled_fp']-t['aligned_fp']
+    return gain, fewer_fp, gain-fewer_fp
+stem_dev=stem_changes(stem['dev']); stem_confirm=stem_changes(stem['confirm'])
+
 def ci(d):return f"[{d['ci95'][0]:.4f}, {d['ci95'][1]:.4f}]"
 def fx(d):return f"{d['delta_macro']:+.4f} {ci(d)}"
 def row(label,a,b):return f"| {label} | {a['macro_f1']:.4f} | {a['micro_f1']:.4f} | {b['macro_f1']:.4f} | {b['micro_f1']:.4f} |"
@@ -104,6 +112,8 @@ Each of the positive and negative classes contributes half the loss, which preve
 ## Discussion
 
 Chemistry, distance and a frozen low-dimensional contextual representation did not absorb all the predictive information associated with BPfold's motif values. A within-stratum placement control narrowed the explanation beyond base chemistry and gross distance. Sequence motifs, annotation preferences and alternative contextual representations may explain part of the remaining association. The experiment does not establish the thermodynamic cause of individual pairs. Its highest internal mean F1 remained below 0.37, which motivates a comparison within a competitive supervised pair predictor.
+
+In an explanatory analysis of the frozen RiNALMo readouts, aligned energy recovered {stem_dev[0]} and {stem_confirm[0]} additional true pairs and removed {stem_dev[1]} and {stem_confirm[1]} false positives across the two panels. Total predictions increased by only {stem_dev[2]} and {stem_confirm[2]} pairs. We defined a stem-interior pair by the presence of both immediate nested neighbors. Among families with both interior and remaining pairs ({stem['dev']['families_with_both_classes']} and {stem['confirm']['families_with_both_classes']} families), the excess recall gain in stem interiors was {stem['dev']['aligned_minus_shuffled']['difference_in_deltas']['mean']:+.4f} {ci(stem['dev']['aligned_minus_shuffled']['difference_in_deltas'])} and {stem['confirm']['aligned_minus_shuffled']['difference_in_deltas']['mean']:+.4f} {ci(stem['confirm']['aligned_minus_shuffled']['difference_in_deltas'])}. Only the second interval excluded zero. [Frozen pair counts by family](../records/2026-12-03_bprna_review/stem_context.json.gz)
 
 Earlier warm-start motif integration failed to separate from the no-motif control on VL0, and the previous structured-margin study missed 11 of 16 registered gates after convergence. These results constrain extrapolation of the present gains. A competitive-model claim requires the same high-capacity head, tuning budget, stopping rule and held-out references in the aligned, unaugmented and position-control arms. A cross-source claim additionally requires fixed inclusion criteria, adequate coordinate coverage, exposure accounting and an untouched scoring protocol. A broader structural-split benchmark addresses a different question from a later-released experimental structure collection. [structRFM](https://www.nature.com/articles/s41586-026-11210-2) · [Langeberg and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC13674262/)
 
