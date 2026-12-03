@@ -164,8 +164,10 @@ const ri='https://www.nature.com/articles/s41467-025-60872-5';
  tab(s,[['较早开发集中的方法','结构组平均 F1','池化配对 F1'],row('冻结读出，无能量',ev.methods.embedding),row('冻结读出，置乱能量',ev.methods.shuffled),row('冻结读出，真实位置能量',ev.methods.aligned),row('所有序列统一报空',ev.always_empty_descriptive),row('CONTRAfold 原生 MEA',ev.methods.contrafold_mea)],64,145,[588,285,281],50,15,3);
  tx(s,'Experimental replication','真实位置比无能量高 0.0808，比置乱高 0.0798。相对置乱多命中 332 对、少误报 235 对。',66,461,1140,85,17,teal);
  tx(s,'Known pretraining overlap',`事后排除有已知预训练同源命中的整组，剩 ${xp.undetected_whole_group_molecules} 条、${xp.undetected_groups} 组。相对置乱的差为 ${delta(xp.aligned_minus_control.shuffled.delta_macro)}。`,66,539,1140,49,15,slate);
- foot(s,'181 条链中有 87 条没有目标配对。真实位置读出正确报空 10 条，置乱读出 11 条。组平均 F1 同时反映配对恢复与整条链正确报空。');
- notes(s,['两个 95% 整组配对区间分别为 [0.0456, 0.1200] 和 [0.0450, 0.1190]。训练投影及全部系数沿用原家族研究。','94 条非空链中，真实位置与置乱的组平均 F1 为 0.6558 和 0.5022。该分层只作解释。147 个链代表所在的条目中另含蛋白，140 个另有 RNA 实例，多链组成无法证明直接接触。'],[base+'earlier_pdb/independent_scores.json',base+'earlier_pdb/entry_context.json',base+'earlier_pdb/fixed_readout_replication.json']);
+ const contact=await read('earlier_pdb/interchain_errors.json');
+ const empty=contact.strata.empty, overlap=contact.false_calls_on_empty.aligned;
+ foot(s,`${empty.chains} 条空参考链中，${empty.any_cross_chain} 条实测与外链配对。误报中有 ${(100*overlap.matched_observed_fraction).toFixed(1)}% 触及跨链配对残基，匹配背景为 ${(100*overlap.matched_expected_fraction).toFixed(1)}%。`);
+ notes(s,['两个 95% 整组配对区间分别为 [0.0456, 0.1200] 和 [0.0450, 0.1190]。训练投影及全部系数沿用原家族研究。','94 条非空链中，真实位置与置乱的组平均 F1 为 0.6558 和 0.5022。87 条空参考链中，真实位置正确报空 10 条，置乱 11 条。','65 条空参考链的配对伙伴为 RNA，11 条为 DNA。这些接触位于 43 个 PDB 条目。真实位置读出 490 个误报中有 320 个触及外链已配对残基，组等权的观察减背景差为 −3.2 个百分点。'],[base+'earlier_pdb/independent_scores.json',base+'earlier_pdb/interchain_errors.json',base+'earlier_pdb/fixed_readout_replication.json']);
 }
 {
  const s=page('六种公开方法在同一批实验链上的表现');

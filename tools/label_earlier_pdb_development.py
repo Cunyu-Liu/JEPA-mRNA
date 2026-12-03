@@ -77,7 +77,7 @@ def alignment_groups(directory, rows, entity_membership):
     return grouped(set(rows),sorted(edges)),homologs
 
 
-def coordinate_pairs(chosen, seq, block, dssr, source):
+def coordinate_residues(chosen, seq, block, dssr, source):
     chain=chosen['auth_chain']
     columns=['asym_id','seq_id','mon_id','auth_seq_num','pdb_strand_id','pdb_ins_code']
     parents=dict(source['modified_parent_map'])
@@ -102,6 +102,12 @@ def coordinate_pairs(chosen, seq, block, dssr, source):
     mapped={v['seq_id'] for v in lookup.values()}
     if mapped!=set(mapping) or len(lookup)!=len(mapping):
         raise ValueError(f'DSSR identifies {len(mapped)} of {len(seq)} polymer residues uniquely')
+    return mapping,lookup
+
+
+def coordinate_pairs(chosen, seq, block, dssr, source):
+    chain=chosen['auth_chain']
+    mapping,lookup=coordinate_residues(chosen,seq,block,dssr,source)
     canonical=[]
     outside=0
     polymer_auth={(row['auth_seq'],row['insertion']) for row in mapping.values() if row['auth_seq'] is not None}
