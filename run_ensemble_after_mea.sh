@@ -1,25 +1,29 @@
-#!/bin/bash
-set -u
+#!/usr/bin/env bash
+# Resume a complete VL0 selection on the official panel.
+set -euo pipefail
+cd /home/rna_jev_prior_integration
 PY=/root/miniconda3/envs/lucaone_cu128/bin/python
 export PYTHONPATH=/home/rna_jev_xens2_dualview_round56/src:/home/rna_jev_xens2_dualview_round56/tools
-MEA=/teams/HoulabData_1788502323/liucunyu/foldnar/prior_weight_sweep_v1/mea_sweep.json
-OUT=/teams/HoulabData_1788502323/liucunyu/foldnar/official_label_training_v1/ensemble_sweep.json
-NEED_MB=11000
-free_mb(){ nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 0 2>/dev/null; }
-while true; do
-  if [ -f "$OUT" ]; then echo "[ens-watch] result exists, exit"; exit 0; fi
-  if [ -f "$MEA" ]; then
-    fb=$(free_mb); fb=${fb:-0}
-    if [ "$fb" -ge "$NEED_MB" ]; then
-      sleep 60; fb2=$(free_mb); fb2=${fb2:-0}
-      if [ "$fb2" -ge "$NEED_MB" ]; then
-        echo "[ens-watch] launching ensemble sweep free=${fb2}MB"
-        CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-          $PY tools/xens2_ensemble_sweep.py --out "$OUT" --phase both > /home/rna_jev_prior_integration/ensemble_sweep.log 2>&1
-        echo "[ens-watch] ensemble sweep rc=$?"
-        exit 0
-      fi
-    fi
-  fi
-  sleep 300
-done
+export CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+ROOT=/teams/HoulabData_1788502323/liucunyu/foldnar
+OUT="$ROOT/official_label_training_v1/ensemble_sweep.json"
+while [[ ! -s "$ROOT/prior_weight_sweep_v1/mea_sweep.json" ]]; do sleep 300; done
+phase=$("$PY" - "$OUT" <<'PY'
+import json
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+result = json.loads(path.read_text()) if path.is_file() else {}
+if result.get("schema_version") != 2 or result.get("subset_limit") != 0:
+    print("both")
+elif result.get("official_panel_heldout", {}).get("n_sequences") == 5388 and path.with_name(path.stem + ".official.pairs.json.gz").is_file():
+    print("done")
+elif result.get("vl0_selection"):
+    print("eval")
+else:
+    print("both")
+PY
+)
+if [[ "$phase" == done ]]; then echo "Complete official panel found at $OUT"; exit 0; fi
+"$PY" -u tools/xens2_ensemble_sweep.py --out "$OUT" --phase "$phase" 2>&1 |
+  tee -a "$ROOT/official_label_training_v1/ensemble_sweep.log"
