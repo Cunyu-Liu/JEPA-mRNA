@@ -15,6 +15,9 @@ TR0 = ARCHIVE / 'source_corpora/BPfold_data.tar.gz'
 CORPUS = ARCHIVE / 'audits/round48/structrfm_corpus.json'
 MMSEQS = '/home/rna_pretrain_audit_env/bin/mmseqs'
 CONTROL = 'source_positive_control'
+CLASSIC_DATA = Path('/home/rna_jev/third_party/EternaFold/datasets_in_fasta_form/train_datasets')
+CLASSIC_FILES = {'S-Processed-TRA': 'S-Processed-TRA.fasta',
+                 'EternaFold-train-and-holdout': 'All_EternaFold_training_data.fasta'}
 
 
 def jsonl(path):
@@ -60,6 +63,23 @@ def mxfold_records():
                 yield split, Path(relative).stem, bpseq_bases(handle, relative)
 
 
+def classic_records():
+    for source, filename in CLASSIC_FILES.items():
+        with (CLASSIC_DATA / filename).open() as handle:
+            fragments = []
+            index = 0
+            for line in handle:
+                if line.startswith('>'):
+                    if fragments:
+                        yield source, str(index), normalize(''.join(fragments))
+                        fragments = []
+                    index += 1
+                elif line.strip():
+                    fragments.append(line.strip())
+            if fragments:
+                yield source, str(index), normalize(''.join(fragments))
+
+
 def small_target(target, query_by_seq, records, expected):
     counts = defaultdict(int)
     exact = defaultdict(set)
@@ -103,8 +123,11 @@ def muses_target(query_by_seq):
     return target, {'MUSES': count}, exact, {}, control
 
 
-def search(panel, out, source):
-    inputs = jsonl(panel / 'sensitivity_inputs.jsonl')
+def search(panel, out, source, development=None):
+    input_path = development or panel / 'sensitivity_inputs.jsonl'
+    inputs = jsonl(input_path)
+    if development:
+        inputs = [{'name': str(r['sequence_id']), 'seq': normalize(r['seq']), 'length': len(r['seq'])} for r in inputs]
     by_seq = {r['seq']: r['name'] for r in inputs}
     if len(by_seq) != len(inputs) or any(set(r) != {'name', 'seq', 'length'} for r in inputs):
         raise ValueError('expected the unduplicated sequence-only input file')
@@ -116,6 +139,9 @@ def search(panel, out, source):
     elif source == 'mxfold2':
         target, counts, exact, unknown, control = small_target(out / 'trainsetab.fasta', by_seq, mxfold_records(),
                                                                {'TrainSetA': 3166, 'TrainSetB': 1094})
+    elif source == 'classic':
+        target, counts, exact, unknown, control = small_target(out / 'classic_sources.fasta', by_seq, classic_records(),
+                                                               {'S-Processed-TRA': 3439, 'EternaFold-train-and-holdout': 10239})
     else:
         target, counts, exact, unknown, control = muses_target(by_seq)
     if control is None:
@@ -137,6 +163,7 @@ def search(panel, out, source):
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
     hits = defaultdict(set)
     positive = False
+    positive_sources = set()
     with tsv.open() as handle:
         for line in handle:
             name, label, ident, _, qlen, tlen, qs, qe, ts, te, *_ = line.split()
@@ -145,16 +172,23 @@ def search(panel, out, source):
             if min(qcov, tcov) < .8 or float(ident) < 80:
                 continue
             if name == CONTROL:
-                positive |= float(ident) == 100 and min(qcov, tcov) == 1
+                if float(ident) == 100 and min(qcov, tcov) == 1:
+                    positive = True
+                    positive_sources.add(label.split('|', 1)[0])
             else:
                 hits[name].add('MUSES' if source == 'muses' else label.split('|', 1)[0])
     if not positive:
         raise ValueError('the source-matched full-length control was not recovered')
-    report = {'source': source, 'input': str(panel / 'sensitivity_inputs.jsonl'), 'target': str(target),
+    if source == 'classic' and positive_sources != set(CLASSIC_FILES):
+        raise ValueError('the shared S-Processed sequence was not recovered from both classic source files')
+    report = {'source': source, 'input': str(input_path), 'target': str(target),
               'target_rows': counts, 'ambiguous_rows_in_historical_targets': unknown,
               'historical_registry': str(HISTORICAL), 'tr0_source': str(TR0), 'muses_manifest': str(CORPUS),
               'query_count': len(inputs), 'positive_control_recovered': positive, 'command': command,
               'exact': {k: sorted(v) for k, v in exact.items()}, 'homology': {k: sorted(v) for k, v in hits.items()}}
+    if source == 'classic':
+        report['fasta_sources'] = {k: str(CLASSIC_DATA / v) for k, v in CLASSIC_FILES.items()}
+        report['positive_control_sources'] = sorted(positive_sources)
     (out / (source + '.json')).write_text(json.dumps(report, indent=2) + '\n')
     print(source, 'rows', dict(counts), 'exact queries', len(exact), 'homology queries', len(hits), flush=True)
 
@@ -190,9 +224,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--panel', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--phase', required=True, choices=('historical', 'muses', 'mxfold2', 'join'))
+    parser.add_argument('--phase', required=True, choices=('historical', 'muses', 'mxfold2', 'classic', 'join'))
+    parser.add_argument('--development', type=Path, help='Use training-side family-development sequences as queries.')
     args = parser.parse_args()
     if args.phase == 'join':
         combine(args.panel, args.out)
     else:
-        search(args.panel, args.out, args.phase)
+        search(args.panel, args.out, args.phase, args.development)
