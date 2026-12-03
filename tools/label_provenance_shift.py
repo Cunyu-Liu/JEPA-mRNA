@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Quantify label-provenance shift: xens2/BPfold F1 under project vs official bpRNA-new labels.
+"""Rescore frozen bpRNA-new predictions against two aligned label sources.
 
-Project labels are DERIVED_FROM_BPFOLD_PREDICTIONS; official labels are the BPfold-archive
-ground truth. Pure CPU on frozen predictions; descriptive audit, no training/selection/GPU.
+The official BPSEQ reference and the historical BPfold-derived labels refer to
+the same RNA sequences. Their shared and source-specific pairs distinguish
+reference disagreement from misses on pairs both annotations contain.
 """
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import gzip
 import json
 from pathlib import Path
@@ -17,76 +19,127 @@ PREDS = {
     "xens2": Path("/root/rna_jepa_data/eval_decision/xens2_board_4090/bprna_new.json"),
     "bpfold_replay": Path("/teams/HoulabData_1788502323/liucunyu/rna_ssp_20261024/eval_decision/round39_clean_benchmark/bpfold/raw/bprna_new.json"),
 }
+CANONICAL = {"AU", "UA", "CG", "GC", "GU", "UG"}
 
 
-def load_jsonl(path):
-    out = {}
-    with open(path) as fh:
-        for line in fh:
-            r = json.loads(line)
-            out[r["name"]] = {tuple(p) for p in r["pairs"]}
-    return out
+def load_labels(path):
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt") as handle:
+        rows = [json.loads(line) for line in handle if line.strip()]
+    result = {r["name"]: (r["seq"].upper().replace("T", "U"), {tuple(p) for p in r["pairs"]}) for r in rows}
+    if len(result) != len(rows):
+        raise ValueError(f"duplicate sequence names in {path}")
+    return result
 
 
-def load_gz(path):
-    out = {}
-    with gzip.open(path, "rt") as fh:
-        for line in fh:
-            r = json.loads(line)
-            out[r["name"]] = {tuple(p) for p in r["pairs"]}
-    return out
+def load_pred(path, names):
+    rows = json.loads(path.read_text())["per_sequence"]
+    result = {r["name"]: {tuple(p) for p in r["pred_pairs"]} for r in rows}
+    if len(rows) != len(result) or result.keys() != names:
+        raise ValueError(f"prediction IDs do not match the complete panel: {path}")
+    return result
 
 
-def load_pred(path):
-    d = json.loads(path.read_text())
-    return {row["name"]: {tuple(p) for p in row["pred_pairs"]} for row in d["per_sequence"]}
+def attainable(seq, pairs):
+    """Maximum number of reference pairs in a legal nested matching.
+
+    If legal reference pairs are already nested, they can all be returned.
+    For crossing pairs, use the exact interval recurrence on their ordered
+    endpoints. No positive score is possible for an edge outside the reference.
+    """
+    legal = sorted((i, j) for i, j in pairs if j - i > 3 and seq[i] + seq[j] in CANONICAL)
+    points = sorted({p for edge in legal for p in edge})
+    if len(points) != 2 * len(legal):
+        raise ValueError("BPSEQ reference contains multiple partners for one base")
+    ends = []
+    for i, j in legal:
+        while ends and ends[-1] < i:
+            ends.pop()
+        if ends and j > ends[-1]:
+            break
+        ends.append(j)
+    else:
+        return len(legal)
+    index = {p: k for k, p in enumerate(points)}
+    ending = {index[j]: index[i] for i, j in legal}
+    n = len(points)
+    dp = [[0] * n for _ in points]
+    for j in range(1, n):
+        k = ending.get(j, -1)
+        for i in range(j - 1, -1, -1):
+            best = dp[i][j - 1]
+            if i <= k:
+                left = dp[i][k - 1] if i < k else 0
+                inside = dp[k + 1][j - 1] if k + 1 < j else 0
+                best = max(best, 1 + left + inside)
+            dp[i][j] = best
+    return dp[0][-1]
 
 
-def micro(pred, truth):
-    tp = fp = fn = 0
-    for n, t in truth.items():
-        p = pred.get(n, set())
-        tp += len(t & p); fp += len(p - t); fn += len(t - p)
-    pr = tp / (tp + fp) if tp + fp else 0.0
-    rc = tp / (tp + fn) if tp + fn else 0.0
-    f1 = 2 * pr * rc / (pr + rc) if pr + rc else 0.0
-    return {"micro_f1": f1, "micro_precision": pr, "micro_recall": rc, "tp": tp, "fp": fp, "fn": fn}
+def pooled(tp, n_pred, n_truth):
+    return {"micro_f1": 2 * tp / (n_pred + n_truth), "micro_precision": tp / n_pred,
+            "micro_recall": tp / n_truth, "tp": tp, "fp": n_pred - tp, "fn": n_truth - tp}
 
 
-def main() -> int:
+def audit(project, official, predictions):
+    if project.keys() != official.keys():
+        raise ValueError("label IDs differ")
+    cells = {k: Counter({"n_pairs": 0, **{m: 0 for m in predictions}}) for k in ("shared", "official_only", "project_only")}
+    predicted = Counter()
+    n_identical = ceiling = constrained_records = total_official = 0
+    for name, (seq, ref) in official.items():
+        old_seq, old = project[name]
+        if old_seq != seq:
+            raise ValueError(f"same ID with different sequence: {name}")
+        n_identical += int(ref == old)
+        max_hits = attainable(seq, ref)
+        ceiling += max_hits
+        constrained_records += int(max_hits < len(ref))
+        total_official += len(ref)
+        groups = {"shared": ref & old, "official_only": ref - old, "project_only": old - ref}
+        for group, truth in groups.items():
+            cell = cells[group]
+            cell["n_pairs"] += len(truth)
+            for method, pred in predictions.items():
+                cell[method] += len(truth & pred[name])
+        for method, pred in predictions.items():
+            predicted[method] += len(pred[name])
+    systems = {}
+    for method, count in predicted.items():
+        by_ref = {}
+        for category, which in (("project_labels", "project_only"), ("official_labels", "official_only")):
+            tp = cells["shared"][method] + cells[which][method]
+            denom = cells["shared"]["n_pairs"] + cells[which]["n_pairs"]
+            by_ref[category] = pooled(tp, count, denom)
+        systems[method] = {"path": str(PREDS[method]), **by_ref, "official_minus_project_f1":
+                           by_ref["official_labels"]["micro_f1"] - by_ref["project_labels"]["micro_f1"]}
+    return {"n_sequences": len(official), "identical_pair_set_project_vs_official": n_identical,
+            "identical_fraction": n_identical / len(official), "systems": systems,
+            "label_partition": {k: dict(v) for k, v in cells.items()},
+            "nested_reference_ceiling": {"total_reference_pairs": total_official, "max_attainable_tp": ceiling,
+                "sequences_losing_at_least_one_pair": constrained_records, "min_unavoidable_fn": total_official - ceiling,
+                "max_micro_recall": ceiling / total_official, "max_micro_f1": 2 * ceiling / (ceiling + total_official)}}
+
+
+def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
-    proj = load_jsonl(PROJECT)
-    off = load_gz(OFFICIAL)
-    common = set(proj) & set(off)
-    identical = sum(1 for n in common if proj[n] == off[n])
-    systems = {}
-    for name, path in PREDS.items():
-        pred = load_pred(path)
-        systems[name] = {"path": str(path),
-                         "project_labels": micro(pred, proj),
-                         "official_labels": micro(pred, off)}
-        systems[name]["official_minus_project_f1"] = (
-            systems[name]["official_labels"]["micro_f1"] - systems[name]["project_labels"]["micro_f1"])
-    report = {
-        "schema_version": 1,
-        "status": "DESCRIPTIVE_LABEL_PROVENANCE_SHIFT_NOT_MODEL_SELECTION",
-        "n_sequences": len(common),
-        "identical_pair_set_project_vs_official": identical,
-        "identical_fraction": identical / len(common),
-        "systems": systems,
-        "interpretation": "xens2 drops on official labels (overfit to BPfold-derived project labels); "
-                          "BPfold replay rises on official labels (physics prior generalizes to ground truth)",
-        "scope": {"model_selection": False, "gpu_used": False, "training": False},
-    }
+    project = load_labels(PROJECT)
+    official = load_labels(OFFICIAL)
+    if len(official) != 5388:
+        raise ValueError("incomplete bpRNA-new intersection")
+    predictions = {m: load_pred(path, official.keys()) for m, path in PREDS.items()}
+    report = {"schema_version": 2, "status": "DESCRIPTIVE_LABEL_PROVENANCE_SHIFT_NOT_MODEL_SELECTION",
+              "sources": {"project_labels": str(PROJECT), "official_reference": str(OFFICIAL)},
+              **audit(project, official, predictions),
+              "interpretation": "Changing only the reference changes measured scores. The pair partition measures "
+                                "remaining differences under both references. It cannot identify a training mechanism.",
+              "scope": {"model_selection": False, "training": False, "gpu_used": False}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
-    print(json.dumps({"identical": identical, "n": len(common),
-                      **{n: {"proj": s["project_labels"]["micro_f1"], "off": s["official_labels"]["micro_f1"],
-                             "delta": s["official_minus_project_f1"]} for n, s in systems.items()}}, indent=2))
-    return 0
+    print(json.dumps({k: report[k] for k in ("n_sequences", "label_partition", "nested_reference_ceiling")}, indent=2))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
