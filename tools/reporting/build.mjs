@@ -159,11 +159,23 @@ const ri='https://www.nature.com/articles/s41467-025-60872-5';
 {
  const s=page('冻结低维模型的能量效应在实验结构中复现');
  const ev=await read('earlier_pdb/independent_scores.json');
+ const xp=await read('earlier_pdb/pretraining_exposure_sensitivity.json');
  const row=(title,data)=>[title,f(data.family_group_mean),f(data.micro_f1)];
  tab(s,[['较早开发集中的方法','结构组平均 F1','池化配对 F1'],row('冻结读出，无能量',ev.methods.embedding),row('冻结读出，置乱能量',ev.methods.shuffled),row('冻结读出，真实位置能量',ev.methods.aligned),row('所有序列统一报空',ev.always_empty_descriptive),row('CONTRAfold 原生 MEA',ev.methods.contrafold_mea)],64,145,[588,285,281],50,15,3);
  tx(s,'Experimental replication','真实位置比无能量高 0.0808，比置乱高 0.0798。相对置乱多命中 332 对、少误报 235 对。',66,461,1140,85,17,teal);
+ tx(s,'Known pretraining overlap',`事后排除有已知预训练同源命中的整组，剩 ${xp.undetected_whole_group_molecules} 条、${xp.undetected_groups} 组。相对置乱的差为 ${delta(xp.aligned_minus_control.shuffled.delta_macro)}。`,66,539,1140,49,15,slate);
  foot(s,'181 条链中有 87 条没有目标配对。真实位置读出正确报空 10 条，置乱读出 11 条。组平均 F1 同时反映配对恢复与整条链正确报空。');
  notes(s,['两个 95% 整组配对区间分别为 [0.0456, 0.1200] 和 [0.0450, 0.1190]。训练投影及全部系数沿用原家族研究。','94 条非空链中，真实位置与置乱的组平均 F1 为 0.6558 和 0.5022。该分层只作解释。147 个链代表所在的条目中另含蛋白，140 个另有 RNA 实例，多链组成无法证明直接接触。'],[base+'earlier_pdb/independent_scores.json',base+'earlier_pdb/entry_context.json',base+'earlier_pdb/fixed_readout_replication.json']);
+}
+{
+ const s=page('六种公开方法在同一批实验链上的表现');
+ const panel=(await read('earlier_pdb/public_comparators.json')).panels.common_with_structrfm;
+ const sources=[['CONTRAfold MEA','contrafold_mea'],['EternaFold MEA','eternafold_mea'],['ViennaRNA MFE','rnafold_mfe'],
+                ['BPfold，六模型','bpfold_six'],['MXfold2，TrainSetA/B','mxfold2_trainsetab'],['structRFM，发布权重','structrfm_bprna1m_v008'],['冻结读出，真实位置能量','aligned']];
+ const vals=sources.map(([label,key])=>[label,f(panel.methods[key].family_group_mean),f(panel.methods[key].micro_f1)]);
+ tab(s,[['相同 177 条 RNA、85 个组','结构组平均 F1','池化配对 F1'],...vals],64,152,[580,286,288],48,15,7);
+ foot(s,'structRFM 的原生上限为 511 nt，4 条较长 RNA 未进入本表。较早窗口的结构均早于该权重公开日期。');
+ notes(s,['同一批输入、同一参考和同一计分规则。这个补充比较将可解释的相对效应放回绝对准确率的背景中。','181 条完整开发面板还保存了其余五个公开系统的结果。'],[base+'earlier_pdb/public_comparators.json','https://www.nature.com/articles/s41586-026-11210-2','https://www.nature.com/articles/s41467-021-21194-4']);
 }
 {
  const s=page('时间外 PDB 样本经坐标核对后有多大');
@@ -183,7 +195,7 @@ const ri='https://www.nature.com/articles/s41467-025-60872-5';
 const candidate=path.join(dir,'candidate.pptx');
 await (await PresentationFile.exportPptx(p)).save(candidate);
 if(!process.argv.includes('--draft')){
- const owners=[3,4,5,7,8,9,10,11,12,13];
+ const owners=[3,4,5,7,8,9,10,11,12,13,14];
  await util.finalizePresentation({workspaceDir:root,candidatePath:candidate,
   finalPath:path.join(root,'ppt','RNA-JEV_组会_家族隔离与结构预测_20261204.pptx'),
   pythonExecutable:process.env.CODEX_DEPS_PYTHON,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),
