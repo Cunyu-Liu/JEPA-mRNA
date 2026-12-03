@@ -145,7 +145,25 @@ const ri='https://www.nature.com/articles/s41467-025-60872-5';
  tab(s,[['数据位置','全部序列','作者表标记为 PDB 来源'],display('fit','拟合'),display('early_stop','选 checkpoint'),display('development','开发评估'),display('outside_family_split','未获唯一家族归属')],64,155,[376,326,452],58,16);
  tx(s,'PDB provenance','2,888 条划分外记录中，2,391 条属于现行三组都未覆盖的 1,575 个序列簇。',66,482,1140,73,18,teal);
  foot(s,'按 80% 序列同源阈值统计簇数。TR0 的 9,703 条采用另一种来源格式，表中只计可以核对的作者标记。');
- notes(s,['32,861 条数字编号记录均能从 RNAformer 作者原始表重建出相同的投影配对。2,957 条有 PDB 来源标记，55 条进入拟合。','2,391 条候选尚未确认所在家族，不能把 1,575 个序列簇计为新家族。'],[base+'training_annotations/lineage_summary.json',base+'training_annotations/pdb_candidate_coverage.json','https://github.com/automl/RNAformer']);
+ notes(s,['32,861 条数字编号记录均能从 RNAformer 作者原始表重建出相同的投影配对。2,957 条有 PDB 来源标记，55 条进入拟合。','在 2,391 条候选中，311 条另有不同的 PDB 标记结构，125 条出现配对伙伴改变。Rfam 协方差检索排除 51 个涉及原开发或早停家族的簇，许多分子的家族仍未知。'],[base+'training_annotations/lineage_summary.json',base+'training_annotations/alternative_source_summary.json',base+'source_supervision/source_family_summary.json','https://github.com/automl/RNAformer']);
+}
+{
+ const s=page('同一批训练序列更换监督来源，效果有多大');
+ const ev=await read('earlier_pdb/independent_scores.json');
+ const row=(title,key)=>{const m=ev.methods[key];return [title,f(m.family_group_mean),f(m.micro_f1)];};
+ tab(s,[['较早 PDB 开发集','结构组平均 F1','池化配对 F1'],row('未经适配的深度头','unadapted'),row('同序列上学习 CONTRAfold 标签','teacher'),row('同序列上学习 PDB 来源标签','experimental')],64,151,[590,285,279],59,16,3);
+ tx(s,'Source paired differences','PDB 标签相对教师标签 +0.0265 [−0.0144, +0.0709]，相对未适配头 −0.0093 [−0.0707, +0.0489]。',66,421,1140,100,18,teal);
+ foot(s,'两个头使用相同的 1,298 条拟合序列、226 条早停序列及初始权重。两项预登记比较均未通过，实验停在种子 0。');
+ notes(s,['1,091 条拟合分子的两份目标不同。PDB 来源与教师来源分别选第 3 与第 1 轮，均自然早停。','较早开发窗口为 2024 年 7 月 2 日至 2025 年 7 月 1 日。193 个全坐标代表中，181 个与 DSSR 完整对齐，来自 101 个条目、86 个共享条目或同源组。'],[base+'source_supervision/target_counts.json',base+'earlier_pdb/convergence.json',base+'earlier_pdb/earlier_development_gate.json']);
+}
+{
+ const s=page('冻结低维模型的能量效应在实验结构中复现');
+ const ev=await read('earlier_pdb/independent_scores.json');
+ const row=(title,data)=>[title,f(data.family_group_mean),f(data.micro_f1)];
+ tab(s,[['较早开发集中的方法','结构组平均 F1','池化配对 F1'],row('冻结读出，无能量',ev.methods.embedding),row('冻结读出，置乱能量',ev.methods.shuffled),row('冻结读出，真实位置能量',ev.methods.aligned),row('所有序列统一报空',ev.always_empty_descriptive),row('CONTRAfold 原生 MEA',ev.methods.contrafold_mea)],64,145,[588,285,281],50,15,3);
+ tx(s,'Experimental replication','真实位置比无能量高 0.0808，比置乱高 0.0798。相对置乱多命中 332 对、少误报 235 对。',66,461,1140,85,17,teal);
+ foot(s,'181 条链中有 87 条没有目标配对。真实位置读出正确报空 10 条，置乱读出 11 条。组平均 F1 同时反映配对恢复与整条链正确报空。');
+ notes(s,['两个 95% 整组配对区间分别为 [0.0456, 0.1200] 和 [0.0450, 0.1190]。训练投影及全部系数沿用原家族研究。','94 条非空链中，真实位置与置乱的组平均 F1 为 0.6558 和 0.5022。该分层只作解释。147 个链代表所在的条目中另含蛋白，140 个另有 RNA 实例，多链组成无法证明直接接触。'],[base+'earlier_pdb/independent_scores.json',base+'earlier_pdb/entry_context.json',base+'earlier_pdb/fixed_readout_replication.json']);
 }
 {
  const s=page('时间外 PDB 样本经坐标核对后有多大');
@@ -157,15 +175,15 @@ const ri='https://www.nature.com/articles/s41467-025-60872-5';
 {
  const s=page('从同一标签下的漏配，走向独立结构验证');
  line(s,'已定位的失效','两套标签共有的 84,640 个参考配对里，历史 xens2 只找回 59.0%。解码可行性解释不了大部分漏配。',150);
- line(s,'可复核的信号','在两个家族组上，能量保留真实位置时都提高了配对 F1。这一现象在固定表征线性读出中仍可见。',279);
- line(s,'深度模型的边界','联合训练的真实位置头低于无能量头。固定深度分数后仍有增益，两项配对增益均小于 0.01。',411);
- foot(s,'主 PDB 面板有 33 个实验结构组。当前家族划分只保留 55 条带 PDB 来源标记的拟合分子，补充监督的作用需单独检验。');
+ line(s,'跨来源的位置效应','冻结读出的真实位置增益先后见于两批家族和较早的 PDB 实验链。实验窗口中相对置乱的组平均 F1 提高 0.080。',279);
+ line(s,'绝对预测性能','同批实验结构上，冻结读出为 0.378，CONTRAfold 为 0.633。更换深度头的监督来源也没有通过两项对照。',411);
+ foot(s,'后期 PDB 主测试保留 46 条链、33 个结构组。早期窗口中近半链的参考为空，后期主面板只有 1 条空参考。');
  notes(s,['已有 5,381/5,388 条 bpRNA-new 序列在已审计预训练来源中有精确匹配，其余 7 条有同源命中。','正式论文仍需要端到端同骨干公平对照、足够独立的评测单位及现代强基线。'],[base+'ensemble_family_effect.json',base+'family_embedding.json.gz','https://arxiv.org/abs/2603.22330','https://zenodo.org/records/21752928']);
 }
 const candidate=path.join(dir,'candidate.pptx');
 await (await PresentationFile.exportPptx(p)).save(candidate);
 if(!process.argv.includes('--draft')){
- const owners=[3,4,5,7,8,9,10,11];
+ const owners=[3,4,5,7,8,9,10,11,12,13];
  await util.finalizePresentation({workspaceDir:root,candidatePath:candidate,
   finalPath:path.join(root,'ppt','RNA-JEV_组会_家族隔离与结构预测_20261204.pptx'),
   pythonExecutable:process.env.CODEX_DEPS_PYTHON,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),

@@ -95,5 +95,7 @@ while i<len(lines):
         flow.append(figure('figure_family_effects','Figure 2.','Difference in family-mean F1 for aligned energy compared with the indicated control. Each point summarizes one representative per held-out family. Intervals use paired family resampling.'))
     if '[Deep family comparison]' in ln:
         flow.append(figure('figure_supervised_families','Figure 3.','Results from 4,846 molecules in 346 development families. Panel A shows three jointly fitted heads and CONTRAfold. Panel B compares aligned energy with the indicated control, either during joint training or after fixing the same deep pair score. Intervals resample families.'))
+    if '[Earlier experimental comparisons]' in ln:
+        flow.append(figure('figure_earlier_experimental','Figure 4.','Earlier experimental development cohort, 181 RNAs in 86 groups. Panel a shows per-group mean and pooled pair F1. The fixed empty prediction has zero pooled F1. Panel b shows paired group-mean differences and 95% group-bootstrap intervals. The dotted line marks the registered gain of 0.02.'))
 doc.build(flow,onFirstPage=page,onLaterPages=page)
 print(out)
