@@ -65,6 +65,10 @@ def main():
                "aligned": torch.as_tensor(item["aligned"], device="cuda", dtype=torch.float64),
                "shuffled": torch.as_tensor(item["shuffled"], device="cuda", dtype=torch.float64)}
         mask = valid_pair_mask(seq)
+        if group.numel() == 0:
+            for arm in ARMS:
+                values[arm][ident] = []
+            continue
         for arm in ARMS:
             p = coefs[arm]
             chunks = []
