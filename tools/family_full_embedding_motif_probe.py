@@ -137,7 +137,7 @@ def fit_full(items, arm, block=BLOCK):
     total_pos, total_neg = assign_weights(items)
     width = WIDTH + (0 if arm == "embedding" else 2)
     p = torch.zeros(36 + width, dtype=torch.float64, device=device)
-    solver = torch.optim.LBFGS([p], lr=1, max_iter=12, tolerance_grad=TOL / 10,
+    solver = torch.optim.LBFGS([p], lr=1, max_iter=100, tolerance_grad=TOL / 10,
                                tolerance_change=0.0, line_search_fn="strong_wolfe")
 
     def closure():
