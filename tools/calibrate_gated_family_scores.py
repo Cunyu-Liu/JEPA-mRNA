@@ -41,7 +41,7 @@ def gated_logits(base, aligned, shuffled, arm, params):
 
 def fit_gated(base, aligned, shuffled, target, weight, arm):
     center = torch.zeros(5, dtype=torch.float64, device="cuda")
-    params = center.clone()
+    params = center.clone().requires_grad_(True)
     optimizer = torch.optim.LBFGS(
         [params],
         lr=1.0,
