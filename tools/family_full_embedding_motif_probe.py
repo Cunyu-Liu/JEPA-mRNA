@@ -43,6 +43,7 @@ ARMS = ("embedding", "aligned", "shuffled")
 def require_cuda():
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA_UNAVAILABLE_ABORT")
+    torch.use_deterministic_algorithms(True)
 
 
 def project(train, embeddings, device="cuda"):
