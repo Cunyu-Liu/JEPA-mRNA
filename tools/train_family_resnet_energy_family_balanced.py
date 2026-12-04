@@ -27,6 +27,12 @@ PATIENCE=5
 MIN_DELTA=1e-5
 
 
+def family_weights(rows):
+    counts=Counter(r["family_id"] for r in rows)
+    n_families=len(counts)
+    return [1.0/(n_families*counts[r["family_id"]]) for r in rows]
+
+
 class EnergyHead(nn.Module):
     def __init__(self):
         super().__init__()
@@ -176,8 +182,8 @@ def main():
     ck=out/"resume.pt"
     print("Loading frozen residue embeddings for fit and early stopping",flush=True)
     data=Data(("fit","early_stop"))
-    family_counts=Counter(r["family_id"] for r in data.rows["fit"])
-    n_families=len(family_counts)
+    fit_family_weights=family_weights(data.rows["fit"])
+    fit_weight_by_id={r["sequence_id"]:w for r,w in zip(data.rows["fit"],fit_family_weights)}
     prototype=EnergyHead().cuda()
     models={arm:deepcopy(prototype) for arm in ARMS}
     opts={arm:torch.optim.AdamW(m.parameters(),lr=1e-4,weight_decay=.001) for arm,m in models.items()}
@@ -213,7 +219,7 @@ def main():
         start=time.monotonic()
         for i in range(state["cursor"],len(batches)):
             batch=data.batch(batches[i])
-            sample_weights=torch.as_tensor([1.0/(n_families*family_counts[r["family_id"]]) for r in batches[i]],device="cuda",dtype=torch.float32)
+            sample_weights=torch.as_tensor([fit_weight_by_id[r["sequence_id"]] for r in batches[i]],device="cuda",dtype=torch.float32)
             vals=fit_batch(models,opts,active,batch,streams,sample_weights)
             state["cursor"]=i+1
             if (i+1)%250==0 or i==0:
