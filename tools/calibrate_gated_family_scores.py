@@ -121,7 +121,7 @@ def evaluate(data, raw, fits, out, seed, checks):
             if arm in GATED:
                 values = gated_logits(base, a, s, arm, coefs[arm]).cpu().numpy()
             else:
-                x = torch.stack((base, a, s), dim=1)
+                x = torch.cat((base[:, None], a, s), dim=1)
                 linear_arm = "no_energy" if arm == "no_energy" else ("aligned" if arm == "additive_aligned" else "shuffled")
                 values = (design(x, linear_arm) @ coefs[arm]).cpu().numpy()
             predicted = decoded(row, i, j, values)
