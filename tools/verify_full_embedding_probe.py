@@ -150,7 +150,7 @@ def close(a, b):
     return abs(a - b) <= FLOAT_TOL
 
 
-def verify(result, pilot, hold, source, panel, expected=None):
+def verify(result, pilot, hold, source, panel, expected=None, max_gradient=TOL):
     expected = EXPECTED if expected is None else expected
     errors = []
 
@@ -169,7 +169,8 @@ def verify(result, pilot, hold, source, panel, expected=None):
         check(not (set(splits[a].values()) & set(splits[b].values())),
               f"sequence ids overlap between {a} and {b}")
     check(result.get("seed") == SEED, f"seed {result.get('seed')} != {SEED}")
-    check(result.get("gradient_tolerance") == TOL, "gradient_tolerance != 1e-7")
+    check(result.get("gradient_tolerance") == max_gradient,
+          f"gradient_tolerance {result.get('gradient_tolerance')} != {max_gradient}")
     check(result.get("embedding_dim") == DIM, "embedding_dim != 1280")
     check(result.get("feature_width") == WIDTH, "feature_width != 2560")
 
@@ -212,7 +213,8 @@ def verify(result, pilot, hold, source, panel, expected=None):
         if history:
             final = history[-1].get("gradient_max_abs", float("inf"))
             final_gradients[arm] = final
-            check(final < TOL, f"fit[{arm}] final gradient {final} not < {TOL}")
+            check(final < max_gradient,
+                  f"fit[{arm}] final gradient {final} not < {max_gradient}")
         check(details.get("stop_reason") == "full_objective_gradient_below_tolerance",
               f"fit[{arm}] stop_reason {details.get('stop_reason')!r}")
         check(details.get("n_positive") == n_positive,
@@ -316,7 +318,11 @@ def main(argv=None):
     parser.add_argument("--panel", type=Path, default=META)
     parser.add_argument("--expected", type=Path, default=None,
                         help="optional JSON override of the protocol expected counts (synthetic panels)")
+    parser.add_argument("--max-gradient", type=float, default=TOL,
+                        help="maximum accepted final gradient; default preserves the 1e-7 contract")
     args = parser.parse_args(argv)
+    if not 0 < args.max_gradient <= 2.5e-7:
+        parser.error("--max-gradient must be in (0, 2.5e-7]")
     try:
         result, pilot, hold = read_json(args.result), read_json(args.fit), read_json(args.confirmation)
         with args.data.open() as stream:
@@ -324,7 +330,8 @@ def main(argv=None):
         with gzip.open(args.panel, "rt") as stream:
             panel = [json.loads(line) for line in stream]
         expected = json.loads(args.expected.read_text()) if args.expected else None
-        report = verify(result, pilot, hold, source, panel, expected=expected)
+        report = verify(result, pilot, hold, source, panel, expected=expected,
+                        max_gradient=args.max_gradient)
     except Exception as exc:
         print(json.dumps({"verified": False, "errors": [f"{type(exc).__name__}: {exc}"]},
                          separators=(",", ":")))

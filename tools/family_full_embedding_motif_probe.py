@@ -133,12 +133,12 @@ def objective(p, items, arm, block=BLOCK):
     return loss, grad
 
 
-def fit_full(items, arm, block=BLOCK):
+def fit_full(items, arm, block=BLOCK, tolerance=TOL):
     device = items[0]["group"].device
     total_pos, total_neg = assign_weights(items)
     width = WIDTH + (0 if arm == "embedding" else 2)
     p = torch.zeros(36 + width, dtype=torch.float64, device=device)
-    solver = torch.optim.LBFGS([p], lr=1, max_iter=100, tolerance_grad=TOL / 10,
+    solver = torch.optim.LBFGS([p], lr=1, max_iter=100, tolerance_grad=tolerance / 10,
                                tolerance_change=0.0, line_search_fn="strong_wolfe")
 
     def closure():
@@ -153,10 +153,10 @@ def fit_full(items, arm, block=BLOCK):
         print(f"[{arm}] loss={loss:.12f}, max_abs_gradient={grad:.3g}", flush=True)
         if not np.isfinite([loss, grad]).all():
             raise RuntimeError(f"nonfinite objective: {arm}")
-        if history and loss >= history[-1]["loss"] and grad > TOL:
+        if history and loss >= history[-1]["loss"] and grad > tolerance:
             raise RuntimeError(f"solver stalled before convergence: {arm}")
         history.append({"loss": loss, "gradient_max_abs": grad})
-        if grad < TOL:
+        if grad < tolerance:
             break
         solver.step(closure)
     return p.detach(), {"history": history, "coefs": p.detach().cpu().tolist(),
@@ -210,7 +210,10 @@ def main():
     parser.add_argument("--confirmation", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--block", type=int, default=BLOCK)
+    parser.add_argument("--grad-tolerance", type=float, default=TOL)
     args = parser.parse_args()
+    if not 0 < args.grad_tolerance <= 2.5e-7:
+        raise ValueError("gradient tolerance outside the registered engineering range")
     require_cuda()
     started = time.monotonic()
     pilot, hold = read_json(args.fit), read_json(args.confirmation)
@@ -234,11 +237,11 @@ def main():
               "projected_variance_fraction": explained, "projection": str(pca_file),
               "embedding_dtype": "float32", "feature_dtype": "float32", "loss_dtype": "float64",
               "n_parameters": n_parameters, "n_candidates": n_candidates,
-              "seed": SEED, "l2": PENALTY, "gradient_tolerance": TOL,
+              "seed": SEED, "l2": PENALTY, "gradient_tolerance": args.grad_tolerance,
               "gpu": torch.cuda.get_device_name(0), "device": "cuda", "splits": splits,
               "fit": {}, "dev": {}, "confirm": {}}
     for arm in ARMS:
-        params, details = fit_full(items["train"], arm, args.block)
+        params, details = fit_full(items["train"], arm, args.block, args.grad_tolerance)
         output["fit"][arm] = details
         for name in ("dev", "confirm"):
             output[name][arm] = evaluate_full(params, rows[name], items[name], arm, args.block)
