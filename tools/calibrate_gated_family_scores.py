@@ -94,7 +94,7 @@ def calibration_arrays(data, base):
 
 def fit_all(data, base):
     arrays = calibration_arrays(data, base)
-    features = torch.stack((arrays[0], arrays[1], arrays[2]), dim=1)
+    features = torch.cat((arrays[0][:, None], arrays[1], arrays[2]), dim=1)
     linear_arrays = (features.cpu().numpy(), arrays[3].cpu().numpy(), arrays[4].cpu().numpy())
     fits = {
         "no_energy": fit_linear(linear_arrays, "no_energy"),
