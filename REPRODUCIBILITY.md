@@ -72,6 +72,7 @@ A zero exit code means every check passed. A non-zero exit code means at least o
 12. Readback of all three membrane-topology seeds.
 13. Regeneration of the membrane-topology robustness summary.
 14. Regeneration of the cross-task framework case-study verdicts.
+15. Regeneration of the machine-readable SFCA benchmark manifest.
 
 ## Optional protein robustness reruns
 
