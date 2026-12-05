@@ -59,6 +59,8 @@ def main():
     parser.add_argument("--model", default="facebook/esm2_t12_35M_UR50D")
     parser.add_argument("--max-length", type=int, default=1024)
     parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--split", action="append", default=None,
+                        help="optional NAME=FILENAME split; repeats override the default train/dev/test list")
     args = parser.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA_UNAVAILABLE_ABORT")
@@ -68,8 +70,14 @@ def main():
     model = EsmModel.from_pretrained(args.model, local_files_only=True).to(device).eval()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     summary = {}
-    for split, filename in (("train", "training_hhblits.csv"), ("dev", "CASP14.csv"),
-                            ("test", "CB513.csv")):
+    splits = (("train", "training_hhblits.csv"), ("dev", "CASP14.csv"), ("test", "CB513.csv"))
+    if args.split:
+        splits = []
+        for spec in args.split:
+            if "=" not in spec:
+                parser.error("--split must have the form NAME=FILENAME")
+            splits.append(tuple(spec.split("=", 1)))
+    for split, filename in splits:
         started = time.monotonic()
         rows = load_rows(args.data_dir / filename, args.max_length)
         ids, offsets, values = extract(rows, tokenizer, model, device, args.batch_size)

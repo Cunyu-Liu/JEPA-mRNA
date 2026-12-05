@@ -1,0 +1,98 @@
+# Reproducibility Package
+
+This package verifies the reported Scientific Feature Complementarity Audit results from saved predictions and labels. Verification is read-only with respect to model checkpoints and source data. It does not retrain the RNA or protein models.
+
+## Environment
+
+The reference environment is the computation server used for the experiments:
+
+- Python 3.10.22
+- PyTorch 2.7.1+cu128, CUDA 12.8
+- NumPy 2.2.6
+- SciPy 1.15.3
+- pytest 9.1.1
+- NVIDIA GeForce RTX 5090
+
+The exact Git commit, branch, dirty state, Python packages and GPU are recorded in `VERIFICATION_SUMMARY.json` each time `tools/verify_all.sh` runs.
+
+## Data and artifact roots
+
+Set `DATA_ROOT` to the artifact root if it differs from the default:
+
+```bash
+export DATA_ROOT=/teams/HoulabData_1788502323/liucunyu/foldnar
+```
+
+The verification scripts expect these artifact groups:
+
+- `full_embedding_motif_probe_20261204/`
+- `temporal_pdb_locked_20261204/`
+- `experimental_development_20240702_20250701/`
+- `gated_family_scores_20261204/seed0/`
+- `family_balanced_heads_20261204/resnet_seed0/`
+- `full_readout_stack_20261205/seed0/`
+- `family_supervised_heads_20261204/development.jsonl`
+- `protein_ss_audit_20261205/results/results.json`
+- `protein_ss_audit_20261205/robustness_fixed11_seed*/results.json`
+- `protein_ss_audit_20261205/external_embeddings/`
+
+The protein CSV files and ESM embeddings are not redistributed because the dataset license was not explicit on the hosting page. The protein result JSON contains all per-protein predictions required for independent readback.
+
+## One-command verification
+
+From the repository root on the computation server:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash tools/verify_all.sh
+```
+
+The script runs serially to avoid GPU contention and writes:
+
+- `VERIFICATION_SUMMARY.json`: command status, environment and provenance.
+- `*.log`: complete stdout/stderr for each check.
+
+A zero exit code means every check passed. A non-zero exit code means at least one readback or test failed; inspect the corresponding log and `VERIFICATION_SUMMARY.json`.
+
+## Checks
+
+1. All audit unit tests under `tools/test_*.py`.
+2. Full-dimensional RNA probe readback, including source-label reconstruction, optimization gradients, endpoint counts and paired family bootstrap.
+3. Locked temporal PDB readback for both projected-pair and raw-chemical-pair references.
+4. Earlier experimental PDB cohort readback.
+5. Capacity-aware gating readback.
+6. Family-balanced deep-head readback.
+7. Full-rank residual stacking readback.
+8. Protein per-protein and pooled-residue Q3 readback, including threshold sensitivity.
+9. Readback of all three fixed-epoch protein seeds.
+10. CASP12 and CASP13 external evaluation and readback.
+11. Regeneration of the protein robustness summary and consolidated verdict.
+12. Regeneration of the cross-task framework case-study verdicts.
+
+## Optional protein robustness reruns
+
+The original protein result used development-based early stopping and one seed. Fixed-epoch sensitivity runs use the same embeddings with three training seeds and a fixed 11-epoch budget:
+
+```bash
+export BASE=/teams/HoulabData_1788502323/liucunyu/foldnar/protein_ss_audit_20261205
+export PY=/root/miniconda3/envs/lucaone_cu128/bin/python
+
+for SPEC in 20261205 20261206 20261207; do
+  OUT="$BASE/robustness_fixed11_seed$SPEC"
+  mkdir -p "$OUT"
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tools \
+  CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+  "$PY" tools/protein_ss_audit.py \
+    --embeddings "$BASE/embeddings" --out "$OUT" \
+    --seed "$SPEC" --shuffle-seed 20261205 --fixed-epochs 11
+done
+```
+
+`CUBLAS_WORKSPACE_CONFIG=:4096:8` is required for deterministic CUDA backward passes in this environment. These runs are sensitivity analyses, not replacements for the original early-stopping result.
+
+## Scope and limitations
+
+- Local verification can recompute readback and verdict layers from saved predictions.
+- Retraining and embedding extraction require the server datasets and GPU environment.
+- The RNA full-dimensional solver artifact used for the reported result has `gradient_tolerance=2.5e-7`; the verifier is invoked with that value.
+- A verified readback confirms internal consistency, not external validity or SOTA status.
+- Negative and inconclusive outcomes are retained in the artifacts and must not be relabelled as positive results.

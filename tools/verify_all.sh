@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+set -u
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DATA_ROOT="${DATA_ROOT:-/teams/HoulabData_1788502323/liucunyu/foldnar}"
+OUT_DIR="${OUT_DIR:-$DATA_ROOT/verification_20261205}"
+PY="${PY:-/root/miniconda3/envs/lucaone_cu128/bin/python}"
+
+mkdir -p "$OUT_DIR"
+STATUS_FILE="$OUT_DIR/status.tsv"
+: > "$STATUS_FILE"
+
+cd "$REPO" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$REPO/tools${PYTHONPATH:+:$PYTHONPATH}"
+export CUBLAS_WORKSPACE_CONFIG=":4096:8"
+
+run_check() {
+  local name="$1"
+  shift
+  local log="$OUT_DIR/$name.log"
+  "$@" > "$log" 2>&1
+  local code=$?
+  printf '%s\t%s\n' "$name" "$code" >> "$STATUS_FILE"
+  return 0
+}
+
+"$PY" - "$REPO" "$DATA_ROOT" "$OUT_DIR" <<'PY'
+import json
+import platform
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+repo, data_root, out_dir = map(Path, sys.argv[1:])
+import torch
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+payload = {
+    "captured_at_utc": datetime.now(timezone.utc).isoformat(),
+    "repo": str(repo),
+    "data_root": str(data_root),
+    "git_commit": git("rev-parse", "HEAD"),
+    "git_branch": git("branch", "--show-current"),
+    "git_dirty": bool(git("status", "--porcelain")),
+    "python": platform.python_version(),
+    "torch": torch.__version__,
+    "cuda": torch.version.cuda,
+    "cuda_available": torch.cuda.is_available(),
+    "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+    "numpy": __import__("numpy").__version__,
+    "scipy": __import__("scipy").__version__,
+    "pytest": __import__("pytest").__version__,
+}
+(out_dir / "environment.json").write_text(json.dumps(payload, indent=2) + "\n")
+PY
+
+run_check unit_tests "$PY" -m pytest -q -p no:cacheprovider tools/test_*.py
+run_check full_embedding_probe "$PY" tools/verify_full_embedding_probe.py \
+  --result "$DATA_ROOT/full_embedding_motif_probe_20261204/result.json.gz" \
+  --fit "$DATA_ROOT/family_motif_probe_20261204/probe.json.gz" \
+  --confirmation "$DATA_ROOT/family_motif_probe_20261204/confirmation.json.gz" \
+  --max-gradient 2.5e-7
+run_check temporal_full_readout "$PY" tools/verify_temporal_full_readout.py \
+  --panel "$DATA_ROOT/temporal_pdb_locked_20261204"
+run_check earlier_full_readout "$PY" tools/verify_full_readout_cohort.py \
+  --reference "$DATA_ROOT/experimental_development_20240702_20250701/development_reference.jsonl" \
+  --predictions "$DATA_ROOT/experimental_development_20240702_20250701/full_readout_predictions" \
+  --result "$DATA_ROOT/experimental_development_20240702_20250701/full_readout_external_results.json.gz"
+run_check gated_calibration "$PY" tools/verify_gated_calibration.py \
+  --run "$DATA_ROOT/gated_family_scores_20261204/seed0" \
+  --data "$DATA_ROOT/family_supervised_heads_20261204/development.jsonl"
+run_check family_balanced "$PY" tools/verify_family_balanced.py \
+  --run "$DATA_ROOT/family_balanced_heads_20261204/resnet_seed0" \
+  --data "$DATA_ROOT/family_supervised_heads_20261204/development.jsonl"
+run_check residual_stacking "$PY" tools/verify_full_readout_stack.py \
+  --run "$DATA_ROOT/full_readout_stack_20261205/seed0" \
+  --data "$DATA_ROOT/family_supervised_heads_20261204/development.jsonl"
+run_check protein_readback "$PY" tools/verify_protein_ss_audit.py \
+  --result "$DATA_ROOT/protein_ss_audit_20261205/results/results.json"
+run_check protein_fixed_seed0 "$PY" tools/verify_protein_ss_audit.py \
+  --result "$DATA_ROOT/protein_ss_audit_20261205/robustness_fixed11_seed20261205/results.json"
+run_check protein_fixed_seed1 "$PY" tools/verify_protein_ss_audit.py \
+  --result "$DATA_ROOT/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json"
+run_check protein_fixed_seed2 "$PY" tools/verify_protein_ss_audit.py \
+  --result "$DATA_ROOT/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json"
+run_check protein_external_casp12_eval "$PY" tools/evaluate_protein_external.py \
+  --embeddings "$DATA_ROOT/protein_ss_audit_20261205/external_embeddings" \
+  --run "$DATA_ROOT/protein_ss_audit_20261205/results" --split CASP12 \
+  --out "$OUT_DIR/protein_external_CASP12.json"
+run_check protein_external_casp12_readback "$PY" tools/verify_protein_ss_audit.py \
+  --result "$OUT_DIR/protein_external_CASP12.json"
+run_check protein_external_casp13_eval "$PY" tools/evaluate_protein_external.py \
+  --embeddings "$DATA_ROOT/protein_ss_audit_20261205/external_embeddings" \
+  --run "$DATA_ROOT/protein_ss_audit_20261205/results" --split CASP13 \
+  --out "$OUT_DIR/protein_external_CASP13.json"
+run_check protein_external_casp13_readback "$PY" tools/verify_protein_ss_audit.py \
+  --result "$OUT_DIR/protein_external_CASP13.json"
+run_check protein_robustness_summary "$PY" tools/summarize_protein_robustness.py \
+  --original "$DATA_ROOT/protein_ss_audit_20261205/results/results.json" \
+  --fixed "$DATA_ROOT/protein_ss_audit_20261205/robustness_fixed11_seed20261205/results.json" \
+          "$DATA_ROOT/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json" \
+          "$DATA_ROOT/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json" \
+  --out "$OUT_DIR/protein_robustness_summary.json"
+run_check framework_case_studies "$PY" tools/run_framework_case_studies.py \
+  --rna-result "$DATA_ROOT/temporal_pdb_locked_20261204/external_results_full_readout.json.gz" \
+  --protein-result "$OUT_DIR/protein_robustness_summary_consolidated.json" \
+  --out "$OUT_DIR/scientific_feature_audit_case_studies.json"
+
+"$PY" - "$OUT_DIR" <<'PY'
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+out_dir = Path(sys.argv[1])
+checks = []
+for line in (out_dir / "status.tsv").read_text().splitlines():
+    name, code = line.split("\t")
+    checks.append({"name": name, "exit_code": int(code), "log": str(out_dir / f"{name}.log")})
+summary = {
+    "finished_at_utc": datetime.now(timezone.utc).isoformat(),
+    "all_passed": all(check["exit_code"] == 0 for check in checks),
+    "checks": checks,
+}
+(out_dir / "VERIFICATION_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n")
+print(json.dumps(summary, indent=2))
+raise SystemExit(0 if summary["all_passed"] else 1)
+PY

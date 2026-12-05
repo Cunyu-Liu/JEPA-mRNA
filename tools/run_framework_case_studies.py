@@ -35,7 +35,7 @@ def main():
         representation="frozen ESM-2 35M",
         feature="11-residue hydrophobic moment",
         permutation_strata=["amino_acid"],
-        primary_metric="q3",
+        primary_metric="per_protein_q3",
         minimum_effect=0.005,
         bootstrap_unit="protein",
         external_cohort="CB513",
