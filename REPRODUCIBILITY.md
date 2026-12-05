@@ -35,6 +35,9 @@ The verification scripts expect these artifact groups:
 - `protein_ss_audit_20261205/results/results.json`
 - `protein_ss_audit_20261205/robustness_fixed11_seed*/results.json`
 - `protein_ss_audit_20261205/external_embeddings/`
+- `membrane_topology_audit_20261205/data/`
+- `membrane_topology_audit_20261205/embeddings/`
+- `membrane_topology_audit_20261205/seed*/results.json`
 
 The protein CSV files and ESM embeddings are not redistributed because the dataset license was not explicit on the hosting page. The protein result JSON contains all per-protein predictions required for independent readback.
 
@@ -66,7 +69,9 @@ A zero exit code means every check passed. A non-zero exit code means at least o
 9. Readback of all three fixed-epoch protein seeds.
 10. CASP12 and CASP13 external evaluation and readback.
 11. Regeneration of the protein robustness summary and consolidated verdict.
-12. Regeneration of the cross-task framework case-study verdicts.
+12. Readback of all three membrane-topology seeds.
+13. Regeneration of the membrane-topology robustness summary.
+14. Regeneration of the cross-task framework case-study verdicts.
 
 ## Optional protein robustness reruns
 

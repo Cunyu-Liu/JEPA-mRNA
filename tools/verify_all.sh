@@ -105,9 +105,24 @@ run_check protein_robustness_summary "$PY" tools/summarize_protein_robustness.py
           "$DATA_ROOT/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json" \
           "$DATA_ROOT/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json" \
   --out "$OUT_DIR/protein_robustness_summary.json"
+run_check membrane_seed0 "$PY" tools/verify_membrane_topology_audit.py \
+  --result "$DATA_ROOT/membrane_topology_audit_20261205/seed20261205/results.json" \
+  --embeddings "$DATA_ROOT/membrane_topology_audit_20261205/embeddings"
+run_check membrane_seed1 "$PY" tools/verify_membrane_topology_audit.py \
+  --result "$DATA_ROOT/membrane_topology_audit_20261205/seed20261206/results.json" \
+  --embeddings "$DATA_ROOT/membrane_topology_audit_20261205/embeddings"
+run_check membrane_seed2 "$PY" tools/verify_membrane_topology_audit.py \
+  --result "$DATA_ROOT/membrane_topology_audit_20261205/seed20261207/results.json" \
+  --embeddings "$DATA_ROOT/membrane_topology_audit_20261205/embeddings"
+run_check membrane_summary "$PY" tools/summarize_membrane_topology.py \
+  --runs "$DATA_ROOT/membrane_topology_audit_20261205/seed20261205/results.json" \
+          "$DATA_ROOT/membrane_topology_audit_20261205/seed20261206/results.json" \
+          "$DATA_ROOT/membrane_topology_audit_20261205/seed20261207/results.json" \
+  --out "$OUT_DIR/membrane_robustness_summary.json"
 run_check framework_case_studies "$PY" tools/run_framework_case_studies.py \
   --rna-result "$DATA_ROOT/temporal_pdb_locked_20261204/external_results_full_readout.json.gz" \
   --protein-result "$OUT_DIR/protein_robustness_summary_consolidated.json" \
+  --membrane-result "$OUT_DIR/membrane_robustness_summary_consolidated.json" \
   --out "$OUT_DIR/scientific_feature_audit_case_studies.json"
 
 "$PY" - "$OUT_DIR" <<'PY'
