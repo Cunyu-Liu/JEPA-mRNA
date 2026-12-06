@@ -155,6 +155,11 @@ run_check sfca_benchmark "$PY" tools/build_sfca_benchmark.py \
   --membrane-provenance "$DATA_ROOT/membrane_topology_audit_20261205/data/provenance.json" \
   --stratum-result "$OUT_DIR/earlier_pdb_stratum_prediction.json" \
   --out "$OUT_DIR/SFCA_BENCHMARK.json"
+run_check feature_audit_atlas "$PY" tools/summarize_feature_audit_atlas.py \
+  --data-root "$DATA_ROOT" \
+  --benchmark "$OUT_DIR/SFCA_BENCHMARK.json" \
+  --out-json "$OUT_DIR/feature_audit_atlas.json" \
+  --out-md "$OUT_DIR/feature_audit_atlas.md"
 
 "$PY" - "$OUT_DIR" <<'PY'
 import json
