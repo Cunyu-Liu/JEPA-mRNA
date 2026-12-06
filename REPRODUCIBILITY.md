@@ -61,7 +61,7 @@ A zero exit code means every check passed. A non-zero exit code means at least o
 
 1. Build the C-accelerated Nussinov decoder and run its reference-equivalence test.
 2. All audit unit tests under `tools/test_*.py`.
-3. Full-dimensional RNA probe readback, including source-label reconstruction, optimization gradients, endpoint counts and paired family bootstrap.
+3. Full-dimensional RNA probe readback for both BPfold and Turner features, including source-label reconstruction, optimization gradients, endpoint counts and paired family bootstrap.
 4. Locked temporal PDB readback for both projected-pair and raw-chemical-pair references.
 5. Earlier experimental PDB cohort readback.
 6. Capacity-aware gating readback.

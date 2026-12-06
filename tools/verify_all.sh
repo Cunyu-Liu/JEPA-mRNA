@@ -65,6 +65,10 @@ run_check full_embedding_probe "$PY" tools/verify_full_embedding_probe.py \
   --fit "$DATA_ROOT/family_motif_probe_20261204/probe.json.gz" \
   --confirmation "$DATA_ROOT/family_motif_probe_20261204/confirmation.json.gz" \
   --max-gradient 2.5e-7
+run_check turner_full_embedding_probe "$PY" tools/verify_full_embedding_probe.py \
+  --result "$DATA_ROOT/turner_full_embedding_probe_20261207/result.json.gz" \
+  --fit "$DATA_ROOT/family_motif_probe_20261204/probe.json.gz" \
+  --confirmation "$DATA_ROOT/family_motif_probe_20261204/confirmation.json.gz"
 run_check temporal_full_readout "$PY" tools/verify_temporal_full_readout.py \
   --panel "$DATA_ROOT/temporal_pdb_locked_20261204"
 run_check earlier_full_readout "$PY" tools/verify_full_readout_cohort.py \
