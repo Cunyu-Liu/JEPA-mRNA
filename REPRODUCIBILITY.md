@@ -78,6 +78,7 @@ A zero exit code means every check passed. A non-zero exit code means at least o
 17. Regeneration of the preregistered earlier-cohort stratum prediction test.
 18. Regeneration of the machine-readable SFCA benchmark manifest, including the P1/P2 stratum predictions.
 19. Rfam family-coverage audit for the locked temporal PDB panels, including the preregistered 50% design gate.
+20. Independent readback of the six-cluster DMS reactivity leave-one-cluster-out pilot and its negative/inconclusive verdict.
 
 ## Retraining dependency
 

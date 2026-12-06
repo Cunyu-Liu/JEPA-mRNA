@@ -74,6 +74,9 @@ run_check msa_coverage "$PY" tools/audit_msa_coverage.py \
   --primary-tbl "$DATA_ROOT/msa_covariance_audit_20261207/primary_cmscan.tbl" \
   --sensitivity-tbl "$DATA_ROOT/msa_covariance_audit_20261207/sensitivity_cmscan.tbl" \
   --out "$OUT_DIR/msa_coverage_audit.json"
+run_check dms_probe_readback "$PY" tools/verify_dms_probe.py \
+  --result "$DATA_ROOT/shape_audit_20261207/dms_probe.json" \
+  --out "$OUT_DIR/dms_probe_independent_verification.json"
 run_check temporal_full_readout "$PY" tools/verify_temporal_full_readout.py \
   --panel "$DATA_ROOT/temporal_pdb_locked_20261204"
 run_check earlier_full_readout "$PY" tools/verify_full_readout_cohort.py \
