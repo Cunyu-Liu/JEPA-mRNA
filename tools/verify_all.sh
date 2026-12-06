@@ -124,6 +124,10 @@ run_check framework_case_studies "$PY" tools/run_framework_case_studies.py \
   --protein-result "$OUT_DIR/protein_robustness_summary_consolidated.json" \
   --membrane-result "$OUT_DIR/membrane_robustness_summary_consolidated.json" \
   --out "$OUT_DIR/scientific_feature_audit_case_studies.json"
+run_check earlier_stratum_prediction "$PY" tools/analyze_earlier_stratum_prediction.py \
+  --reference "$DATA_ROOT/experimental_development_20240702_20250701/development_reference.jsonl" \
+  --predictions "$DATA_ROOT/experimental_development_20240702_20250701/full_readout_predictions" \
+  --out "$OUT_DIR/earlier_pdb_stratum_prediction.json"
 run_check sfca_benchmark "$PY" tools/build_sfca_benchmark.py \
   --rna-result "$DATA_ROOT/temporal_pdb_locked_20261204/external_results_full_readout.json.gz" \
   --protein-summary "$OUT_DIR/protein_robustness_summary.json" \
@@ -131,6 +135,7 @@ run_check sfca_benchmark "$PY" tools/build_sfca_benchmark.py \
   --membrane-summary "$OUT_DIR/membrane_robustness_summary.json" \
   --membrane-consolidated "$OUT_DIR/membrane_robustness_summary_consolidated.json" \
   --membrane-provenance "$DATA_ROOT/membrane_topology_audit_20261205/data/provenance.json" \
+  --stratum-result "$OUT_DIR/earlier_pdb_stratum_prediction.json" \
   --out "$OUT_DIR/SFCA_BENCHMARK.json"
 
 "$PY" - "$OUT_DIR" <<'PY'

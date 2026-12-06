@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--membrane-summary", type=Path, required=True)
     parser.add_argument("--membrane-consolidated", type=Path, required=True)
     parser.add_argument("--membrane-provenance", type=Path, required=True)
+    parser.add_argument("--stratum-result", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -31,6 +32,7 @@ def main():
     membrane_summary = load_json(args.membrane_summary)
     membrane = load_json(args.membrane_consolidated)
     provenance = load_json(args.membrane_provenance)
+    stratum_result = load_json(args.stratum_result) if args.stratum_result else None
 
     rna_methods = rna["panels"]["primary"]["pairs"]["methods"]
     rna_effects = {
@@ -73,6 +75,7 @@ def main():
                 "effects": rna_effects,
                 "verdict": classify_effects(rna_effects, 0.02),
                 "strong_model_utilization": "no practical gain detected for four tested mechanisms at threshold 0.02",
+                "preregistered_stratum_predictions": stratum_result["predictions"] if stratum_result else None,
             },
             {
                 "id": "protein_hydrophobic_moment_ss",
