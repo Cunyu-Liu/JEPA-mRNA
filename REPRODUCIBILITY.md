@@ -13,7 +13,7 @@ The reference environment is the computation server used for the experiments:
 - pytest 9.1.1
 - NVIDIA GeForce RTX 5090
 
-The exact Git commit, branch, dirty state, Python packages and GPU are recorded in `VERIFICATION_SUMMARY.json` each time `tools/verify_all.sh` runs.
+The exact Git commit, branch, dirty state, Python packages and GPU are recorded in `VERIFICATION_SUMMARY.json` each time `tools/verify_all.sh` runs. The current verified commit is `447b2d2df1494dd35d69259ccd0a8adccef586a5`; the fresh verification run contains 115 unit tests and 22 readback/analysis checks.
 
 ## Data and artifact roots
 
@@ -46,10 +46,11 @@ The protein CSV files and ESM embeddings are not redistributed because the datas
 From the repository root on the computation server:
 
 ```bash
+OUT_DIR="$DATA_ROOT/verification_$(date +%Y%m%d_%H%M%S)" \
 PYTHONDONTWRITEBYTECODE=1 bash tools/verify_all.sh
 ```
 
-The script runs serially to avoid GPU contention and writes:
+If `OUT_DIR` is omitted, the script now creates a timestamped directory under `DATA_ROOT` instead of overwriting a previous verification run. The script runs serially to avoid GPU contention and writes:
 
 - `VERIFICATION_SUMMARY.json`: command status, environment and provenance.
 - `*.log`: complete stdout/stderr for each check.
@@ -72,7 +73,12 @@ A zero exit code means every check passed. A non-zero exit code means at least o
 12. Readback of all three membrane-topology seeds.
 13. Regeneration of the membrane-topology robustness summary.
 14. Regeneration of the cross-task framework case-study verdicts.
-15. Regeneration of the machine-readable SFCA benchmark manifest.
+15. Regeneration of the preregistered earlier-cohort stratum prediction test.
+16. Regeneration of the machine-readable SFCA benchmark manifest, including the P1/P2 stratum predictions.
+
+## Retraining dependency
+
+The verification suite is self-contained with respect to the saved predictions and labels. Full retraining or embedding extraction is different: the original RNA probe scripts import `rnajepa` from `/home/rna_jev_xens2_dualview_round56/src`, which is outside this repository. A clean retraining environment must add that source tree to `PYTHONPATH` or vendor a pinned copy. The verification suite does not require this external dependency.
 
 ## Optional protein robustness reruns
 

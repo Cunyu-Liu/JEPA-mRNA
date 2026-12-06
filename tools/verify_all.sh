@@ -3,7 +3,7 @@ set -u
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DATA_ROOT="${DATA_ROOT:-/teams/HoulabData_1788502323/liucunyu/foldnar}"
-OUT_DIR="${OUT_DIR:-$DATA_ROOT/verification_20261205}"
+OUT_DIR="${OUT_DIR:-$DATA_ROOT/verification_$(date +%Y%m%d_%H%M%S)}"
 PY="${PY:-/root/miniconda3/envs/lucaone_cu128/bin/python}"
 
 mkdir -p "$OUT_DIR"
