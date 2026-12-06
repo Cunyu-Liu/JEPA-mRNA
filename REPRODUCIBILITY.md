@@ -78,7 +78,26 @@ A zero exit code means every check passed. A non-zero exit code means at least o
 
 ## Retraining dependency
 
-The verification suite is self-contained with respect to the saved predictions and labels. Full retraining or embedding extraction is different: the original RNA probe scripts import `rnajepa` from `/home/rna_jev_xens2_dualview_round56/src`, which is outside this repository. A clean retraining environment must add that source tree to `PYTHONPATH` or vendor a pinned copy. The verification suite does not require this external dependency.
+The verification suite is self-contained with respect to the saved predictions and labels. Full retraining or embedding extraction additionally requires the `rnajepa` package. The source is pinned to public commit `5b80abc4e77743ee0d8cafe6f5fed3a65c78099f` in `Cunyu-Liu/JEPA-mRNA`; the dependency is cloned into the ignored `.deps/` cache rather than vendored because the source repository does not declare a license.
+
+On the current computation server, use the existing pinned checkout:
+
+```bash
+export RNAJEPA_DIR=/home/rna_jev_xens2_dualview_round56
+bash tools/bootstrap_rnajepa.sh
+export PYTHONPATH="$RNAJEPA_DIR/src:$PWD/tools${PYTHONPATH:+:$PYTHONPATH}"
+python -c "from rnajepa.harness import valid_pair_mask; print(valid_pair_mask('AUGC').shape)"
+```
+
+On a clean machine, point `RNAJEPA_DIR` to the ignored cache and let the bootstrap script shallow-clone the pinned public branch:
+
+```bash
+export RNAJEPA_DIR="$PWD/.deps/rnajepa-source"
+bash tools/bootstrap_rnajepa.sh
+export PYTHONPATH="$RNAJEPA_DIR/src:$PWD/tools${PYTHONPATH:+:$PYTHONPATH}"
+```
+
+The bootstrap script verifies the exact commit and expected package layout. GitHub cloning timed out from the current server, so the clean-network clone path remains externally unverified; the existing pinned checkout path is verified. Redistribution of the dependency source requires separate permission; the script is provided for reproducibility, not as a license grant.
 
 ## Optional protein robustness reruns
 
