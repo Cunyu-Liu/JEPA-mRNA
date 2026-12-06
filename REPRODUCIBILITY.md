@@ -59,22 +59,24 @@ A zero exit code means every check passed. A non-zero exit code means at least o
 
 ## Checks
 
-1. All audit unit tests under `tools/test_*.py`.
-2. Full-dimensional RNA probe readback, including source-label reconstruction, optimization gradients, endpoint counts and paired family bootstrap.
-3. Locked temporal PDB readback for both projected-pair and raw-chemical-pair references.
-4. Earlier experimental PDB cohort readback.
-5. Capacity-aware gating readback.
-6. Family-balanced deep-head readback.
-7. Full-rank residual stacking readback.
-8. Protein per-protein and pooled-residue Q3 readback, including threshold sensitivity.
-9. Readback of all three fixed-epoch protein seeds.
-10. CASP12 and CASP13 external evaluation and readback.
-11. Regeneration of the protein robustness summary and consolidated verdict.
-12. Readback of all three membrane-topology seeds.
-13. Regeneration of the membrane-topology robustness summary.
-14. Regeneration of the cross-task framework case-study verdicts.
-15. Regeneration of the preregistered earlier-cohort stratum prediction test.
-16. Regeneration of the machine-readable SFCA benchmark manifest, including the P1/P2 stratum predictions.
+1. Build the C-accelerated Nussinov decoder and run its reference-equivalence test.
+2. All audit unit tests under `tools/test_*.py`.
+3. Full-dimensional RNA probe readback, including source-label reconstruction, optimization gradients, endpoint counts and paired family bootstrap.
+4. Locked temporal PDB readback for both projected-pair and raw-chemical-pair references.
+5. Earlier experimental PDB cohort readback.
+6. Capacity-aware gating readback.
+7. Family-balanced deep-head readback.
+8. Full-rank residual stacking readback.
+9. Independent readback of the preregistered stratified-energy calibration pilot, including its negative verdict.
+10. Protein per-protein and pooled-residue Q3 readback, including threshold sensitivity.
+11. Readback of all three fixed-epoch protein seeds.
+12. CASP12 and CASP13 external evaluation and readback.
+13. Regeneration of the protein robustness summary and consolidated verdict.
+14. Readback of all three membrane-topology seeds.
+15. Regeneration of the membrane-topology robustness summary.
+16. Regeneration of the cross-task framework case-study verdicts.
+17. Regeneration of the preregistered earlier-cohort stratum prediction test.
+18. Regeneration of the machine-readable SFCA benchmark manifest, including the P1/P2 stratum predictions.
 
 ## Retraining dependency
 

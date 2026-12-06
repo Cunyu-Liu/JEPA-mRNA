@@ -58,6 +58,7 @@ payload = {
 (out_dir / "environment.json").write_text(json.dumps(payload, indent=2) + "\n")
 PY
 
+run_check dp_decode_build bash tools/build_dp_decode_c.sh
 run_check unit_tests "$PY" -m pytest -q -p no:cacheprovider tools/test_*.py
 run_check full_embedding_probe "$PY" tools/verify_full_embedding_probe.py \
   --result "$DATA_ROOT/full_embedding_motif_probe_20261204/result.json.gz" \
@@ -79,6 +80,11 @@ run_check family_balanced "$PY" tools/verify_family_balanced.py \
 run_check residual_stacking "$PY" tools/verify_full_readout_stack.py \
   --run "$DATA_ROOT/full_readout_stack_20261205/seed0" \
   --data "$DATA_ROOT/family_supervised_heads_20261204/development.jsonl"
+run_check stratified_energy_readback "$PY" tools/verify_stratified_calibration.py \
+  --data "$DATA_ROOT/family_supervised_heads_20261204/development.jsonl" \
+  --pairs "$DATA_ROOT/stratified_energy_calibration_20261206/seed0/development_pairs.json.gz" \
+  --gate "$DATA_ROOT/stratified_energy_calibration_20261206/seed0/development_gate.json" \
+  --out "$OUT_DIR/stratified_energy_independent_verification.json"
 run_check protein_readback "$PY" tools/verify_protein_ss_audit.py \
   --result "$DATA_ROOT/protein_ss_audit_20261205/results/results.json"
 run_check protein_fixed_seed0 "$PY" tools/verify_protein_ss_audit.py \
