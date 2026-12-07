@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 
-from scientific_feature_audit import classify_effects
+from scientific_feature_audit import RULE_VERSION, classify_effects
 
 
 def load_json(path):
@@ -49,11 +49,13 @@ def main():
     benchmark = {
         "schema_version": "1.0",
         "name": "Scientific Feature Complementarity Audit Benchmark",
-        "date": "2026-12-06",
+        "date": "2026-12-07",
         "verdict_rules": {
-            "complement": "all aligned-minus-control deltas >= minimum_effect and interval lower bounds > 0",
-            "redundant": "all intervals include 0 and upper bounds < minimum_effect",
+            "rule_version": RULE_VERSION,
+            "complement": "all aligned-minus-control deltas >= minimum_effect and interval lower bounds >= minimum_effect",
+            "redundant": "all intervals include 0, upper bounds < minimum_effect and lower bounds > -minimum_effect",
             "harmful": "at least one delta <= -minimum_effect and interval upper bound < 0",
+            "mixed": "at least one established gain and one established harm",
             "inconclusive": "all other cases",
         },
         "tasks": [
@@ -74,7 +76,7 @@ def main():
                                      for arm in ("full_readout_embedding", "full_readout_shuffled", "full_readout_aligned")},
                 "effects": rna_effects,
                 "verdict": classify_effects(rna_effects, 0.02),
-                "strong_model_utilization": "no practical gain detected for four tested mechanisms at threshold 0.02",
+                "strong_model_utilization": "no practical gain detected for four development mechanisms or the same-panel frozen-head diagnostic at threshold 0.02",
                 "preregistered_stratum_predictions": stratum_result["predictions"] if stratum_result else None,
             },
             {

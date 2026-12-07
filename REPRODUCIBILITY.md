@@ -13,7 +13,7 @@ The reference environment is the computation server used for the experiments:
 - pytest 9.1.1
 - NVIDIA GeForce RTX 5090
 
-The exact Git commit, branch, dirty state, Python packages and GPU are recorded in `VERIFICATION_SUMMARY.json` each time `tools/verify_all.sh` runs. The current verified commit is `447b2d2df1494dd35d69259ccd0a8adccef586a5`; the fresh verification run contains 115 unit tests and 22 readback/analysis checks.
+The exact Git commit, branch, dirty state, Python packages and GPU are recorded in `VERIFICATION_SUMMARY.json` each time `tools/verify_all.sh` runs. The current code commit is `f326ef03cf0489cfc5626d7ae07fb584fae7b651`; the full `verify_all.sh` run passed 126 unit tests and 29 readback/analysis checks (`all_passed=true`) in `verification_20261207_batch10/`. Focused batch10/11 tests additionally passed 108 checks with 1 skip across separate CPU runs.
 
 ## Data and artifact roots
 
@@ -124,6 +124,37 @@ done
 ```
 
 `CUBLAS_WORKSPACE_CONFIG=:4096:8` is required for deterministic CUDA backward passes in this environment. These runs are sensitivity analyses, not replacements for the original early-stopping result.
+
+## Batch 10/11 focused checks
+
+The same-panel frozen-head diagnostic, natural-convergence seed re-audit, verdict hardening and new-direction pilots have focused CPU tests:
+
+```bash
+export PY=/root/miniconda3/envs/lucaone_cu128/bin/python
+export PYTHONPATH=/home/rna_jev_xens2_dualview_round56:/home/rna_jev_xens2_dualview_round56/src:/home/rna_jev_xens2_dualview_round56/tools:$PWD/tools
+export PYTHONDONTWRITEBYTECODE=1
+
+$PY -m pytest -q -p no:cacheprovider \
+  tools/batch10_frozen_transfer/test_diagnose_frozen_transfer.py \
+  tools/batch10_seed_convergence/test_seed_convergence_reaudit.py \
+  tools/batch10_verdict_patch/test_classify_effects_patch.py \
+  tools/batch10_verdict_patch/test_recompute_cross_seed_paired_ci.py \
+  tools/batch11_known_truth_calibration_pilot \
+  tools/batch11_homolog_transfer_harmful_pilot/test_batch11.py
+```
+
+The GPU same-panel diagnostic is read back independently without modifying the failed development gate:
+
+```bash
+BASE=/teams/HoulabData_1788502323/liucunyu/foldnar
+$PY tools/batch10_frozen_transfer/readback_frozen_transfer.py \
+  --run-dir "$BASE/diagnostic_frozen_transfer_20261207_gpu" \
+  --panel-root "$BASE/temporal_pdb_locked_20261204" \
+  --predictions-root "$BASE/temporal_pdb_locked_20261204/frozen_predictions" \
+  --heads-root "$BASE/family_supervised_heads_20261204" --seed 0
+```
+
+The new-direction pilots are preregistered and write independent output directories. Their real-data runs must use CUDA; the test fixtures may run on CPU but are not scientific results.
 
 ## Scope and limitations
 
