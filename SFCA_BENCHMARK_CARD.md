@@ -38,7 +38,7 @@ The machine-readable manifest is `交接文档/records/SFCA_BENCHMARK.json`. The
 PYTHONDONTWRITEBYTECODE=1 bash tools/verify_all.sh
 ```
 
-The standard suite runs 126 unit tests and 29 readback/analysis checks, including all three tasks, external cohorts, multi-seed summaries and benchmark-case regeneration. Focused batch10/11 tests add 108 passed checks with 1 skip across separate CPU runs.
+The standard suite runs 126 unit tests and 29 readback/analysis checks, including all three tasks, external cohorts, multi-seed summaries and benchmark-case regeneration. Focused batch10/11 tests add 109 passed checks with 1 skip across separate CPU runs.
 
 ## Limitations
 

@@ -13,7 +13,7 @@ The reference environment is the computation server used for the experiments:
 - pytest 9.1.1
 - NVIDIA GeForce RTX 5090
 
-The exact Git commit, branch, dirty state, Python packages and GPU are recorded in `VERIFICATION_SUMMARY.json` each time `tools/verify_all.sh` runs. The current code commit is `f326ef03cf0489cfc5626d7ae07fb584fae7b651`; the full `verify_all.sh` run passed 126 unit tests and 29 readback/analysis checks (`all_passed=true`) in `verification_20261207_batch10/`. Focused batch10/11 tests additionally passed 108 checks with 1 skip across separate CPU runs.
+The exact Git commit, branch, dirty state, Python packages and GPU are recorded in `VERIFICATION_SUMMARY.json` each time `tools/verify_all.sh` runs. The current code commit is `af3cbe631561e31778988c5875b99f97b14e87ca`; the full `verify_all.sh` run passed 126 unit tests and 29 readback/analysis checks (`all_passed=true`) in `verification_20261207_af3cbe6/`. Focused batch10/11 tests additionally passed 109 checks with 1 skip across separate CPU runs.
 
 ## Data and artifact roots
 

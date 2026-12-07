@@ -6,7 +6,7 @@
 
 ## 0. 复用声明（不重写科学逻辑）
 
-- 全维求解器：`family_full_embedding_motif_probe.fit_full / objective / evaluate_full / arm_features / prepare / project / save_projection / write_arm_checkpoint / read_arm_checkpoint / arm_checkpoint_path`（SEED=20261204、PENALTY=1e-3、TOL=1e-7、WIDTH=2560、36 几何截距、非 embedding 臂固定 +2 列）。转移特征恰为 **2 列**，原样进入该求解器；device 参数化，CPU 测试与 GPU 真实运行同一代码路径。**版本兼容**：OBJECTIVE_SCALE 为本地中间版镜像独有的 LBFGS 工程 rescaling 属性，远端最终版无该属性；runner 运行时从实际模块安全读取（getattr），manifest 记录实际值或缺失记 null（附 objective_scale_status），不伪造默认；科学协议（seed/L2/TOL/求解/解码/bootstrap）两版一致，不依赖该字段。
+- 全维求解器：`family_full_embedding_motif_probe.fit_full / objective / evaluate_full / arm_features / prepare / project / save_projection`（SEED=20261204、PENALTY=1e-3、TOL=1e-7、WIDTH=2560、36 几何截距、非 embedding 臂固定 +2 列）。转移特征恰为 **2 列**，原样进入该求解器；device 参数化，CPU 测试与 GPU 真实运行同一代码路径。**版本兼容**：OBJECTIVE_SCALE 为本地中间版镜像独有的 LBFGS 工程 rescaling 属性，远端最终版无该属性；runner 运行时从实际模块安全读取（getattr），manifest 记录实际值或缺失记 null（附 objective_scale_status），不伪造默认；科学协议（seed/L2/TOL/求解/解码/bootstrap）两版一致，不依赖该字段。**checkpoint 兼容（v4）**：远端最终版亦无 arm_checkpoint_path / write_arm_checkpoint / read_arm_checkpoint；pilot 在 `_common.py` 内实现最小本地原子 checkpoint 路径/读写函数，逐字段复现注册 schema（seed/l2/tol/arm + 实际 objective_scale 或缺省）、tmp+replace 原子写、resume 校验语义不变；不修改正式求解器，独立回读规则不变。
 - 数据划分：`--fit family_probe.json.gz`（train 384 / dev 192）+ `--confirmation family_confirmation.json.gz`（hold/confirm 154），经 `family_embedding_motif_probe.load_rows / read_embeddings / read_json` 读取，与 2026-12-04 全维探针完全同一划分（本地核对：交接文档/records/2026-12-03_bprna_review/family_embedding.json.gz splits = 384/192/154）。
 - 解码：`evaluate_full` 内部 `rnajepa.harness.nussinov_map + valid_pair_mask`（MAP 解码，与正式探针一致）。
 - bootstrap：`family_motif_probe.compare`（家族配对、10000 次、seed 20261204）。
@@ -50,7 +50,7 @@
 - Bio 不可导入 → 报错退出（BIOPYTHON_UNAVAILABLE_ABORT，无静默降级）。
 - 供体与查询同家族 / train 供体=自身（LOO 后池空）/ 供体不在 train 池 → 立即报错。
 - confirm 中覆盖度 <0.5 的查询占比 >50% → 打 weak_alignment_instrument 旗标，继续运行但结果必须带旗标引用。
-- 求解器 ENGINEERING_STAGNATION / 非有限目标 / checkpoint 协议字段（arm/seed/l2/tol；objective_scale 仅当求解器模块版本含该属性时校验）或特征哈希不符 → 报错退出（复用 read_arm_checkpoint 并扩展 feature_hashes 校验）。
+- 求解器 ENGINEERING_STAGNATION / 非有限目标 / checkpoint 协议字段（arm/seed/l2/tol；objective_scale 仅当求解器模块版本含该属性时校验）或特征哈希不符 → 报错退出（pilot 本地 read_arm_checkpoint 复现注册校验语义，并扩展 feature_hashes 校验）。
 - 独立回读任一 check 失败 → 退出码 1，结果不得引用。
 
 ## 5. 独立回读（readback_batch11.py）
@@ -76,6 +76,16 @@ preregistration.json 记录本目录全部实现文件的 sha256 与全部构造
 - P3 不成立而 P2 成立：危害存在但与同源强度无关 → 危害更可能来自一般特征噪声/容量效应，解释时不得声称"同源误导"。
 - 本 pilot 不承诺 SOTA、不承诺任何评分；允许失败。
 
-## 9. 文件与命令
+## 9. 真实数据供体覆盖预检（2026-12-07）
+
+在拟合任何 GPU 模型前，仅用真实 TR1c 划分和供体比对器做 CPU 预检：
+
+- confirm154 覆盖中位数 0.9451，最低 0.7619，覆盖<0.5 比例为 0。
+- 供体一致度中位数 0.5070，范围 0.4286–0.6812。
+- train/dev/confirm 同家族供体数均为 0。
+
+覆盖门通过；一致度范围较窄，P3 的剂量–反应检验可能功效有限，但预注册判据不变。证据：`交接文档/records/homolog_transfer_harmful_pilot_20261207/donor_coverage.json`。
+
+## 10. 文件与命令
 
 见 README_HANDOFF.md（测试命令与结果、精确远端运行命令、smoke 结果、未知项清单）。
