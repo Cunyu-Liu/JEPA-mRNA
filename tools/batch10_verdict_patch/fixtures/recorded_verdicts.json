@@ -1,0 +1,2126 @@
+{
+  "generated": "2026-12-07",
+  "generator": "batch10_verdict_patch/build_fixtures.py",
+  "n_entries": 85,
+  "entries": [
+    {
+      "id": "benchmark/rna_motif_energy",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/SFCA_BENCHMARK.json",
+      "effects": {
+        "representation_only": {
+          "delta": 0.09787880469202406,
+          "ci95": [
+            0.057992890570853654,
+            0.14074047939497555
+          ]
+        },
+        "shuffled": {
+          "delta": 0.08674191638214171,
+          "ci95": [
+            0.049157053035243405,
+            0.1293732307779973
+          ]
+        }
+      },
+      "threshold": 0.02,
+      "expected_original": "complement",
+      "derived": false
+    },
+    {
+      "id": "benchmark/protein_hydrophobic_moment_ss",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/SFCA_BENCHMARK.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00022733098090758824,
+          "ci95": [
+            -0.000631129894058133,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019247120919082812,
+          "ci95": [
+            -0.0006337689463006931,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "benchmark/membrane_hydrophobic_moment_tmd",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/SFCA_BENCHMARK.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.00040822654416232195,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003688271044134923,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "case_studies/protein_ss_audit_20261205/rna_motif_energy",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/scientific_feature_audit_case_studies.json",
+      "effects": {
+        "representation_only": {
+          "delta": 0.09787880469202406,
+          "ci95": [
+            0.057992890570853654,
+            0.14074047939497555
+          ]
+        },
+        "shuffled": {
+          "delta": 0.08674191638214171,
+          "ci95": [
+            0.049157053035243405,
+            0.1293732307779973
+          ]
+        }
+      },
+      "threshold": 0.02,
+      "expected_original": "complement",
+      "derived": false
+    },
+    {
+      "id": "case_studies/protein_ss_audit_20261205/protein_hydrophobic_moment",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/scientific_feature_audit_case_studies.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00022733098090758824,
+          "ci95": [
+            -0.000631129894058133,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019247120919082812,
+          "ci95": [
+            -0.0006337689463006931,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/protein_ss_audit_20261205/per_protein/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00022733098090758824,
+          "ci95": [
+            -0.000631129894058133,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019247120919082812,
+          "ci95": [
+            -0.0006337689463006931,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/protein_ss_audit_20261205/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00022733098090758824,
+          "ci95": [
+            -0.000631129894058133,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019247120919082812,
+          "ci95": [
+            -0.0006337689463006931,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/protein_ss_audit_20261205/per_protein/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00022733098090758824,
+          "ci95": [
+            -0.000631129894058133,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019247120919082812,
+          "ci95": [
+            -0.0006337689463006931,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/protein_ss_audit_20261205/per_protein/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00022733098090758824,
+          "ci95": [
+            -0.000631129894058133,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019247120919082812,
+          "ci95": [
+            -0.0006337689463006931,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/protein_ss_audit_20261205/pooled_residue/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00027357561003883376,
+          "ci95": [
+            -0.00045905059989567027,
+            0.0009320118240306034
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00014142467976583785,
+          "ci95": [
+            -0.0005772909059294035,
+            0.0007789949573987132
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/protein_ss_audit_20261205/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00027357561003883376,
+          "ci95": [
+            -0.00045905059989567027,
+            0.0009320118240306034
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00014142467976583785,
+          "ci95": [
+            -0.0005772909059294035,
+            0.0007789949573987132
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/protein_ss_audit_20261205/pooled_residue/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00027357561003883376,
+          "ci95": [
+            -0.00045905059989567027,
+            0.0009320118240306034
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00014142467976583785,
+          "ci95": [
+            -0.0005772909059294035,
+            0.0007789949573987132
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/protein_ss_audit_20261205/pooled_residue/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00027357561003883376,
+          "ci95": [
+            -0.00045905059989567027,
+            0.0009320118240306034
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00014142467976583785,
+          "ci95": [
+            -0.0005772909059294035,
+            0.0007789949573987132
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "case_studies/membrane_topology_audit_20261205/rna_motif_energy",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/scientific_feature_audit_case_studies.json",
+      "effects": {
+        "representation_only": {
+          "delta": 0.09787880469202406,
+          "ci95": [
+            0.057992890570853654,
+            0.14074047939497555
+          ]
+        },
+        "shuffled": {
+          "delta": 0.08674191638214171,
+          "ci95": [
+            0.049157053035243405,
+            0.1293732307779973
+          ]
+        }
+      },
+      "threshold": 0.02,
+      "expected_original": "complement",
+      "derived": false
+    },
+    {
+      "id": "case_studies/membrane_topology_audit_20261205/protein_hydrophobic_moment",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/scientific_feature_audit_case_studies.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00022733098090758824,
+          "ci95": [
+            -0.000631129894058133,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019247120919082812,
+          "ci95": [
+            -0.0006337689463006931,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "case_studies/membrane_topology_audit_20261205/membrane_hydrophobic_moment",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/scientific_feature_audit_case_studies.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.00040822654416232195,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003688271044134923,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/membrane_topology_audit_20261205/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.00040822654416232195,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003688271044134923,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/membrane_topology_audit_20261205/per_protein/0.01",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.00040822654416232195,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003688271044134923,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/membrane_topology_audit_20261205/per_protein/0.015",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.00040822654416232195,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003688271044134923,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.015,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/membrane_topology_audit_20261205/per_protein/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.00040822654416232195,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003688271044134923,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "consolidated/membrane_topology_audit_20261205/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004467375468451736,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003114715352627491,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "consolidated/membrane_topology_audit_20261205/pooled_residue/0.01",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004467375468451736,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003114715352627491,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "consolidated/membrane_topology_audit_20261205/pooled_residue/0.015",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004467375468451736,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003114715352627491,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.015,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "consolidated/membrane_topology_audit_20261205/pooled_residue/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/robustness_summary_consolidated.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004467375468451736,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0003114715352627491,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261205/per_protein/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261205/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.0004099929693247664,
+          "ci95": [
+            -0.0001899781201051296,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019172183849926956,
+          "ci95": [
+            -0.00040642846763839114,
+            0.0007860211270639381
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261205/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261205/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.0004099929693247664,
+          "ci95": [
+            -0.0001899781201051296,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019172183849926956,
+          "ci95": [
+            -0.00040642846763839114,
+            0.0007860211270639381
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261205/per_protein/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261205/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.0004099929693247664,
+          "ci95": [
+            -0.0001899781201051296,
+            0.0010133578859905007
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019172183849926956,
+          "ci95": [
+            -0.00040642846763839114,
+            0.0007860211270639381
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261205/pooled_residue/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261205/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.0004938271604938271,
+          "ci95": [
+            4.868718483741959e-05,
+            0.0009320118240306034
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019474873934967834,
+          "ci95": [
+            -0.00022952529994783508,
+            0.0006120674665275604
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261205/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261205/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.0004938271604938271,
+          "ci95": [
+            4.868718483741959e-05,
+            0.0009320118240306034
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019474873934967834,
+          "ci95": [
+            -0.00022952529994783508,
+            0.0006120674665275604
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261205/pooled_residue/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261205/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.0004938271604938271,
+          "ci95": [
+            4.868718483741959e-05,
+            0.0009320118240306034
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00019474873934967834,
+          "ci95": [
+            -0.00022952529994783508,
+            0.0006120674665275604
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261205/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261205.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005353533609739409,
+          "ci95": [
+            -4.0955670800238507e-05,
+            0.0011216340331606284
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 6.995759071410661e-05,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0007073142534655993
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261205/per_protein/0.01",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261205.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005353533609739409,
+          "ci95": [
+            -4.0955670800238507e-05,
+            0.0011216340331606284
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 6.995759071410661e-05,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0007073142534655993
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261205/per_protein/0.015",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261205.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005353533609739409,
+          "ci95": [
+            -4.0955670800238507e-05,
+            0.0011216340331606284
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 6.995759071410661e-05,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0007073142534655993
+          ]
+        }
+      },
+      "threshold": 0.015,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261205/per_protein/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261205.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005353533609739409,
+          "ci95": [
+            -4.0955670800238507e-05,
+            0.0011216340331606284
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 6.995759071410661e-05,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0007073142534655993
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261205/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261205.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0003889654702395884,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0007295583189178416
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00014444841763916472,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0005160753256342325
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261205/pooled_residue/0.01",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261205.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0003889654702395884,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0007295583189178416
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00014444841763916472,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0005160753256342325
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261205/pooled_residue/0.015",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261205.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0003889654702395884,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0007295583189178416
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00014444841763916472,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0005160753256342325
+          ]
+        }
+      },
+      "threshold": 0.015,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261205/pooled_residue/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261205.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0003889654702395884,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0007295583189178416
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00014444841763916472,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0005160753256342325
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane_verification/seed20261205/per_protein",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/verification/seed20261205.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005353533609739409,
+          "ci95": [
+            -4.0955670800238507e-05,
+            0.0011216340331606284
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 6.995759071410661e-05,
+          "ci95": [
+            -0.0005980937376110625,
+            0.0007073142534655993
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane_verification/seed20261205/pooled_residue",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/verification/seed20261205.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0003889654702395884,
+          "ci95": [
+            4.6848208920885504e-05,
+            0.0007295583189178416
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00014444841763916472,
+          "ci95": [
+            -0.0002323448856921345,
+            0.0005160753256342325
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261206/per_protein/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00032854308140371324,
+          "ci95": [
+            -0.0002446388577306406,
+            0.0009109566225163716
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00047812395414822587,
+          "ci95": [
+            -0.00012617687261386325,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261206/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00032854308140371324,
+          "ci95": [
+            -0.0002446388577306406,
+            0.0009109566225163716
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00047812395414822587,
+          "ci95": [
+            -0.00012617687261386325,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261206/per_protein/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00032854308140371324,
+          "ci95": [
+            -0.0002446388577306406,
+            0.0009109566225163716
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00047812395414822587,
+          "ci95": [
+            -0.00012617687261386325,
+            0.0010829276493678729
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261206/pooled_residue/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00029907842114414884,
+          "ci95": [
+            -0.00015301686663189012,
+            0.0007581290210398192
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00034081029386193705,
+          "ci95": [
+            -0.00010432968179447049,
+            0.0007789949573987132
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261206/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00029907842114414884,
+          "ci95": [
+            -0.00015301686663189012,
+            0.0007581290210398192
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00034081029386193705,
+          "ci95": [
+            -0.00010432968179447049,
+            0.0007789949573987132
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261206/pooled_residue/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261206/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 0.00029907842114414884,
+          "ci95": [
+            -0.00015301686663189012,
+            0.0007581290210398192
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": 0.00034081029386193705,
+          "ci95": [
+            -0.00010432968179447049,
+            0.0007789949573987132
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261206/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261206.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 6.594500987633343e-05,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0007263413592584478
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00029491414687039124,
+          "ci95": [
+            -0.0003922115458642768,
+            0.0010025702374952949
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261206/per_protein/0.01",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261206.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 6.594500987633343e-05,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0007263413592584478
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00029491414687039124,
+          "ci95": [
+            -0.0003922115458642768,
+            0.0010025702374952949
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261206/per_protein/0.015",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261206.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 6.594500987633343e-05,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0007263413592584478
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00029491414687039124,
+          "ci95": [
+            -0.0003922115458642768,
+            0.0010025702374952949
+          ]
+        }
+      },
+      "threshold": 0.015,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261206/per_protein/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261206.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 6.594500987633343e-05,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0007263413592584478
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00029491414687039124,
+          "ci95": [
+            -0.0003922115458642768,
+            0.0010025702374952949
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261206/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261206.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004298890288202406,
+          "ci95": [
+            8.711766611924632e-05,
+            0.0007697055948517771
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00047278407171635894,
+          "ci95": [
+            8.55365795521923e-05,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261206/pooled_residue/0.01",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261206.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004298890288202406,
+          "ci95": [
+            8.711766611924632e-05,
+            0.0007697055948517771
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00047278407171635894,
+          "ci95": [
+            8.55365795521923e-05,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261206/pooled_residue/0.015",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261206.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004298890288202406,
+          "ci95": [
+            8.711766611924632e-05,
+            0.0007697055948517771
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00047278407171635894,
+          "ci95": [
+            8.55365795521923e-05,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.015,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261206/pooled_residue/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261206.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004298890288202406,
+          "ci95": [
+            8.711766611924632e-05,
+            0.0007697055948517771
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00047278407171635894,
+          "ci95": [
+            8.55365795521923e-05,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane_verification/seed20261206/per_protein",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/verification/seed20261206.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 6.594500987633343e-05,
+          "ci95": [
+            -0.0005489629807058584,
+            0.0007263413592584478
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00029491414687039124,
+          "ci95": [
+            -0.0003922115458642768,
+            0.0010025702374952949
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane_verification/seed20261206/pooled_residue",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/verification/seed20261206.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0004298890288202406,
+          "ci95": [
+            8.711766611924632e-05,
+            0.0007697055948517771
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00047278407171635894,
+          "ci95": [
+            8.55365795521923e-05,
+            0.0008635004101033377
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261207/per_protein/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": -5.654310800571497e-05,
+          "ci95": [
+            -0.000631129894058133,
+            0.0005272184464073756
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": -9.243216507501114e-05,
+          "ci95": [
+            -0.0006337689463006931,
+            0.00044984656946314185
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261207/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": -5.654310800571497e-05,
+          "ci95": [
+            -0.000631129894058133,
+            0.0005272184464073756
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": -9.243216507501114e-05,
+          "ci95": [
+            -0.0006337689463006931,
+            0.00044984656946314185
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261207/per_protein/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": -5.654310800571497e-05,
+          "ci95": [
+            -0.000631129894058133,
+            0.0005272184464073756
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": -9.243216507501114e-05,
+          "ci95": [
+            -0.0006337689463006931,
+            0.00044984656946314185
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261207/pooled_residue/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 2.782124847852545e-05,
+          "ci95": [
+            -0.00045905059989567027,
+            0.0005007824726134585
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": -0.00011128499391410191,
+          "ci95": [
+            -0.0005772909059294035,
+            0.0003477656059815684
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261207/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 2.782124847852545e-05,
+          "ci95": [
+            -0.00045905059989567027,
+            0.0005007824726134585
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": -0.00011128499391410191,
+          "ci95": [
+            -0.0005772909059294035,
+            0.0003477656059815684
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_fixed11/seed20261207/pooled_residue/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/robustness_fixed11_seed20261207/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": 2.782124847852545e-05,
+          "ci95": [
+            -0.00045905059989567027,
+            0.0005007824726134585
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": -0.00011128499391410191,
+          "ci95": [
+            -0.0005772909059294035,
+            0.0003477656059815684
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261207/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261207.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0006233812616366915,
+          "ci95": [
+            -0.00011497153661350883,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0007416095756559791,
+          "ci95": [
+            4.0270923442361904e-05,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261207/per_protein/0.01",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261207.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0006233812616366915,
+          "ci95": [
+            -0.00011497153661350883,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0007416095756559791,
+          "ci95": [
+            4.0270923442361904e-05,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261207/per_protein/0.015",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261207.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0006233812616366915,
+          "ci95": [
+            -0.00011497153661350883,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0007416095756559791,
+          "ci95": [
+            4.0270923442361904e-05,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.015,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261207/per_protein/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261207.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0006233812616366915,
+          "ci95": [
+            -0.00011497153661350883,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0007416095756559791,
+          "ci95": [
+            4.0270923442361904e-05,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261207/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261207.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005213581414756918,
+          "ci95": [
+            0.00018046776732332515,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00031718211643272376,
+          "ci95": [
+            -6.649764811867408e-05,
+            0.0006958728420878996
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261207/pooled_residue/0.01",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261207.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005213581414756918,
+          "ci95": [
+            0.00018046776732332515,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00031718211643272376,
+          "ci95": [
+            -6.649764811867408e-05,
+            0.0006958728420878996
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261207/pooled_residue/0.015",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261207.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005213581414756918,
+          "ci95": [
+            0.00018046776732332515,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00031718211643272376,
+          "ci95": [
+            -6.649764811867408e-05,
+            0.0006958728420878996
+          ]
+        }
+      },
+      "threshold": 0.015,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane/seed20261207/pooled_residue/verdict",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/.gap_work/batch10_verdict_patch/data/membrane_seed20261207.results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005213581414756918,
+          "ci95": [
+            0.00018046776732332515,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00031718211643272376,
+          "ci95": [
+            -6.649764811867408e-05,
+            0.0006958728420878996
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane_verification/seed20261207/per_protein",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/verification/seed20261207.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0006233812616366915,
+          "ci95": [
+            -0.00011497153661350883,
+            0.0013609312154806911
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.0007416095756559791,
+          "ci95": [
+            4.0270923442361904e-05,
+            0.0014627810749331715
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "membrane_verification/seed20261207/pooled_residue",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/membrane_topology_audit_20261205/verification/seed20261207.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 458,
+          "delta": 0.0005213581414756918,
+          "ci95": [
+            0.00018046776732332515,
+            0.0008608230360496987
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 458,
+          "delta": 0.00031718211643272376,
+          "ci95": [
+            -6.649764811867408e-05,
+            0.0006958728420878996
+          ]
+        }
+      },
+      "threshold": 0.01,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "external/CASP12/per_protein/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP12_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 19,
+          "delta": -0.008409447832850936,
+          "ci95": [
+            -0.0136641310917823,
+            -0.0030913649626482962
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 19,
+          "delta": -0.008779643002645917,
+          "ci95": [
+            -0.014368956973899378,
+            -0.0028775655967228546
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "harmful",
+      "derived": false
+    },
+    {
+      "id": "external/CASP12/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP12_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 19,
+          "delta": -0.008409447832850936,
+          "ci95": [
+            -0.0136641310917823,
+            -0.0030913649626482962
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 19,
+          "delta": -0.008779643002645917,
+          "ci95": [
+            -0.014368956973899378,
+            -0.0028775655967228546
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "harmful",
+      "derived": false
+    },
+    {
+      "id": "external/CASP12/per_protein/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP12_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 19,
+          "delta": -0.008409447832850936,
+          "ci95": [
+            -0.0136641310917823,
+            -0.0030913649626482962
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 19,
+          "delta": -0.008779643002645917,
+          "ci95": [
+            -0.014368956973899378,
+            -0.0028775655967228546
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "harmful",
+      "derived": false
+    },
+    {
+      "id": "external/CASP12/pooled_residue/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP12_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 19,
+          "delta": -0.008667797248916526,
+          "ci95": [
+            -0.01432070849820991,
+            -0.003580177124552478
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 19,
+          "delta": -0.009421518748822308,
+          "ci95": [
+            -0.015451290748068587,
+            -0.00395703787450537
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "harmful",
+      "derived": false
+    },
+    {
+      "id": "external/CASP12/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP12_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 19,
+          "delta": -0.008667797248916526,
+          "ci95": [
+            -0.01432070849820991,
+            -0.003580177124552478
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 19,
+          "delta": -0.009421518748822308,
+          "ci95": [
+            -0.015451290748068587,
+            -0.00395703787450537
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "harmful",
+      "derived": false
+    },
+    {
+      "id": "external/CASP12/pooled_residue/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP12_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 19,
+          "delta": -0.008667797248916526,
+          "ci95": [
+            -0.01432070849820991,
+            -0.003580177124552478
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 19,
+          "delta": -0.009421518748822308,
+          "ci95": [
+            -0.015451290748068587,
+            -0.00395703787450537
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "harmful",
+      "derived": false
+    },
+    {
+      "id": "external/CASP13/per_protein/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP13_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 12,
+          "delta": 0.0015315885112406242,
+          "ci95": [
+            -0.006584667034499609,
+            0.00992962507377577
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 12,
+          "delta": 0.001712482261611914,
+          "ci95": [
+            -0.0064387544921135804,
+            0.010166699372820593
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "external/CASP13/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP13_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 12,
+          "delta": 0.0015315885112406242,
+          "ci95": [
+            -0.006584667034499609,
+            0.00992962507377577
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 12,
+          "delta": 0.001712482261611914,
+          "ci95": [
+            -0.0064387544921135804,
+            0.010166699372820593
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "external/CASP13/per_protein/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP13_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 12,
+          "delta": 0.0015315885112406242,
+          "ci95": [
+            -0.006584667034499609,
+            0.00992962507377577
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 12,
+          "delta": 0.001712482261611914,
+          "ci95": [
+            -0.0064387544921135804,
+            0.010166699372820593
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "external/CASP13/pooled_residue/0.004",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP13_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 12,
+          "delta": -0.00419639110365086,
+          "ci95": [
+            -0.014267729752412925,
+            0.003776751993285774
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 12,
+          "delta": -0.0033571128829206886,
+          "ci95": [
+            -0.013008812421317666,
+            0.004616030214015946
+          ]
+        }
+      },
+      "threshold": 0.004,
+      "expected_original": "inconclusive",
+      "derived": false
+    },
+    {
+      "id": "external/CASP13/pooled_residue/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP13_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 12,
+          "delta": -0.00419639110365086,
+          "ci95": [
+            -0.014267729752412925,
+            0.003776751993285774
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 12,
+          "delta": -0.0033571128829206886,
+          "ci95": [
+            -0.013008812421317666,
+            0.004616030214015946
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "external/CASP13/pooled_residue/0.006",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/external_results/original_CASP13_verification.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 12,
+          "delta": -0.00419639110365086,
+          "ci95": [
+            -0.014267729752412925,
+            0.003776751993285774
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 12,
+          "delta": -0.0033571128829206886,
+          "ci95": [
+            -0.013008812421317666,
+            0.004616030214015946
+          ]
+        }
+      },
+      "threshold": 0.006,
+      "expected_original": "redundant",
+      "derived": false
+    },
+    {
+      "id": "protein_early_stop/per_protein/0.005",
+      "source": "/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA-JEV/交接文档/records/protein_ss_audit_20261205/results/results.json",
+      "effects": {
+        "no_moment": {
+          "n_proteins": 509,
+          "delta": -0.00533984002049085,
+          "ci95": [
+            -0.00698186315246376,
+            -0.0037424761686841667
+          ]
+        },
+        "shuffled": {
+          "n_proteins": 509,
+          "delta": -0.005558111151316347,
+          "ci95": [
+            -0.0072085299336361874,
+            -0.003946917871193211
+          ]
+        }
+      },
+      "threshold": 0.005,
+      "expected_original": "harmful",
+      "derived": true
+    }
+  ]
+}

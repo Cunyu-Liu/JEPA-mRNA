@@ -1,0 +1,43 @@
+{
+  "preregistered_date": "2026-12-07",
+  "trial": "family_resnet_energy_r1",
+  "reference_seed": 0,
+  "planned_seeds": [1, 2],
+  "arms": ["no_energy", "aligned", "shuffled"],
+  "patience": 5,
+  "min_delta": 1e-05,
+  "optimizer": {"name": "AdamW", "lr": 0.0001, "weight_decay": 0.001},
+  "init_rule": "torch.manual_seed(seed); one EnergyHead prototype (FlatDecisionHead d_model=1280 d_z=128 resnet2d 4 blocks hidden 64, turner prior on); deepcopy per arm; energy coefficients start at zero",
+  "epoch_shuffle_seed_rule": "20261206 + 100000*seed + epoch",
+  "step_cap": null,
+  "convergence_rule": "Train until every arm reaches stale>=patience on the family-mean early_stop validation loss (MIN_DELTA=1e-5). Best checkpoint per arm = first epoch attaining that arm's minimum validation loss (existing trainer rule). No common fixed-step checkpoint is used; cross-arm contrasts are family-paired on the development cohort, each arm at its own validation-loss best.",
+  "data_sha256": {
+    "fit": "a2840770f33985a0c2526c513e659edc63d5bd3dbd1b8186f09aa412f3c30cb7",
+    "early_stop": "c6a6e9012c2cebe3297459b05e603b1ecb532252a9bb82ead9162886b393d5f2",
+    "development": "3bd4eaaa9841d7f03d66b948caecdb7e2cb1d02c8c76f17c6b83db5a29ad607d"
+  },
+  "data_rows": {"fit": 17866, "early_stop": 1653, "development": 4846},
+  "trainer_source_sha256": "f9c46402614be65dd79c0c5787c566398b6d19e5d55253af0b841f5e36f48abf",
+  "evaluate_source_sha256": "7ec8040044308060b8ba28bc16c67a7ebe55e61c33573abfd6ead382940fc5ab",
+  "effect_threshold": 0.02,
+  "cross_seed_criteria": {
+    "robust_positive": "every seed has delta_macro >= 0.02 and paired bootstrap ci95 lower bound > 0 (replicates the registered internal gate rule)",
+    "robust_negative": "every seed has delta_macro <= -0.02 and paired bootstrap ci95 upper bound < 0",
+    "direction_stable_subthreshold": "all seeds share the same nonzero sign of delta_macro but the robust criteria are not met",
+    "direction_unstable": "signs of delta_macro differ across seeds (or are zero)",
+    "early_peak_replication_flag": "all_seeds_all_arms_best_epoch_one reports whether the seed-0 pattern (best epoch 1 for every arm) replicates; it is a descriptive flag, not a pass/fail gate"
+  },
+  "stop_conditions": [
+    "preflight aborts before any training on seed-0 reuse, completed-output overwrite, data-hash drift, trainer-source drift, hyperparameter drift, or any step-cap token in the trainer source",
+    "the original trainer aborts on CUDA unavailability or nonfinite training/validation loss; no CPU fallback is used for science runs",
+    "training stops only by the patience rule; no manual step or epoch cap is introduced",
+    "post-training verification aborts the entry if convergence fields, stale trajectories, or arm checkpoint identities fail, or if the independent JSON readback mismatches",
+    "the summarizer refuses any seed lacking all_arms_converged status or a seed-matched development gate, and refuses a non-empty output directory"
+  ],
+  "expected_resources": {
+    "gpu": "1x RTX 5090 (32 GB); seed-0 peak allocated 3.82 GB; wait until the other project releases the GPU",
+    "wall_time_per_seed": "seed 0 ran 6 epochs x ~17 min ~= 1.8 h; budget <= 2.5 h per seed, ~5 h total for seeds 1 and 2",
+    "disk_per_seed": "~50 MB (resume.pt ~39 MB, three arm checkpoints ~3.3 MB each, logs); /teams free space fluctuates 50-140 GB",
+    "development_eval_per_seed": "a few minutes on GPU after convergence (4846 sequences, 346 families)"
+  }
+}

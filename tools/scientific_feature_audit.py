@@ -8,6 +8,9 @@ from typing import Any
 import numpy as np
 
 
+RULE_VERSION = "sfca-classify-2026-12-07-patch1"
+
+
 @dataclass
 class AuditSpec:
     name: str
@@ -57,11 +60,23 @@ def classify_effects(effects: dict[str, dict[str, Any]], minimum_effect: float) 
         return "inconclusive"
     deltas = {key: float(value["delta"]) for key, value in effects.items()}
     intervals = {key: value["ci95"] for key, value in effects.items()}
-    if all(deltas[key] >= minimum_effect and intervals[key][0] > 0 for key in effects):
+
+    def established_gain(key: str) -> bool:
+        return (deltas[key] >= minimum_effect and intervals[key][0] > 0
+                and intervals[key][0] >= minimum_effect)
+
+    def established_harm(key: str) -> bool:
+        return deltas[key] <= -minimum_effect and intervals[key][1] < 0
+
+    if all(established_gain(key) for key in effects):
         return "complement"
-    if any(deltas[key] <= -minimum_effect and intervals[key][1] < 0 for key in effects):
+    if any(established_gain(key) for key in effects) and any(established_harm(key) for key in effects):
+        return "mixed"
+    if any(established_harm(key) for key in effects):
         return "harmful"
-    if all(intervals[key][0] <= 0 <= intervals[key][1] and intervals[key][1] < minimum_effect
+    if all(intervals[key][0] <= 0 <= intervals[key][1]
+           and intervals[key][1] < minimum_effect
+           and intervals[key][0] > -minimum_effect
            for key in effects):
         return "redundant"
     return "inconclusive"

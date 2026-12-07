@@ -1,0 +1,96 @@
+{
+  "task": "batch11_homolog_transfer_harmful_positive_control",
+  "date": "2026-12-07",
+  "version": 4,
+  "scope_note": "task1 known-truth injection lives in batch11_known_truth_calibration_pilot; removed from this directory per parent instruction",
+  "seed": 20261204,
+  "l2": 0.001,
+  "gradient_tolerance": 1e-07,
+  "feature_width": 2560,
+  "extra_feature_columns": 2,
+  "bootstrap": {
+    "seed": 20261204,
+    "draws": 10000,
+    "unit": "family_paired"
+  },
+  "aligner": {
+    "backend": "Bio.Align.PairwiseAligner",
+    "mode": "global",
+    "match_score": 2.0,
+    "mismatch_score": -1.0,
+    "open_gap_score": -5.0,
+    "extend_gap_score": -1.0,
+    "source": "batch8/build_dms_pdb_panel.py"
+  },
+  "donor_pool": "384_train_family_representatives",
+  "train_donor_rule": "leave_one_out_self_excluded",
+  "tie_break": "max_score_then_min_sequence_id",
+  "identity_definition": "identical_aligned_columns / total_alignment_columns_including_gaps",
+  "coverage_definition": "aligned_query_positions / query_length",
+  "propensity": "binary_donor_paired_indicator; unmapped_query_positions_get_donor_global_paired_fraction",
+  "pair_features": "[t_i*t_j, (t_i+t_j)/2]",
+  "shuffle": {
+    "method": "scientific_feature_audit.stratified_permutation",
+    "strata": "36 chemistry x span groups",
+    "seed": "20261204 + source_row_index"
+  },
+  "predictions": {
+    "P1_train_apparent_complement": {
+      "metric": "train_in_sample aligned-embedding delta_macro",
+      "threshold": 0.02,
+      "direction": ">="
+    },
+    "P2_confirm_harmful_primary": {
+      "metric": "confirm154 aligned-embedding delta_macro",
+      "threshold": -0.02,
+      "direction": "<=",
+      "ci95_upper": "<0"
+    },
+    "P3_harm_increases_as_identity_drops": {
+      "median_split_ties": "family_id_lexicographic",
+      "low_half_delta": "<= high_half_delta - 0.01",
+      "spearman_rho": ">0",
+      "ci": "descriptive_only"
+    },
+    "P4_shuffle_relieves_harm": {
+      "metric": "confirm aligned-shuffled delta_macro",
+      "threshold": 0.0,
+      "direction": "<",
+      "ci95_upper": "<0"
+    }
+  },
+  "verdict_rules": {
+    "harmful_positive_control_confirmed": "P2 and P4",
+    "no_harmful_signal_at_observed_identities": "not P2",
+    "harmful_signal_P4_not_met": "P2 and not P4"
+  },
+  "stop_conditions": [
+    "BIOPYTHON_UNAVAILABLE_ABORT",
+    "SPLIT_VIOLATION_same_family_donor",
+    "empty_LOO_donor_pool",
+    "donor_outside_train_pool",
+    "weak_alignment_instrument_flag_if_confirm_coverage<0.5_fraction>0.5",
+    "ENGINEERING_STAGNATION_or_nonfinite_objective",
+    "checkpoint_protocol_or_feature_hash_mismatch (objective_scale checked only when the solver module defines it)",
+    "readback_any_check_failed_exit_1"
+  ],
+  "smoke_fixture": {
+    "embedding_seed": 5,
+    "low_rank": 16,
+    "noise": 0.01,
+    "scale": 0.05,
+    "sequence_source": "local 交接文档/records/2026-12-03_bprna_review/source_supervision/fit.jsonl.gz -> /teams/HoulabData_1788502323/liucunyu/foldnar/family_supervised_heads_20261204/fit.jsonl -> synthetic_fallback (seed 17 stem-loop, motif keys validated against key.energy); never silent",
+    "status": "mechanics_only_not_science"
+  },
+  "construction_sha256": {
+    "homolog_transfer_features.py": "f421265f2b0a3f3e4abf143a16862839aacab0d055e16400f91f3e5a51ebf5dd",
+    "run_homolog_transfer.py": "c69b974ca7640464044f84e3aa1459edc322da461d05159c6eb75b26accf3f09",
+    "readback_batch11.py": "4ea7a02eebe8713eafa0c076dde5d8160f7afc463f4b2a94b24dd9e524f792e3",
+    "_common.py": "b27275148e1af3cd1e4516c29ea156de9e23adbdddddbfeebcbd4d9eb0c8c009",
+    "_bootstrap.py": "1d02de780c2b9dfcd8e7714d63d5ad2726087240760c55841385a4ef9bcf8363",
+    "make_smoke_fixtures.py": "5e9b5805570029c568dc847e9aa01d4d47407a2ba4ab2e622e94d60935ee6a67"
+  },
+  "revision_note": "v4: pilot-local minimal atomic checkpoint helpers in _common.py (arm_checkpoint_path/write_arm_checkpoint/read_arm_checkpoint) reproduce the registered schema, atomic tmp+replace write and resume validation without depending on solver-module exports absent in the remote final version; objective_scale included only when the live module defines it; scientific runner logic, checkpoint JSON schema, resume semantics and independent readback rules unchanged",
+  "objective_scale_policy": "getattr(family_full_embedding_motif_probe, 'OBJECTIVE_SCALE', None) at runtime; manifest records actual value or null with objective_scale_status; readback compares against the live module attribute",
+  "checkpoint_policy": "pilot-local _common helpers; path <out>.arm-<arm>.json.gz; record fields seed/l2/gradient_tolerance/arm (+objective_scale iff module defines it) + payload; atomic tmp+replace; resume validates protocol fields and feature_hashes"
+}
