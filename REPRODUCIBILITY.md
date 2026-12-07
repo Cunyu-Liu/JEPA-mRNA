@@ -156,6 +156,19 @@ $PY tools/batch10_frozen_transfer/readback_frozen_transfer.py \
 
 The new-direction pilots are preregistered and write independent output directories. Their real-data runs must use CUDA; the test fixtures may run on CPU but are not scientific results.
 
+The RNA strong-head seed re-audit reuses the original trainer without a step cap:
+
+```bash
+BASE=/teams/HoulabData_1788502323/liucunyu/foldnar/family_supervised_heads_20261204
+for SEED in 1 2; do
+  $PY -u tools/batch10_seed_convergence/run_seed_convergence_reaudit.py --seed "$SEED"
+done
+$PY tools/batch10_seed_convergence/summarize_seed_convergence.py \
+  --seeds 0 1 2 --out "$BASE/seed_convergence_reaudit_20261207"
+```
+
+Run one seed at a time when sharing the GPU. A completed seed is protected from overwrite; `resume.pt` is the only supported continuation point.
+
 ## Scope and limitations
 
 - Local verification can recompute readback and verdict layers from saved predictions.
