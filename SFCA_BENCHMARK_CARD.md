@@ -14,7 +14,7 @@ The Scientific Feature Complementarity Audit (SFCA) benchmark tests whether a pl
 
 ## Controls
 
-Each task compares representation-only, aligned-feature and shuffled-feature arms. Shuffling preserves preregistered stratum marginals while disrupting placement. Protein tasks use fixed 11-epoch, three-seed final-checkpoint evaluation. RNA uses a deterministic full-dimensional solver and locked temporal external cohorts. A diagnostic frozen strong head was also evaluated on the same RNA temporal panel: aligned-minus-no-energy was −0.0146 and aligned-minus-shuffled was −0.0202, so the weak-readout complementarity did not transfer to that strong head. A second naturally converged training seed also failed the practical-gain threshold on the development panel (−0.0010 and +0.0005, respectively).
+Each task compares representation-only, aligned-feature and shuffled-feature arms. Shuffling preserves preregistered stratum marginals while disrupting placement. Protein tasks use fixed 11-epoch, three-seed final-checkpoint evaluation. RNA uses a deterministic full-dimensional solver and locked temporal external cohorts. A diagnostic frozen strong head was also evaluated on the same RNA temporal panel: aligned-minus-no-energy was −0.0146 and aligned-minus-shuffled was −0.0202, so the weak-readout complementarity did not transfer to that strong head. Three naturally converged training seeds also failed the practical-gain threshold on the development panel: aligned-minus-no-energy was direction-unstable across seeds, and aligned-minus-shuffled was direction-stable but far below 0.02.
 
 ## Preregistered prediction check
 
