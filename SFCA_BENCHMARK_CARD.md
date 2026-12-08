@@ -42,4 +42,4 @@ The standard suite runs 126 unit tests and 29 readback/analysis checks, includin
 
 ## Limitations
 
-SFCA currently covers three tasks and a small number of features. It does not estimate the prevalence of each verdict across machine learning or scientific domains. It does not establish physical causality, SOTA accuracy or universal feature utility. The protein secondary-structure data cannot be redistributed because their license is unclear.
+SFCA currently covers three tasks and eight audited feature–task cases. The homology-transfer pilot did not produce the intended harmful positive control, so no robust empirical harmful case is available. It does not estimate the prevalence of each verdict across machine learning or scientific domains. It does not establish physical causality, SOTA accuracy or universal feature utility. The protein secondary-structure data cannot be redistributed because their license is unclear.

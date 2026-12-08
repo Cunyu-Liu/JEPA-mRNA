@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -21,6 +22,8 @@ def main():
     stratified = load(root / "stratified_energy_calibration_20261206/seed0/independent_verification.json")
     msa = load(root / "msa_covariance_audit_20261207/coverage_audit.json")
     dms = load(root / "shape_audit_20261207/dms_probe_independent_verification.json")
+    with gzip.open(root / "homolog_transfer_harmful_pilot_20261207/result.json.gz", "rt", encoding="utf-8") as stream:
+        homolog = json.load(stream)
 
     rows = [
         {
@@ -93,12 +96,23 @@ def main():
             "practical_utilization": "not detected at delta=0.02",
             "limitation": "six clusters; intervals cross zero; low absolute F1",
         },
+        {
+            "feature": "Homology transfer",
+            "task": "RNA secondary structure",
+            "representation": "frozen RiNALMo-giga, full-rank linear readout",
+            "label_source": "TR1c family-disjoint dev/confirm; donor labels from train representatives",
+            "verdict": "fail_or_inconclusive",
+            "effect": (f"confirm {homolog['predictions']['P2_confirm_harmful_primary']['delta_macro']:+.5f} vs embedding; "
+                       f"{homolog['predictions']['P4_shuffle_relieves_harm']['delta_macro']:+.5f} vs shuffled; no harmful signal"),
+            "practical_utilization": "not detected; intended harmful positive control failed",
+            "limitation": "observed donor identities did not induce harm",
+        },
     ]
     counts = {}
     for row in rows:
         counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
     atlas = {
-        "schema_version": "scientific_feature_audit_atlas.v1",
+        "schema_version": "scientific_feature_audit_atlas.v2",
         "n_cases": len(rows),
         "verdict_counts": counts,
         "rows": rows,
