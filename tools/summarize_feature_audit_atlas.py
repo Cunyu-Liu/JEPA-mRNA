@@ -33,7 +33,7 @@ def main():
             "label_source": "TR1c database + temporal PDB/DSSR",
             "verdict": "complement",
             "effect": "+0.0979 / +0.0867 on temporal PDB",
-            "practical_utilization": "not detected in four tested strong-model mechanisms",
+            "practical_utilization": "not detected; mechanism dissection attributes the gap to capacity-driven redundancy",
             "limitation": "weak-readout absolute performance below strong baselines",
         },
         {
@@ -116,9 +116,22 @@ def main():
         "n_cases": len(rows),
         "verdict_counts": counts,
         "rows": rows,
+        "mechanism_dissection": {
+            "question": "Why does the strong head not utilize the probe-complementary BPfold signal?",
+            "preregistration": "docs/plans/2026-12-09-utilization-mechanism-dissection.md",
+            "hypotheses": [
+                {"name": "prior redundancy", "test": "E0 conditional probe; E1 prior-free head", "verdict": "rejected", "evidence": "BPfold complements given Turner +0.0551/+0.0596; prior-free head dev +0.0002, temporal +0.0007"},
+                {"name": "injection point", "test": "E2 pre-calibration BPfold prior", "verdict": "rejected", "evidence": "dev -0.0007; temporal +0.0018"},
+                {"name": "checkpoint selection", "test": "E3-lite final-epoch transfer", "verdict": "rejected", "evidence": "energy arms degrade at epoch 6; no-energy head OOD 0.6403->0.6568"},
+                {"name": "capacity-driven redundancy", "test": "positive score-energy probe", "verdict": "supported", "evidence": "deep score energy partial R2 0.021 < readout 0.046, but truth full R2 0.081 > 0.056"}
+            ],
+            "conclusion": "Probe complementarity need not transfer to a stronger model that extracts additional structure information from the same representation; the feature becomes marginally redundant rather than literally absorbed.",
+            "artifacts": "records/utilization_mechanism_20261209/ (E0 joint probe, E1/E2 gates and temporal transfers with independent readback, absorption_probe.json)",
+            "code_commits": ["a37cf35", "79e48b1", "7fcb166", "d1e8bb8"]
+        },
         "synthesis": [
             "Domain relevance does not imply incremental information after a foundation representation.",
-            "Information complementarity in a weak readout does not imply practical strong-model utilization.",
+            "Information complementarity in a weak readout does not imply practical strong-model utilization; a preregistered dissection attributes the gap to capacity-driven redundancy.",
             "Label independence, coverage and checkpoint selection can dominate apparent feature effects.",
             "A useful audit must preserve positive, redundant, harmful, inconclusive and design-underpowered outcomes.",
         ],
