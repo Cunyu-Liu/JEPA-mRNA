@@ -161,6 +161,22 @@ run_check feature_audit_atlas "$PY" tools/summarize_feature_audit_atlas.py \
   --out-json "$OUT_DIR/feature_audit_atlas.json" \
   --out-md "$OUT_DIR/feature_audit_atlas.md"
 
+run_check joint_probe_readback "$PY" tools/verify_joint_probe.py \
+  --result "$DATA_ROOT/joint_turner_bpfold_probe_20261209/result.json.gz" \
+  --fit "$DATA_ROOT/family_motif_probe_20261204/probe.json.gz" \
+  --confirmation "$DATA_ROOT/family_motif_probe_20261204/confirmation.json.gz" \
+  --out "$OUT_DIR/joint_probe_independent_verification.json"
+for MODE in e1 e2; do
+  for WEIGHTS in best final; do
+    run_check "prior_swap_transfer_${MODE}_${WEIGHTS}" "$PY" tools/readback_prior_swap_transfer.py \
+      --run-dir "$DATA_ROOT/utilization_mechanism_20261209/transfer_${MODE}_seed0_${WEIGHTS}" \
+      --panel-root "$DATA_ROOT/temporal_pdb_locked_20261204" \
+      --predictions-root "$DATA_ROOT/temporal_pdb_locked_20261204/frozen_predictions" \
+      --heads-root "$DATA_ROOT/utilization_mechanism_20261209" \
+      --mode "$MODE" --seed 0 --weights "$WEIGHTS"
+  done
+done
+
 "$PY" - "$OUT_DIR" <<'PY'
 import json
 import sys
