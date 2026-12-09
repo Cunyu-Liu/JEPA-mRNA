@@ -176,6 +176,9 @@ for MODE in e1 e2; do
       --mode "$MODE" --seed 0 --weights "$WEIGHTS"
   done
 done
+run_check capacity_gradient "$PY" tools/capacity_gradient_analysis.py \
+  --data-root "$DATA_ROOT" \
+  --out "$OUT_DIR/capacity_gradient.json"
 
 "$PY" - "$OUT_DIR" <<'PY'
 import json
