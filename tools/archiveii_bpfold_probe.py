@@ -101,6 +101,8 @@ def main():
     ap.add_argument("--shard", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--block", type=int, default=BLOCK)
+    ap.add_argument("--dataset", type=str, default="ArchiveII (archiveii_embok_clean)")
+    ap.add_argument("--protocol", type=str, default="archiveii_cross_dataset_full_rank_BPfold_complementarity")
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA_UNAVAILABLE_ABORT")
@@ -119,9 +121,9 @@ def main():
     del projected
     n_parameters = {arm: 36 + width + (0 if arm == "embedding" else 2) for arm in ARMS}
     n_candidates = {key: int(sum(rec["group"].numel() for rec in cohort)) for key, cohort in items.items()}
-    output = {"protocol": "archiveii_cross_dataset_full_rank_BPfold_complementarity",
+    output = {"protocol": args.protocol,
               "preregistration": "交接文档/docs/plans/2026-12-10-archiveii-cross-dataset-audit.md",
-              "dataset": "ArchiveII (archiveii_embok_clean)", "shard": str(args.shard),
+              "dataset": args.dataset, "shard": str(args.shard),
               "energy_table": str(TABLE), "embedding_dim": dim, "feature_width": width,
               "components": dim, "projection_rank": dim, "projected_variance_fraction": explained,
               "block_pairs": args.block, "seed": SEED, "l2": PENALTY, "gradient_tolerance": TOL,
