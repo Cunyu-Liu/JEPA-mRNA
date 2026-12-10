@@ -127,13 +127,14 @@ def main():
             ],
             "conclusion": "Probe complementarity need not transfer to a stronger model that extracts additional structure information from the same representation; the feature becomes marginally redundant rather than literally absorbed.",
             "cross_backbone_replication": {"backbone": "NucleicBERT (1024-dim)", "dev_aligned_minus_embedding": 0.178, "confirm_aligned_minus_embedding": 0.180, "passed": True, "verified": True, "note": "effect scales inversely with backbone strength: NucleicBERT +0.18 > RiNALMo +0.064 > deep head ~0", "artifacts": "records/cross_backbone_nucleicbert_20261210/"},
+            "cross_dataset_replication": {"dataset": "ArchiveII (<=500nt, homology-disjoint)", "dev_aligned_minus_embedding": 0.082, "confirm_aligned_minus_embedding": 0.116, "passed": True, "verified": True, "note": "complementarity replicates on independent dataset; larger effect on weaker readout", "artifacts": "records/archiveii_cross_dataset_le500_20261210/"},
             "artifacts": "records/utilization_mechanism_20261209/ (E0 joint probe, E1/E2 gates and temporal transfers with independent readback, absorption_probe.json)",
             "code_commits": ["a37cf35", "79e48b1", "7fcb166", "d1e8bb8"]
         },
         "synthesis": [
             "Domain relevance does not imply incremental information after a foundation representation.",
             "Information complementarity in a weak readout does not imply practical strong-model utilization; a preregistered dissection attributes the gap to capacity-driven redundancy.",
-            "BPfold complementarity is backbone-general (RiNALMo and NucleicBERT) and scales inversely with representation strength, consistent with capacity-driven redundancy.",
+            "BPfold complementarity is backbone-general (RiNALMo, NucleicBERT) and dataset-general (TR1c, ArchiveII), scaling inversely with representation strength, consistent with capacity-driven redundancy.",
             "Label independence, coverage and checkpoint selection can dominate apparent feature effects.",
             "A useful audit must preserve positive, redundant, harmful, inconclusive and design-underpowered outcomes.",
         ],

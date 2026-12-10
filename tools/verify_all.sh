@@ -184,6 +184,11 @@ run_check cross_backbone_nucleicbert "$PY" tools/verify_cross_backbone_probe.py 
   --fit "$DATA_ROOT/family_motif_probe_20261204/probe.json.gz" \
   --confirmation "$DATA_ROOT/family_motif_probe_20261204/confirmation.json.gz" \
   --out "$OUT_DIR/cross_backbone_nucleicbert_independent_verification.json"
+run_check archiveii_cross_dataset "$PY" tools/verify_archiveii_probe.py \
+  --result "$DATA_ROOT/archiveii_cross_dataset_le500_20261210/result.json.gz" \
+  --rows "$DATA_ROOT/archiveii_cross_dataset_le500_20261210/archiveii_rows.jsonl" \
+  --split "$DATA_ROOT/archiveii_cross_dataset_le500_20261210/split.json" \
+  --out "$OUT_DIR/archiveii_independent_verification.json"
 
 "$PY" - "$OUT_DIR" <<'PY'
 import json
