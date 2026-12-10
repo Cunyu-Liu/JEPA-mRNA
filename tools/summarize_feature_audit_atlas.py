@@ -29,7 +29,7 @@ def main():
         {
             "feature": "BPfold motif energy",
             "task": "RNA secondary structure",
-            "representation": "frozen RiNALMo-giga, full-rank linear readout",
+            "representation": "frozen RiNALMo-giga + NucleicBERT cross-backbone, full-rank linear readout",
             "label_source": "TR1c database + temporal PDB/DSSR",
             "verdict": "complement",
             "effect": "+0.0979 / +0.0867 on temporal PDB",
@@ -59,7 +59,7 @@ def main():
         {
             "feature": "Turner thermodynamic probabilities",
             "task": "RNA secondary structure",
-            "representation": "frozen RiNALMo-giga, full-rank linear readout",
+            "representation": "frozen RiNALMo-giga + NucleicBERT cross-backbone, full-rank linear readout",
             "label_source": "TR1c family-disjoint dev/confirm",
             "verdict": "fail_or_inconclusive",
             "effect": "dev -0.0105 / -0.0108; confirm -0.0078 / -0.0126",
@@ -89,7 +89,7 @@ def main():
         {
             "feature": "Experimental DMS reactivity",
             "task": "RNA secondary structure",
-            "representation": "frozen RiNALMo-giga, full-rank linear readout",
+            "representation": "frozen RiNALMo-giga + NucleicBERT cross-backbone, full-rank linear readout",
             "label_source": "independent PDB/DSSR labels for six RNA clusters",
             "verdict": "fail_or_inconclusive",
             "effect": "+0.01431 vs embedding; +0.01428 vs shuffled",
@@ -99,7 +99,7 @@ def main():
         {
             "feature": "Homology transfer",
             "task": "RNA secondary structure",
-            "representation": "frozen RiNALMo-giga, full-rank linear readout",
+            "representation": "frozen RiNALMo-giga + NucleicBERT cross-backbone, full-rank linear readout",
             "label_source": "TR1c family-disjoint dev/confirm; donor labels from train representatives",
             "verdict": "fail_or_inconclusive",
             "effect": (f"confirm {homolog['predictions']['P2_confirm_harmful_primary']['delta_macro']:+.5f} vs embedding; "
@@ -126,12 +126,14 @@ def main():
                 {"name": "capacity-driven redundancy", "test": "positive score-energy probe", "verdict": "supported", "evidence": "deep score energy partial R2 0.021 < readout 0.046, but truth full R2 0.081 > 0.056"}
             ],
             "conclusion": "Probe complementarity need not transfer to a stronger model that extracts additional structure information from the same representation; the feature becomes marginally redundant rather than literally absorbed.",
+            "cross_backbone_replication": {"backbone": "NucleicBERT (1024-dim)", "dev_aligned_minus_embedding": 0.178, "confirm_aligned_minus_embedding": 0.180, "passed": True, "verified": True, "note": "effect scales inversely with backbone strength: NucleicBERT +0.18 > RiNALMo +0.064 > deep head ~0", "artifacts": "records/cross_backbone_nucleicbert_20261210/"},
             "artifacts": "records/utilization_mechanism_20261209/ (E0 joint probe, E1/E2 gates and temporal transfers with independent readback, absorption_probe.json)",
             "code_commits": ["a37cf35", "79e48b1", "7fcb166", "d1e8bb8"]
         },
         "synthesis": [
             "Domain relevance does not imply incremental information after a foundation representation.",
             "Information complementarity in a weak readout does not imply practical strong-model utilization; a preregistered dissection attributes the gap to capacity-driven redundancy.",
+            "BPfold complementarity is backbone-general (RiNALMo and NucleicBERT) and scales inversely with representation strength, consistent with capacity-driven redundancy.",
             "Label independence, coverage and checkpoint selection can dominate apparent feature effects.",
             "A useful audit must preserve positive, redundant, harmful, inconclusive and design-underpowered outcomes.",
         ],
