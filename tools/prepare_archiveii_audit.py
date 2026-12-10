@@ -44,8 +44,11 @@ def main():
     ap.add_argument("--similarity", type=float, default=0.5)
     ap.add_argument("--train-frac", type=float, default=0.70)
     ap.add_argument("--dev-frac", type=float, default=0.15)
+    ap.add_argument("--max-length", type=int, default=0, help="if >0, keep only sequences with length <= this bound")
     args = ap.parse_args()
     raw = [json.loads(line) for line in args.input.read_text().splitlines() if line]
+    if args.max_length > 0:
+        raw = [r for r in raw if len(r["seq"]) <= args.max_length]
     rows = []
     for idx, r in enumerate(raw):
         seq = r["seq"].upper().replace("T", "U")
@@ -117,6 +120,7 @@ def main():
     (args.out_dir / "split.json").write_text(json.dumps(split, indent=2) + "\n")
     nearest = sim[:, 1]
     provenance = {"input": str(args.input), "n_sequences": len(rows),
+                  "max_length_bound": args.max_length if args.max_length > 0 else None,
                   "ngram": args.ngram, "neighbors": args.neighbors, "similarity": args.similarity,
                   "split_seed": SPLIT_SEED, "n_clusters": len(ordered), "n_edges": edges,
                   "cluster_sizes": dict(Counter(len(m) for m in ordered)),
